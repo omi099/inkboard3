@@ -1,3 +1,4 @@
+
 name: Build Apex Annotator (Lightning Cache Edition)
 
 on:
@@ -18,13 +19,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      # 🔥 THE ACCELERATOR: Aggressively caches all NuGet packages 
-      # so GitHub doesn't download the internet every time you push.
       - name: Cache NuGet Packages
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('setup.sh') }}
+          key: ${{ runner.os }}-nuget-${{ hashFiles('setup2.sh') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
 
@@ -32,15 +31,15 @@ jobs:
         shell: bash
         run: |
           chmod +x setup2.sh
-          ./setup2.sh
+          ./setup2.sh --no-build
 
       - name: Compile Application (Release)
         working-directory: ./TeachingAnnotator
         run: >
-          dotnet publish 
-          -c Release 
-          -r win-x64 
-          --self-contained true 
+          dotnet publish
+          -c Release
+          -r win-x64
+          --self-contained true
           -o ./Final_Build
 
       - name: Upload Artifact
