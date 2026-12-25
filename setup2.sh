@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -6,7 +7,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v200 (Liquid Glass + Dynamic Island Edition) scaffolding..."
+echo "==> Anydraw Ultimate Apex Omni v201 (Zero-Lag Liquid Glass + Dynamic Island) scaffolding..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -26,7 +27,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>200.0.0</Version>
+    <Version>201.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -86,7 +87,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 </WindowChrome.WindowChrome>
 
 <Window.Resources>
-    <!-- Live Dynamic Theme Resource Tokens -->
     <SolidColorBrush x:Key="ThemeWindowBg" Color="#09090D"/>
     <SolidColorBrush x:Key="ThemeChromeBg" Color="#CC111217"/>
     <LinearGradientBrush x:Key="ThemeIslandBg" StartPoint="0,0" EndPoint="0,1">
@@ -125,7 +125,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
                     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
-                        <Border.Effect><DropShadowEffect Color="Black" Opacity="0.45" BlurRadius="14" ShadowDepth="4"/></Border.Effect>
                         <ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/>
                     </Border>
                 </ControlTemplate>
@@ -147,9 +146,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <ContentPresenter VerticalAlignment="Center"/>
                     </StackPanel>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
-                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="box" Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
                             <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
@@ -175,9 +172,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <ContentPresenter VerticalAlignment="Center"/>
                     </StackPanel>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
-                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
                             <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
@@ -190,7 +185,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
     <Style TargetType="Slider">
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
@@ -199,20 +194,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <Track x:Name="PART_Track">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeAccentBrush}" VerticalAlignment="Center"/>
-                                        </ControlTemplate>
-                                    </RepeatButton.Template>
+                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeAccentBrush}" VerticalAlignment="Center"/></ControlTemplate></RepeatButton.Template>
                                 </RepeatButton>
                             </Track.DecreaseRepeatButton>
                             <Track.IncreaseRepeatButton>
                                 <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="4" Background="Transparent"/>
-                                        </ControlTemplate>
-                                    </RepeatButton.Template>
+                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" Background="Transparent"/></ControlTemplate></RepeatButton.Template>
                                 </RepeatButton>
                             </Track.IncreaseRepeatButton>
                             <Track.Thumb>
@@ -220,11 +207,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Ellipse x:Name="knob" Width="13" Height="13" Fill="#FFFFFF" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.8"/>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="knob" Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/>
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
+                                            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="knob" Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/></Trigger></ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>
@@ -245,7 +228,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
                     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
-                        <Border.Effect><DropShadowEffect Color="Black" Opacity="0.55" BlurRadius="22" ShadowDepth="8"/></Border.Effect>
                         <ItemsPresenter/>
                     </Border>
                 </ControlTemplate>
@@ -263,23 +245,13 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     <Border x:Name="itemBg" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="0,1">
                         <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
                     </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="itemBg" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
+                    <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="itemBg" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
     <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Separator">
-                    <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/></ControlTemplate></Setter.Value></Setter>
     </Style>
 
     <Style TargetType="Button" x:Key="DropdownItem">
@@ -294,14 +266,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
+                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/></Border>
+                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -318,15 +284,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
+                    <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -339,17 +298,10 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.32"/>
-                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.32"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -359,30 +311,13 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     <Style TargetType="Button" x:Key="CaptionButton">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Width" Value="46"/>
-        <Setter Property="Height" Value="32"/>
+        <Setter Property="Width" Value="46"/><Setter Property="Height" Value="32"/>
         <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-            </Trigger>
-        </Style.Triggers>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></Style.Triggers>
     </Style>
     <Style TargetType="Button" x:Key="CloseCaptionButton" BasedOn="{StaticResource CaptionButton}">
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="#E81123"/>
-                <Setter Property="Foreground" Value="White"/>
-            </Trigger>
-        </Style.Triggers>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E81123"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
     </Style>
 
     <Style TargetType="RadioButton" x:Key="GlassTool">
@@ -394,19 +329,10 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="11" Padding="9,7">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="11" Padding="9,7"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ThemeActiveToolBorder}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ThemeActiveToolBorder}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -417,21 +343,14 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="10,7"/>
-        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="10,7"/><Setter Property="Margin" Value="2"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/>
-                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -440,45 +359,16 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
     <Style x:Key="ScrollThumb" TargetType="Thumb">
         <Setter Property="Background" Value="{DynamicResource ThemeDividerBrush}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Thumb">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style TargetType="ScrollBar">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Width" Value="10"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ScrollBar">
-                    <Border Background="{TemplateBinding Background}">
-                        <Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger>
-        </Style.Triggers>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Width" Value="10"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track></Border><ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+        <Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger></Style.Triggers>
     </Style>
     <Style TargetType="Thumb" x:Key="ResizeThumbStyle">
         <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Thumb">
-                    <Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18" Stroke="#FFFFFF" StrokeThickness="1.8">
-                        <Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="6" ShadowDepth="2"/></Ellipse.Effect>
-                    </Ellipse>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18" Stroke="#FFFFFF" StrokeThickness="1.8"/></ControlTemplate></Setter.Value></Setter>
     </Style>
 </Window.Resources>
 
@@ -560,8 +450,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     
                     <Grid x:Name="CanvasWrapper" HorizontalAlignment="Left" VerticalAlignment="Top" SnapsToDevicePixels="True"
                         PreviewStylusInAirMove="CanvasWrapper_PreviewStylusInAirMove" PreviewStylusMove="CanvasWrapper_PreviewStylusMove" StylusLeave="CanvasWrapper_StylusLeave" StylusOutOfRange="CanvasWrapper_StylusOutOfRange">
-                        <Border x:Name="PageHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EDE5DC" ClipToBounds="True" SnapsToDevicePixels="True" UseLayoutRounding="True">
-                            <Border.Effect><DropShadowEffect x:Name="PageShadow" Color="Black" BlurRadius="32" Opacity="0.40" ShadowDepth="8" Direction="270"/></Border.Effect>
+                        <Border x:Name="PageHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EDE5DC" BorderBrush="#26000000" BorderThickness="1" ClipToBounds="True" SnapsToDevicePixels="True" UseLayoutRounding="True">
                             <Grid>
                                 <Image x:Name="PdfImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed"/>
                                 <Image x:Name="BgImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed"/>
@@ -588,79 +477,79 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     </Grid>
                     
                     <Canvas x:Name="CursorCanvas" IsHitTestVisible="False" Panel.ZIndex="999">
-                        <Ellipse x:Name="CustomDotCursor" Visibility="Hidden" IsHitTestVisible="False"><Ellipse.Effect><DropShadowEffect x:Name="CursorGlow" BlurRadius="4" ShadowDepth="1" Opacity="0.6"/></Ellipse.Effect></Ellipse>
+                        <Ellipse x:Name="CustomDotCursor" Visibility="Hidden" IsHitTestVisible="False"/>
                     </Canvas>
                 </Grid>
             </ScrollViewer>
 
-            <!-- ============ APPLE LIQUID GLASS DYNAMIC ISLAND (TOP-CENTER) ============ -->
-            <Border x:Name="DynamicIslandBorder" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0"
+            <!-- ============ UNIFIED SINGLE DYNAMIC ISLAND CAPSULE (TOP-CENTER) ============ -->
+            <Border x:Name="DynamicIslandBorder" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0"
                     Background="{DynamicResource ThemeIslandBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2"
                     CornerRadius="20" ClipToBounds="True" Panel.ZIndex="700">
-                <Border.Effect><DropShadowEffect x:Name="IslandShadow" Color="Black" BlurRadius="38" Opacity="0.55" ShadowDepth="10" Direction="270"/></Border.Effect>
                 <Grid>
-                    <!-- 1px Top Specular Glass Sheen -->
                     <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource ThemeInnerSheenBrush}" IsHitTestVisible="False" Margin="14,0"/>
-                    <StackPanel Margin="14,6">
-                        <!-- Row 0: Compact Telemetry Pill -->
-                        <Grid MinHeight="26">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse x:Name="IslandSectionDot" Width="8" Height="8" Fill="#1D4473" Margin="0,0,7,0"/>
-                                <TextBlock x:Name="IslandSectionText" Text="Section 1" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
-                                <Border Background="{DynamicResource ThemeHoverBg}" CornerRadius="8" Padding="7,2" Margin="8,0,0,0">
-                                    <TextBlock x:Name="IslandPageText" Text="1 / 1" Foreground="{DynamicResource ThemeTextMuted}" FontWeight="Bold" FontSize="11"/>
-                                </Border>
-                            </StackPanel>
+                    <StackPanel Margin="10,4">
+                        <!-- Compact Capsule Row: Page Arrows + Tool Telemetry + Zoom -/+ + Dropdown Toggle -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" MinHeight="28">
+                            <Ellipse x:Name="IslandSectionDot" Width="8" Height="8" Fill="#1D4473" Margin="4,0,6,0" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource IconButton}" Click="PrevPage_Click" Padding="6,4" ToolTip="Previous Page (Ctrl+Left)"><Path Data="M 6 10 L 2 6 L 6 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
+                            <TextBox x:Name="PageNumberInput" Text="1" Width="26" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="12.5" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus" ToolTip="Jump to page"/>
+                            <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="{DynamicResource ThemeTextMuted}" VerticalAlignment="Center" FontSize="12" Margin="0,0,2,0" FontWeight="SemiBold"/>
+                            <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="6,4" ToolTip="Next Page / Add New (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
 
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0">
-                                <Border x:Name="IslandActivityPill" Visibility="Collapsed" Background="{DynamicResource ThemeActiveToolBg}" BorderBrush="{DynamicResource ThemeActiveToolBorder}" BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="0,0,8,0" RenderTransformOrigin="0.5,0.5">
-                                    <Border.RenderTransform><ScaleTransform x:Name="IslandPulseScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="IslandActivityDot" Width="7" Height="7" Fill="#38BDF8" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Border>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Ellipse x:Name="IslandToolDot" Width="9" Height="9" Fill="#1D4473" Stroke="#60FFFFFF" StrokeThickness="1" Margin="0,0,6,0"/>
-                                    <TextBlock x:Name="IslandToolText" Text="Pen · 2.8" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12" FontWeight="Medium"/>
+                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="7,0"/>
+
+                            <Border x:Name="IslandActivityPill" Visibility="Collapsed" Background="{DynamicResource ThemeActiveToolBg}" BorderBrush="{DynamicResource ThemeActiveToolBorder}" BorderThickness="1" CornerRadius="10" Padding="7,2" Margin="0,0,7,0" RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform><ScaleTransform x:Name="IslandPulseScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="IslandActivityDot" Width="7" Height="7" Fill="#38BDF8" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 </StackPanel>
-                            </StackPanel>
+                            </Border>
 
-                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="IslandZoomText" Text="100%" Foreground="{DynamicResource ThemeTextMuted}" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <Button x:Name="IslandExpandBtn" Style="{StaticResource IconButton}" Click="IslandExpand_Click" Padding="5,3" ToolTip="Expand Dynamic Island Controls">
-                                    <Path x:Name="IslandChevron" Data="M 2 4 L 6 8 L 10 4" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Stretch="Uniform"/>
-                                </Button>
-                                <Button Style="{StaticResource IconButton}" Click="CycleUiTheme_Click" Padding="5,3" ToolTip="Switch UI Design Theme (Liquid Glass / Kyoto / E-Ink / Obsidian)">
-                                    <Path Data="M 8 2 A 6 6 0 1 0 14 8 A 2 2 0 0 1 12 10 L 10 10 A 2 2 0 0 0 8 12 A 2 2 0 0 1 6 14" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.6" Width="13" Stretch="Uniform"/>
-                                </Button>
-                                <Button Style="{StaticResource IconButton}" Click="ToggleZen_Click" Padding="5,3" ToolTip="Zen Mode (H)">
-                                    <Path Data="M 2 8 C 4 4, 12 4, 14 8 C 12 12, 4 12, 2 8 Z M 8 6 A 2 2 0 1 1 7.99 6 Z" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1.5" Width="13" Stretch="Uniform"/>
-                                </Button>
-                            </StackPanel>
-                        </Grid>
+                            <Ellipse x:Name="IslandToolDot" Width="8" Height="8" Fill="#1D4473" Stroke="#60FFFFFF" StrokeThickness="1" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="IslandToolText" Text="Pen · 2.8" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
 
-                        <!-- Row 1: Expanded Dynamic Island Quick Drawer -->
-                        <StackPanel x:Name="DynamicIslandExpandedRow" Visibility="Collapsed" Margin="0,8,0,2">
-                            <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="0,0,0,8"/>
+                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="7,0"/>
+
+                            <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="6,2" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/></Button>
+                            <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="12" Width="44" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Zoom % (R = 100% Native 1:1)"/>
+                            <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="6,2" ToolTip="Zoom In"><TextBlock Text="+" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/></Button>
+
+                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,0"/>
+
+                            <Button x:Name="IslandExpandBtn" Style="{StaticResource IconButton}" Click="IslandExpand_Click" Padding="6,4" ToolTip="Expand / Collapse Quick Controls">
+                                <Path x:Name="IslandChevron" Data="M 2 4 L 6 8 L 10 4" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Stretch="Uniform"/>
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Click="CycleUiTheme_Click" Padding="6,4" ToolTip="Switch UI Design Theme">
+                                <Path Data="M 8 2 A 6 6 0 1 0 14 8 A 2 2 0 0 1 12 10 L 10 10 A 2 2 0 0 0 8 12 A 2 2 0 0 1 6 14" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.6" Width="12" Stretch="Uniform"/>
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Click="ToggleZen_Click" Padding="6,4" ToolTip="Zen Mode (H)">
+                                <Path Data="M 2 8 C 4 4, 12 4, 14 8 C 12 12, 4 12, 2 8 Z M 8 6 A 2 2 0 1 1 7.99 6 Z" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1.5" Width="12" Stretch="Uniform"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Expandable / Closable Dropdown Drawer Inside Dynamic Island -->
+                        <StackPanel x:Name="DynamicIslandExpandedRow" Visibility="Collapsed" Margin="0,6,0,4">
+                            <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="4,0,4,8"/>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                <Button Style="{StaticResource SegmentChip}" Click="AddPage_Click" Content="+ New Page"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="ResetZoom100_Click" Content="100% Native"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="FitZoom_Click" Content="Fit Screen (F)"/>
+                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,3"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="6" Content="My Display"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="10" Content="Viewport 1:1"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="1" Content="A4"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="0" Content="Infinite"/>
+                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,3"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="Export_Click" Content="Export PDF"/>
+                            </WrapPanel>
                             <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Style="{StaticResource SegmentChip}" Click="PrevPage_Click" Content="&#9664; Prev"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="NextPage_Click" Content="Next &#9654;"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="AddPage_Click" Content="+ Page"/>
-                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ZoomOut_Click" Content="-"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ResetZoom100_Click" Content="100%"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ZoomIn_Click" Content="+"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="FitZoom_Click" Content="Fit"/>
-                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
                                 <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="AppleLiquidGlass" Content="Glass Dark"/>
                                 <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="LiquidGlassLight" Content="Glass Light"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian"/>
-                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="Export_Click" Content="Export PDF"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto Paper"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
+                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
                             </WrapPanel>
                         </StackPanel>
                     </StackPanel>
@@ -669,9 +558,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
             <!-- ============ FLOATING LIQUID GLASS DOCK ============ -->
             <Border x:Name="MainToolbar" Background="{DynamicResource ThemeDockBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2"
-                    CornerRadius="22" Padding="8,5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" Panel.ZIndex="600" ClipToBounds="False">
+                    CornerRadius="22" Padding="8,5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" Panel.ZIndex="600">
                 <Border.RenderTransform><TranslateTransform x:Name="ToolbarTransform" X="0" Y="0"/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect x:Name="DockShadow" Color="Black" BlurRadius="44" Opacity="0.60" ShadowDepth="12" Direction="270"/></Border.Effect>
                 <Grid>
                     <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource ThemeInnerSheenBrush}" IsHitTestVisible="False" Margin="14,-5,14,0"/>
                     <WrapPanel x:Name="ToolbarWrapPanel" Orientation="Horizontal" VerticalAlignment="Center">
@@ -684,7 +572,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </ToggleButton>
                         <Popup x:Name="FileMenuPopup" PlacementTarget="{Binding ElementName=FileMenuToggle}" IsOpen="{Binding IsChecked, ElementName=FileMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
                             <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="8" MinWidth="235">
-                                <Border.Effect><DropShadowEffect Color="Black" BlurRadius="26" Opacity="0.55" ShadowDepth="8"/></Border.Effect>
                                 <StackPanel>
                                     <Button Style="{StaticResource DropdownItem}" Click="ImportPdf_Click" Content="Import PDF (Ctrl+I)"/>
                                     <Button Style="{StaticResource DropdownItem}" Click="ImportImage_Click" Content="Import Image Background"/>
@@ -701,7 +588,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </ToggleButton>
                         <Popup x:Name="CanvasMenuPopup" PlacementTarget="{Binding ElementName=CanvasMenuToggle}" IsOpen="{Binding IsChecked, ElementName=CanvasMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
                             <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="16" MinWidth="395">
-                                <Border.Effect><DropShadowEffect Color="Black" BlurRadius="26" Opacity="0.55" ShadowDepth="8"/></Border.Effect>
                                 <StackPanel>
                                     <Grid Margin="0,0,0,12">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -750,7 +636,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </ToggleButton>
                         <Popup x:Name="SettingsMenuPopup" PlacementTarget="{Binding ElementName=SettingsMenuToggle}" IsOpen="{Binding IsChecked, ElementName=SettingsMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
                             <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16" MinWidth="345" MaxHeight="540">
-                                <Border.Effect><DropShadowEffect Color="Black" BlurRadius="28" Opacity="0.55" ShadowDepth="10"/></Border.Effect>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <StackPanel>
                                         <TextBlock Text="UI DESIGN THEME PRESETS" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -824,7 +709,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                         <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserGlowHexInput" Text="#A33830" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
                                         <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Hold (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserHoldInput" Text="1.2" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
                                         <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Fade (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserFadeInput" Text="0.6" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                        <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Glow Radius" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><StackPanel Grid.Column="1" Orientation="Horizontal"><Slider x:Name="LaserGlowSlider" Minimum="1" Maximum="50" Value="24" Width="88" ValueChanged="Setting_Changed"/><TextBlock Text="{Binding Value, ElementName=LaserGlowSlider, StringFormat=F0}" Width="34" Foreground="{DynamicResource ThemeTextPrimary}" TextAlignment="Center" VerticalAlignment="Center"/></StackPanel></Grid>
                                     </StackPanel>
                                 </ScrollViewer>
                             </Border>
@@ -864,7 +748,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </Button>
                         <Popup x:Name="ColorPopup" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" PlacementTarget="{Binding ElementName=ColorBtn}" Placement="Top" VerticalOffset="-12">
                             <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
-                                <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" Opacity="0.65" ShadowDepth="10"/></Border.Effect>
                                 <StackPanel>
                                     <TextBlock Text="PRO INK SPECTRUM (Ctrl+1..0)" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,8"/>
                                     <WrapPanel Width="248" x:Name="PaletteGrid"/>
@@ -886,27 +769,9 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                 </Grid>
             </Border>
 
-            <!-- ============ COMPACT STATUS CONTROL PILL ============ -->
-            <Border x:Name="StatusControlPanel" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,20"
-                    Background="{DynamicResource ThemeDockBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="16" Padding="6,5" Panel.ZIndex="600">
-                <Border.Effect><DropShadowEffect x:Name="StatusShadow" Color="Black" BlurRadius="30" Opacity="0.45" ShadowDepth="8"/></Border.Effect>
-                <StackPanel Orientation="Horizontal">
-                    <Button Style="{StaticResource IconButton}" Click="PrevPage_Click" Padding="8,5" ToolTip="Previous Page (Ctrl+Left)"><Path Data="M 6 10 L 2 6 L 6 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="2" Fill="Transparent" Stretch="Uniform" Width="6" Height="10"/></Button>
-                    <TextBox x:Name="PageNumberInput" Text="1" Width="28" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus"/>
-                    <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="{DynamicResource ThemeTextMuted}" VerticalAlignment="Center" FontSize="13" Margin="2,0,4,0" FontWeight="SemiBold"/>
-                    <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="8,5" ToolTip="Next Page / Add New (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="2" Fill="Transparent" Stretch="Uniform" Width="6" Height="10"/></Button>
-                    <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4" VerticalAlignment="Stretch"/>
-                    <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="8,4" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
-                    <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" Width="48" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Click to enter zoom % (R = 100% Native 1:1)"/>
-                    <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="8,4" ToolTip="Zoom In"><TextBlock Text="+" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
-                    <Button Style="{StaticResource IconButton}" Click="FitZoom_Click" Padding="7,4" ToolTip="Fit Page to Screen (F) | Reset 100% (R)"><TextBlock Text="Fit" Foreground="{DynamicResource ThemeAccentBrush}" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/></Button>
-                </StackPanel>
-            </Border>
-
             <!-- EXPORT OVERLAY -->
             <Grid x:Name="ExportOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
                 <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="22" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="440">
-                    <Border.Effect><DropShadowEffect Color="Black" BlurRadius="60" Opacity="0.75" ShadowDepth="20"/></Border.Effect>
                     <StackPanel>
                         <TextBlock Text="Export Section to PDF" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="21" FontWeight="Bold" Margin="0,0,0,20"/>
                         <TextBlock Text="EXPORT MODE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,10"/>
@@ -928,7 +793,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
             <!-- RENAME OVERLAY -->
             <Grid x:Name="RenameOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
                 <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="22" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="400">
-                    <Border.Effect><DropShadowEffect Color="Black" BlurRadius="60" Opacity="0.75" ShadowDepth="20"/></Border.Effect>
                     <StackPanel>
                         <TextBlock x:Name="RenameTitle" Text="Rename" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="21" FontWeight="Bold" Margin="0,0,0,18"/>
                         <Border Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="10" Margin="0,0,0,26">
@@ -967,7 +831,6 @@ using System.Windows.Ink;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -1069,7 +932,6 @@ namespace TeachingAnnotator
     {
         public Stroke Stroke { get; set; }
         public Color BaseColor { get; set; }
-        public DateTime CreatedUtc { get; set; }
         public double AccumulatedSeconds { get; set; }
     }
 
@@ -1118,13 +980,13 @@ namespace TeachingAnnotator
 
         private bool _penInRange = false;
         private bool _isLaserDrawing = false;
-        private bool _isRightErasing = false;
-        private bool _isBarrelErasing = false;
+        private bool _isManualErasing = false;
         private bool _spaceDown = false;
         private bool _islandExpanded = false;
         private DateTime _lastLaserActivityUtc = DateTime.UtcNow;
 
-        private DispatcherTimer _laserTickTimer;
+        private DispatcherTimer _laserHoldTimer;
+        private DispatcherTimer _laserPerStrokeTimer;
         private DispatcherTimer _pdfQualityTimer;
         private DispatcherTimer _saveDebounce;
         private DispatcherTimer _thumbRenderTimer;
@@ -1200,6 +1062,19 @@ namespace TeachingAnnotator
             Directory.CreateDirectory(System.IO.Path.Combine(_root, "notebooks"));
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
+            // CRITICAL FIX: Include BarrelButton in InkCanvas StylusPointDescription so Windows Ink delivers side-button packet data
+            try
+            {
+                MainInkCanvas.DefaultStylusPointDescription = new StylusPointDescription(new[]
+                {
+                    new StylusPointPropertyInfo(StylusPointProperties.X),
+                    new StylusPointPropertyInfo(StylusPointProperties.Y),
+                    new StylusPointPropertyInfo(StylusPointProperties.NormalPressure),
+                    new StylusPointPropertyInfo(StylusPointProperties.BarrelButton)
+                });
+            }
+            catch { }
+
             MainInkCanvas.Strokes.StrokesChanged += MainInkCanvas_StrokesChanged;
             LaserInkCanvas.Strokes.StrokesChanged += LaserInkCanvas_StrokesChanged;
             MainInkCanvas.SelectionMoving += MainInkCanvas_SelectionTransforming;
@@ -1207,15 +1082,17 @@ namespace TeachingAnnotator
             MainInkCanvas.SelectionResizing += MainInkCanvas_SelectionTransforming;
             MainInkCanvas.SelectionResized += MainInkCanvas_SelectionTransformed;
 
-            _laserTickTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
-            _laserTickTimer.Tick += LaserTick_Elapsed;
+            _laserHoldTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
+            _laserHoldTimer.Tick += LaserHold_Tick;
+            _laserPerStrokeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(55) };
+            _laserPerStrokeTimer.Tick += LaserPerStroke_Tick;
             _saveDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(900) };
             _saveDebounce.Tick += (s, e) => { _saveDebounce.Stop(); PersistAll(); };
             _pdfQualityTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) };
             _pdfQualityTimer.Tick += async (s, e) => { _pdfQualityTimer.Stop(); await ReRenderPdfQuality(); };
-            _thumbRenderTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(650) };
+            _thumbRenderTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(2500) };
             _thumbRenderTimer.Tick += (s, e) => { _thumbRenderTimer.Stop(); UpdateActiveThumbInPlace(); };
-            _islandPulseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
+            _islandPulseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1400) };
             _islandPulseTimer.Tick += (s, e) => { _islandPulseTimer.Stop(); IslandActivityPill.Visibility = Visibility.Collapsed; };
 
             LoadSettingsAndLibrary();
@@ -1309,7 +1186,7 @@ namespace TeachingAnnotator
             _settings.UiThemeId = themeId;
 
             bool isDark = true;
-            double dockRadius = 22, shadowOp = 0.60;
+            double dockRadius = 22;
             string winBg = "#09090D", chromeBg = "#CC111217", isl1 = "#E01C1E26", isl2 = "#C4101116";
             string dock1 = "#D81B1D25", dock2 = "#BE101116", popBg = "#EC14151B";
             string rim1 = "#78FFFFFF", rim2 = "#28FFFFFF", rim3 = "#14FFFFFF", sheen = "#3AFFFFFF";
@@ -1318,28 +1195,28 @@ namespace TeachingAnnotator
             switch (themeId)
             {
                 case "LiquidGlassLight":
-                    isDark = false; dockRadius = 22; shadowOp = 0.20;
+                    isDark = false; dockRadius = 22;
                     winBg = "#E3DFD8"; chromeBg = "#E2F6F4EF"; isl1 = "#EEFCFBF8"; isl2 = "#D8ECE8E0";
                     dock1 = "#EAFBF9F5"; dock2 = "#D4ECE7DF"; popBg = "#F5F7F4EE";
                     rim1 = "#FFFFFFFF"; rim2 = "#5094A3B8"; rim3 = "#26000000"; sheen = "#95FFFFFF";
                     txt1 = "#1E293B"; txt2 = "#64748B"; accent = "#007AFF"; hover = "#18000000"; inputBg = "#EAE4DC"; div = "#22000000";
                     break;
                 case "KyotoPaperMinimal":
-                    isDark = false; dockRadius = 14; shadowOp = 0.12;
+                    isDark = false; dockRadius = 14;
                     winBg = "#E5DDD3"; chromeBg = "#EDE5DC"; isl1 = "#F4EFE7"; isl2 = "#EFE8DE";
                     dock1 = "#F4EFE7"; dock2 = "#EDE5DC"; popBg = "#F7F2EB";
                     rim1 = "#D2C7BA"; rim2 = "#C7BBB0"; rim3 = "#BFB2A6"; sheen = "#40FFFFFF";
                     txt1 = "#3B3530"; txt2 = "#786F66"; accent = "#B86B4B"; hover = "#143B3530"; inputBg = "#E8DFD4"; div = "#283B3530";
                     break;
                 case "EInkMonochrome":
-                    isDark = false; dockRadius = 10; shadowOp = 0.05;
+                    isDark = false; dockRadius = 10;
                     winBg = "#DBD9D3"; chromeBg = "#E7E6E2"; isl1 = "#EFEEEA"; isl2 = "#E7E6E2";
                     dock1 = "#EFEEEA"; dock2 = "#E7E6E2"; popBg = "#F2F1ED";
                     rim1 = "#552E2F30"; rim2 = "#402E2F30"; rim3 = "#552E2F30"; sheen = "#00FFFFFF";
                     txt1 = "#1F2022"; txt2 = "#5C5E61"; accent = "#2E2F30"; hover = "#14000000"; inputBg = "#DFDDD8"; div = "#302E2F30";
                     break;
                 case "ObsidianProStudio":
-                    isDark = true; dockRadius = 16; shadowOp = 0.55;
+                    isDark = true; dockRadius = 16;
                     winBg = "#08080A"; chromeBg = "#111114"; isl1 = "#18191E"; isl2 = "#111216";
                     dock1 = "#18191E"; dock2 = "#111216"; popBg = "#15161B";
                     rim1 = "#36FFFFFF"; rim2 = "#1FFFFFFF"; rim3 = "#14FFFFFF"; sheen = "#18FFFFFF";
@@ -1375,10 +1252,6 @@ namespace TeachingAnnotator
             Resources["ThemeDividerBrush"] = new SolidColorBrush(SafeColor(div, Colors.Gray));
 
             if (MainToolbar != null) MainToolbar.CornerRadius = new CornerRadius(dockRadius);
-            if (DockShadow != null) DockShadow.Opacity = shadowOp;
-            if (IslandShadow != null) IslandShadow.Opacity = shadowOp;
-            if (StatusShadow != null) StatusShadow.Opacity = shadowOp * 0.8;
-
             ApplyDockAndIslandLayout();
             ApplyNativeWindowBackdrop(isDark);
         }
@@ -1409,13 +1282,13 @@ namespace TeachingAnnotator
             {
                 MainToolbar.HorizontalAlignment = HorizontalAlignment.Center;
                 MainToolbar.VerticalAlignment = VerticalAlignment.Top;
-                MainToolbar.Margin = new Thickness(0, 62, 0, 0);
+                MainToolbar.Margin = new Thickness(0, 56, 0, 0);
             }
             else
             {
                 MainToolbar.HorizontalAlignment = HorizontalAlignment.Center;
                 MainToolbar.VerticalAlignment = VerticalAlignment.Bottom;
-                MainToolbar.Margin = new Thickness(0, 0, 0, 20);
+                MainToolbar.Margin = new Thickness(0, 0, 0, 18);
             }
 
             if (_settings.DynamicIslandMode == "Hidden")
@@ -1440,29 +1313,24 @@ namespace TeachingAnnotator
             IslandActivityText.Text = message;
             IslandActivityPill.Visibility = Visibility.Visible;
             var ease = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseOut };
-            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
-            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
+            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
+            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
             _islandPulseTimer.Stop();
             _islandPulseTimer.Start();
         }
 
         private void UpdateIslandTelemetry()
         {
-            if (IslandSectionText == null) return;
+            if (IslandSectionDot == null) return;
             if (_activeSection != null)
-            {
                 IslandSectionDot.Fill = new SolidColorBrush(SafeColor(_activeSection.Color, Colors.DodgerBlue));
-                IslandSectionText.Text = _activeSection.Title;
-                if (_activePage != null)
-                    IslandPageText.Text = $"{_activeSection.Pages.IndexOf(_activePage) + 1} / {_activeSection.Pages.Count}";
-            }
+
             if (ActiveColorIndicator != null && SizeSlider != null)
             {
                 IslandToolDot.Fill = ActiveColorIndicator.Fill;
                 string toolName = PenBtn.IsChecked == true ? "Pen" : HighlightBtn.IsChecked == true ? "Highlighter" : LaserBtn.IsChecked == true ? "Laser" : EraserBtn.IsChecked == true ? "Eraser" : SelectBtn.IsChecked == true ? "Lasso" : "Pointer";
                 IslandToolText.Text = $"{toolName} \u00B7 {SizeSlider.Value:F1}";
             }
-            if (IslandZoomText != null) IslandZoomText.Text = Math.Round(_zoom * 100) + "%";
         }
 
         private void IslandExpand_Click(object sender, RoutedEventArgs e)
@@ -1470,6 +1338,15 @@ namespace TeachingAnnotator
             if (_settings.DynamicIslandMode == "AlwaysCompact") _settings.DynamicIslandMode = "AutoMorph";
             _islandExpanded = !_islandExpanded;
             ApplyDockAndIslandLayout();
+        }
+
+        private void CollapseIslandIfAuto()
+        {
+            if (_islandExpanded && _settings.DynamicIslandMode == "AutoMorph")
+            {
+                _islandExpanded = false;
+                ApplyDockAndIslandLayout();
+            }
         }
 
         private void ThemePreset_Click(object sender, RoutedEventArgs e)
@@ -1515,7 +1392,6 @@ namespace TeachingAnnotator
         {
             var v = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
             MainToolbar.Visibility = v;
-            StatusControlPanel.Visibility = v;
             if (_settings.DynamicIslandMode != "Hidden") DynamicIslandBorder.Visibility = v;
         }
 
@@ -1524,8 +1400,8 @@ namespace TeachingAnnotator
             if (!_settings.DockMagnification || !(sender is FrameworkElement fe)) return;
             if (!(fe.RenderTransform is ScaleTransform st)) { st = new ScaleTransform(1, 1); fe.RenderTransform = st; }
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.14, TimeSpan.FromMilliseconds(120)) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.14, TimeSpan.FromMilliseconds(120)) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.13, TimeSpan.FromMilliseconds(110)) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.13, TimeSpan.FromMilliseconds(110)) { EasingFunction = ease });
         }
 
         private void DockItem_MouseLeave(object sender, MouseEventArgs e)
@@ -1533,18 +1409,17 @@ namespace TeachingAnnotator
             if (!(sender is FrameworkElement fe)) return;
             if (!(fe.RenderTransform is ScaleTransform st)) return;
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease });
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease });
         }
 
         private void SetChromeWritingDim(bool dim)
         {
             if (!_settings.ZenAutoDimChrome) return;
             double target = dim ? 0.25 : 1.0;
-            var dur = TimeSpan.FromMilliseconds(180);
+            var dur = TimeSpan.FromMilliseconds(160);
             if (MainToolbar.Visibility == Visibility.Visible) MainToolbar.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(target, dur));
             if (DynamicIslandBorder.Visibility == Visibility.Visible) DynamicIslandBorder.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(target, dur));
-            if (StatusControlPanel.Visibility == Visibility.Visible) StatusControlPanel.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(target, dur));
         }
 
         // ================= CHROME & HELPERS =================
@@ -1627,8 +1502,11 @@ namespace TeachingAnnotator
             if (_activePage != null)
             {
                 _thumbCache.Remove(_activePage.Id);
-                _thumbRenderTimer.Stop();
-                _thumbRenderTimer.Start();
+                if (SidebarColumn != null && SidebarColumn.Width.Value > 0)
+                {
+                    _thumbRenderTimer.Stop();
+                    _thumbRenderTimer.Start();
+                }
             }
         }
 
@@ -1653,7 +1531,6 @@ namespace TeachingAnnotator
             LaserGlowHexInput.Text = _settings.LaserGlowColor;
             LaserHoldInput.Text = _settings.LaserHoldDelay.ToString("F1");
             LaserFadeInput.Text = _settings.LaserFadeDuration.ToString("F1");
-            LaserGlowSlider.Value = _settings.LaserGlow;
             CustomInkHex.Text = _settings.CustomInkHexStr;
             CustomBgHex.Text = _settings.CustomBgHexStr;
 
@@ -1704,7 +1581,6 @@ namespace TeachingAnnotator
 
             if (double.TryParse(LaserHoldInput.Text, out double h)) _settings.LaserHoldDelay = Math.Max(0.1, h);
             if (double.TryParse(LaserFadeInput.Text, out double f)) _settings.LaserFadeDuration = Math.Max(0.1, f);
-            _settings.LaserGlow = LaserGlowSlider.Value;
 
             if (_activePage != null && double.TryParse(GridGapInput.Text, out double gap) && gap >= 8 && gap <= 400)
                 _activePage.GridGap = gap;
@@ -1849,7 +1725,7 @@ namespace TeachingAnnotator
             LibraryView.Opacity = 0;
             LibraryView.Visibility = Visibility.Visible;
             NotebookView.Visibility = Visibility.Collapsed;
-            LibraryView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
+            LibraryView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
             RenderLibrary(LibrarySearchBox.Text);
         }
 
@@ -1883,7 +1759,6 @@ namespace TeachingAnnotator
                     Width = 200, Height = 260, CornerRadius = new CornerRadius(18), Margin = new Thickness(16),
                     Background = new SolidColorBrush(SafeColor(nb.CoverColor, Colors.Navy)), Cursor = Cursors.Hand
                 };
-                cover.Effect = new DropShadowEffect { BlurRadius = 35, Opacity = 0.50, ShadowDepth = 8, Direction = 270, Color = Colors.Black };
                 var grid = new Grid();
                 grid.Children.Add(new Border { Width = 16, HorizontalAlignment = HorizontalAlignment.Left, Background = new SolidColorBrush(Color.FromArgb(60, 0, 0, 0)), CornerRadius = new CornerRadius(18, 0, 0, 18) });
                 var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(24, 16, 16, 20) };
@@ -1934,7 +1809,7 @@ namespace TeachingAnnotator
             NotebookView.Opacity = 0;
             LibraryView.Visibility = Visibility.Collapsed;
             NotebookView.Visibility = Visibility.Visible;
-            NotebookView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
+            NotebookView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
             NotebookTitleText.Text = nb.Title;
             UpdateDisplayMenuLabel();
             RenderSections();
@@ -2004,6 +1879,7 @@ namespace TeachingAnnotator
             SidebarColumn.Width = SidebarColumn.Width.Value > 0 ? new GridLength(0) : new GridLength(210);
             UpdateLayout();
             UpdateCanvasCentering();
+            if (SidebarColumn.Width.Value > 0) RenderThumbs();
         }
 
         private void AddSection_Click(object sender, RoutedEventArgs e) { var s = AddSectionTo(_activeNotebook); TouchModified(); RenderSections(); SwitchSection(s); }
@@ -2052,7 +1928,7 @@ namespace TeachingAnnotator
 
         private void UpdateActiveThumbInPlace()
         {
-            if (_activePage == null) return;
+            if (_activePage == null || SidebarColumn.Width.Value <= 0) return;
             if (_thumbImages.TryGetValue(_activePage.Id, out var img)) EnsureThumb(_activePage, img);
         }
 
@@ -2060,7 +1936,7 @@ namespace TeachingAnnotator
         {
             PageThumbPanel.Children.Clear();
             _thumbImages.Clear();
-            if (_activeSection == null) return;
+            if (_activeSection == null || SidebarColumn.Width.Value <= 0) return;
 
             int activeIdx = _activePage != null ? Math.Max(0, _activeSection.Pages.IndexOf(_activePage)) : 0;
             var deferred = new List<(NotePage Page, Image Img, int Dist)>();
@@ -2305,7 +2181,7 @@ namespace TeachingAnnotator
             MainScroll.ScrollToHorizontalOffset(0);
             MainScroll.ScrollToVerticalOffset(0);
             UpdateCanvasCentering();
-            Workspace.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
+            Workspace.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160)));
         }
 
         private void UpdatePageUI()
@@ -2489,8 +2365,6 @@ namespace TeachingAnnotator
             }
 
             CornerResizer.Visibility = isBlank ? Visibility.Visible : Visibility.Collapsed;
-            PageShadow.Opacity = (w <= 4500 && h <= 4500) ? 0.40 : 0.0;
-
             PageHost.Width = w; PageHost.Height = h;
             MainInkCanvas.Width = w; MainInkCanvas.Height = h;
             LaserInkCanvas.Width = w; LaserInkCanvas.Height = h;
@@ -2525,6 +2399,7 @@ namespace TeachingAnnotator
             bool isLight = IsColorLight(cBg);
             Color major = isLight ? Color.FromArgb(28, 20, 18, 16) : Color.FromArgb(22, 255, 255, 255);
             Color minor = isLight ? Color.FromArgb(14, 20, 18, 16) : Color.FromArgb(11, 255, 255, 255);
+            PageHost.BorderBrush = new SolidColorBrush(isLight ? Color.FromArgb(38, 20, 18, 16) : Color.FromArgb(35, 255, 255, 255));
 
             var dpi = VisualTreeHelper.GetDpi(this);
             double sx = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
@@ -2645,7 +2520,7 @@ namespace TeachingAnnotator
             PageHost.Background = new SolidColorBrush(cBg);
         }
 
-        // ================= TOOLS, UNIVERSAL STYLUS ERASER & LASER PROXIMITY =================
+        // ================= TOOLS, DIRECT BARREL ERASER & ZERO-LAG LASER =================
         private void Tool_Checked(object sender, RoutedEventArgs e) { if (!_appLoaded || _isUpdatingUI || MainInkCanvas == null) return; SyncToolToUI(); }
         private void SyncToolToUI()
         {
@@ -2675,11 +2550,9 @@ namespace TeachingAnnotator
             ScheduleSave();
         }
 
-        private bool IsStylusEraseActive(StylusEventArgs e)
+        private bool IsStylusNonInvertedErase(StylusEventArgs e)
         {
             if (e?.StylusDevice == null) return false;
-            if (e.StylusDevice.Inverted) return true;
-
             foreach (StylusButton btn in e.StylusDevice.StylusButtons)
                 if (btn.Guid != StylusPointProperties.TipButton.Id && btn.StylusButtonState == StylusButtonState.Down)
                     return true;
@@ -2702,56 +2575,71 @@ namespace TeachingAnnotator
             return false;
         }
 
+        private void EraseAtPoint(Point pt)
+        {
+            if (MainInkCanvas == null || MainInkCanvas.Strokes.Count == 0) return;
+            if (_settings.StrokeEraserEnabled)
+            {
+                double hitDia = Math.Max(10.0, SizeSlider.Value * 3.0);
+                var hits = MainInkCanvas.Strokes.HitTest(pt, hitDia);
+                if (hits.Count > 0) MainInkCanvas.Strokes.Remove(hits);
+            }
+            else
+            {
+                double r = Math.Max(8.0, SizeSlider.Value * 3.5);
+                MainInkCanvas.Strokes.Erase(new[] { pt }, new EllipseStylusShape(r, r));
+            }
+        }
+
+        private void EnterManualEraseMode()
+        {
+            if (!_isManualErasing)
+            {
+                _isManualErasing = true;
+                UpdateCursor();
+                ShowIslandPulse("Stylus Eraser", SafeColor("#A33830", Colors.Red));
+            }
+        }
+
+        private void ExitManualEraseMode()
+        {
+            if (_isManualErasing)
+            {
+                _isManualErasing = false;
+                ApplyPenAttributes();
+            }
+        }
+
         private void InkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e)
         {
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
-            if (IsStylusEraseActive(e))
-            {
-                if (!_isBarrelErasing)
-                {
-                    _isBarrelErasing = true;
-                    MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
-                    UpdateCursor();
-                    ShowIslandPulse("Stylus Eraser", SafeColor("#A33830", Colors.Red));
-                }
-            }
-            else if (_isBarrelErasing)
-            {
-                _isBarrelErasing = false;
-                ApplyPenAttributes();
-            }
+            if (IsStylusNonInvertedErase(e)) EnterManualEraseMode();
+            else if (_isManualErasing && !e.StylusDevice.Inverted) ExitManualEraseMode();
             UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
         }
 
         private void InkCanvas_PreviewStylusButtonDown(object sender, StylusButtonEventArgs e)
         {
             if (e.StylusButton != null && e.StylusButton.Guid != StylusPointProperties.TipButton.Id)
-            {
-                _isBarrelErasing = true;
-                MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
-                UpdateCursor();
-                ShowIslandPulse("Stylus Eraser", SafeColor("#A33830", Colors.Red));
-            }
+                EnterManualEraseMode();
         }
 
         private void InkCanvas_PreviewStylusButtonUp(object sender, StylusButtonEventArgs e)
         {
-            if (_isBarrelErasing && !IsStylusEraseActive(e))
-            {
-                _isBarrelErasing = false;
-                ApplyPenAttributes();
-            }
+            if (_isManualErasing && !IsStylusNonInvertedErase(e)) ExitManualEraseMode();
         }
 
         private void InkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
         {
+            CollapseIslandIfAuto();
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
+            if (e.StylusDevice.Inverted) return; // Native EditingModeInverted handles tail erasers natively
 
-            if (IsStylusEraseActive(e))
+            if (IsStylusNonInvertedErase(e) || _isManualErasing)
             {
-                _isBarrelErasing = true;
-                MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
-                UpdateCursor();
+                EnterManualEraseMode();
+                EraseAtPoint(e.GetPosition(MainInkCanvas));
+                e.Handled = true;
                 return;
             }
 
@@ -2766,26 +2654,19 @@ namespace TeachingAnnotator
             SetChromeWritingDim(true);
         }
 
-        private void InkCanvas_PreviewStylusUp(object sender, StylusEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            if (_isBarrelErasing && !IsStylusEraseActive(e)) { _isBarrelErasing = false; ApplyPenAttributes(); }
-        }
-
-        private void InkCanvas_StylusOutOfRange(object sender, StylusEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            if (_isBarrelErasing) { _isBarrelErasing = false; ApplyPenAttributes(); }
-        }
-
-        private void InkCanvas_LostStylusCapture(object sender, StylusEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            if (_isBarrelErasing) { _isBarrelErasing = false; ApplyPenAttributes(); }
-        }
-
         private void InkCanvas_PreviewStylusMove(object sender, StylusEventArgs e)
         {
+            if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
+
+            if (!e.InAir && !e.StylusDevice.Inverted && (IsStylusNonInvertedErase(e) || _isManualErasing))
+            {
+                EnterManualEraseMode();
+                EraseAtPoint(e.GetPosition(MainInkCanvas));
+                e.Handled = true;
+                UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+                return;
+            }
+
             bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
             if (Keyboard.Modifiers == ModifierKeys.Control && !e.InAir && !isSelectOrPointer)
             {
@@ -2793,6 +2674,45 @@ namespace TeachingAnnotator
                 e.Handled = true;
             }
             UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+        }
+
+        private void InkCanvas_PreviewStylusUp(object sender, StylusEventArgs e)
+        {
+            SetChromeWritingDim(false);
+            if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
+        }
+
+        private void InkCanvas_StylusOutOfRange(object sender, StylusEventArgs e)
+        {
+            SetChromeWritingDim(false);
+            ExitManualEraseMode();
+        }
+
+        private void InkCanvas_LostStylusCapture(object sender, StylusEventArgs e)
+        {
+            SetChromeWritingDim(false);
+            ExitManualEraseMode();
+        }
+
+        private void MainInkCanvas_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            CollapseIslandIfAuto();
+            EnterManualEraseMode();
+            EraseAtPoint(e.GetPosition(MainInkCanvas));
+            MainInkCanvas.CaptureMouse();
+            e.Handled = true;
+        }
+
+        private void MainInkCanvas_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (MainInkCanvas.IsMouseCaptured) MainInkCanvas.ReleaseMouseCapture();
+            if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
+        }
+
+        private void MainInkCanvas_LostMouseCapture(object sender, MouseEventArgs e)
+        {
+            SetChromeWritingDim(false);
+            ExitManualEraseMode();
         }
 
         private void CanvasWrapper_PreviewStylusInAirMove(object sender, StylusEventArgs e)
@@ -2809,33 +2729,8 @@ namespace TeachingAnnotator
             if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
         }
 
-        private void CanvasWrapper_StylusLeave(object sender, StylusEventArgs e)
-        {
-            if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden;
-        }
-
-        private void CanvasWrapper_StylusOutOfRange(object sender, StylusEventArgs e)
-        {
-            _penInRange = false;
-            if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden;
-        }
-
-        private void MainInkCanvas_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            _isRightErasing = true;
-            MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
-            UpdateCursor();
-            e.Handled = true;
-        }
-        private void MainInkCanvas_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            if (_isRightErasing) { _isRightErasing = false; ApplyPenAttributes(); e.Handled = true; }
-        }
-        private void MainInkCanvas_LostMouseCapture(object sender, MouseEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            if (_isRightErasing || _isBarrelErasing) { _isRightErasing = false; _isBarrelErasing = false; ApplyPenAttributes(); }
-        }
+        private void CanvasWrapper_StylusLeave(object sender, StylusEventArgs e) { if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden; }
+        private void CanvasWrapper_StylusOutOfRange(object sender, StylusEventArgs e) { _penInRange = false; if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden; }
 
         private void StartPanning(MouseEventArgs e)
         {
@@ -2858,8 +2753,17 @@ namespace TeachingAnnotator
 
         private void MainInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
+            CollapseIslandIfAuto();
             if (_spaceDown && e.LeftButton == MouseButtonState.Pressed) { StartPanning(e); e.Handled = true; return; }
             if (e.LeftButton != MouseButtonState.Pressed) return;
+
+            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed)
+            {
+                EnterManualEraseMode();
+                EraseAtPoint(e.GetPosition(MainInkCanvas));
+                e.Handled = true;
+                return;
+            }
 
             bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
             if (Keyboard.Modifiers == ModifierKeys.Control && !isSelectOrPointer) { ProcessEyedropper(e.GetPosition(MainInkCanvas)); e.Handled = true; return; }
@@ -2910,6 +2814,13 @@ namespace TeachingAnnotator
 
         private void MainInkCanvas_PreviewMouseMove(object sender, MouseEventArgs e)
         {
+            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed)
+            {
+                EraseAtPoint(e.GetPosition(MainInkCanvas));
+                UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+                e.Handled = true;
+                return;
+            }
             bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
             if (Keyboard.Modifiers == ModifierKeys.Control && e.LeftButton == MouseButtonState.Pressed && !isSelectOrPointer)
             {
@@ -2948,9 +2859,8 @@ namespace TeachingAnnotator
                 MainInkCanvas.IsHitTestVisible = false;
                 LaserInkCanvas.IsHitTestVisible = true;
                 LaserInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+                // Zero-shader GPU-native vibrant core stroke (paired glow added cleanly in StrokesChanged)
                 LaserInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = _laserCoreColor, Width = size, Height = size, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true };
-                if (LaserInkCanvas.Effect is DropShadowEffect dse) { dse.Color = _laserGlowColor; dse.BlurRadius = _settings.LaserGlow; }
-                else LaserInkCanvas.Effect = new DropShadowEffect { Color = _laserGlowColor, BlurRadius = _settings.LaserGlow, ShadowDepth = 0, Opacity = 1.0, RenderingBias = RenderingBias.Performance };
                 LaserInkCanvas.Cursor = inkCursor;
             }
             else
@@ -2968,27 +2878,76 @@ namespace TeachingAnnotator
 
         private void ColorBtn_Click(object sender, RoutedEventArgs e) { ColorPopup.IsOpen = true; }
 
-        // ================= LASER LIFECYCLE ENGINE =================
+        // ================= ZERO-LAG LASER LIFECYCLE =================
         private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
         {
+            CollapseIslandIfAuto();
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
             _isLaserDrawing = true;
             _penInRange = true;
             _lastLaserActivityUtc = DateTime.UtcNow;
+            CancelLaserGroupFade();
         }
-        private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; }
+        private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { _isLaserDrawing = false; }
-        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; }
-        private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; }
+        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { CollapseIslandIfAuto(); _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
+        private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { _isLaserDrawing = false; }
 
         private void ClearLaserStrokes()
         {
-            _laserTickTimer.Stop();
+            _laserHoldTimer.Stop();
+            _laserPerStrokeTimer.Stop();
             _laserStrokes.Clear();
+            LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
+            LaserInkCanvas.Opacity = 1.0;
             _isUpdatingUI = true;
             LaserInkCanvas.Strokes.Clear();
             _isUpdatingUI = false;
+        }
+
+        private void CancelLaserGroupFade()
+        {
+            _laserHoldTimer.Stop();
+            LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
+            LaserInkCanvas.Opacity = 1.0;
+        }
+
+        private void RestartLaserHoldTimer()
+        {
+            if (_settings.LaserPermanent || LaserInkCanvas.Strokes.Count == 0) return;
+            if (_settings.LaserProximityMode == "PerStrokeIndependent") return;
+            _laserHoldTimer.Stop();
+            _laserHoldTimer.Interval = TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserHoldDelay));
+            _laserHoldTimer.Start();
+        }
+
+        private void LaserHold_Tick(object sender, EventArgs e)
+        {
+            _laserHoldTimer.Stop();
+            if (_settings.LaserPermanent || _isLaserDrawing) return;
+
+            bool holdInProx = _settings.LaserProximityMode == "HoldWhileInProximity";
+            bool safetyTimedOut = (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds > 8.0;
+            if (holdInProx && _penInRange && !safetyTimedOut)
+            {
+                _laserHoldTimer.Interval = TimeSpan.FromMilliseconds(250);
+                _laserHoldTimer.Start();
+                return;
+            }
+
+            if (LaserInkCanvas.Strokes.Count == 0) return;
+            var anim = new DoubleAnimation(1.0, 0.0, new Duration(TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserFadeDuration))));
+            anim.Completed += (s, args) =>
+            {
+                _isUpdatingUI = true;
+                LaserInkCanvas.Strokes.Clear();
+                _laserStrokes.Clear();
+                _isUpdatingUI = false;
+                LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
+                LaserInkCanvas.Opacity = 1.0;
+            };
+            LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, anim);
         }
 
         private void LaserInkCanvas_StrokesChanged(object sender, StrokeCollectionChangedEventArgs e)
@@ -2996,69 +2955,67 @@ namespace TeachingAnnotator
             if (_isUpdatingUI) return;
             if (e.Added.Count > 0)
             {
-                DateTime now = DateTime.UtcNow;
-                _lastLaserActivityUtc = now;
-                foreach (Stroke s in e.Added)
+                // Add crisp native GPU-accelerated neon glow stroke behind each core stroke (0 shader cost!)
+                _isUpdatingUI = true;
+                foreach (Stroke core in e.Added)
                 {
-                    _laserStrokes.Add(new LaserStrokeMeta { Stroke = s, BaseColor = s.DrawingAttributes.Color, CreatedUtc = now, AccumulatedSeconds = 0 });
-                }
+                    var glowDa = core.DrawingAttributes.Clone();
+                    glowDa.Width = core.DrawingAttributes.Width * 2.5;
+                    glowDa.Height = core.DrawingAttributes.Height * 2.5;
+                    glowDa.Color = Color.FromArgb(100, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B);
+                    var glowStroke = new Stroke(core.StylusPoints.Clone(), glowDa);
 
-                if (_settings.LaserProximityMode != "PerStrokeIndependent")
-                {
-                    foreach (var m in _laserStrokes)
+                    int idx = LaserInkCanvas.Strokes.IndexOf(core);
+                    if (idx >= 0) LaserInkCanvas.Strokes.Insert(idx, glowStroke);
+                    else LaserInkCanvas.Strokes.Add(glowStroke);
+
+                    if (_settings.LaserProximityMode == "PerStrokeIndependent")
                     {
-                        m.AccumulatedSeconds = 0;
-                        m.Stroke.DrawingAttributes.Color = Color.FromArgb(255, m.BaseColor.R, m.BaseColor.G, m.BaseColor.B);
+                        _laserStrokes.Add(new LaserStrokeMeta { Stroke = glowStroke, BaseColor = glowDa.Color, AccumulatedSeconds = 0 });
+                        _laserStrokes.Add(new LaserStrokeMeta { Stroke = core, BaseColor = core.DrawingAttributes.Color, AccumulatedSeconds = 0 });
                     }
                 }
-                if (!_laserTickTimer.IsEnabled) _laserTickTimer.Start();
+                _isUpdatingUI = false;
+
+                _lastLaserActivityUtc = DateTime.UtcNow;
+                if (_settings.LaserProximityMode == "PerStrokeIndependent")
+                {
+                    if (!_laserPerStrokeTimer.IsEnabled) _laserPerStrokeTimer.Start();
+                }
+                else
+                {
+                    CancelLaserGroupFade();
+                    RestartLaserHoldTimer();
+                }
             }
         }
 
-        private void LaserTick_Elapsed(object sender, EventArgs e)
+        private void LaserPerStroke_Tick(object sender, EventArgs e)
         {
-            if (_laserStrokes.Count == 0) { _laserTickTimer.Stop(); return; }
-            if (_settings.LaserPermanent) return;
-
-            double dt = 0.033;
-            double hold = Math.Max(0.1, _settings.LaserHoldDelay);
-            double fade = Math.Max(0.1, _settings.LaserFadeDuration);
-            bool holdInProx = _settings.LaserProximityMode == "HoldWhileInProximity";
-            bool safetyTimedOut = (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds > 8.0;
-
+            if (_laserStrokes.Count == 0 || _settings.LaserPermanent) { _laserPerStrokeTimer.Stop(); return; }
+            double dt = 0.055, hold = Math.Max(0.1, _settings.LaserHoldDelay), fade = Math.Max(0.1, _settings.LaserFadeDuration);
             var toRemove = new List<LaserStrokeMeta>();
+
             foreach (var m in _laserStrokes)
             {
-                bool paused = _isLaserDrawing || (holdInProx && _penInRange && !safetyTimedOut);
-                if (!paused) m.AccumulatedSeconds += dt;
-
-                if (m.AccumulatedSeconds <= hold)
-                {
-                    if (m.Stroke.DrawingAttributes.Color.A != 255)
-                        m.Stroke.DrawingAttributes.Color = Color.FromArgb(255, m.BaseColor.R, m.BaseColor.G, m.BaseColor.B);
-                }
-                else
+                if (!_isLaserDrawing) m.AccumulatedSeconds += dt;
+                if (m.AccumulatedSeconds > hold)
                 {
                     double t = (m.AccumulatedSeconds - hold) / fade;
                     if (t >= 1.0) toRemove.Add(m);
                     else
                     {
-                        byte alpha = (byte)Math.Clamp(255.0 * (1.0 - t), 1, 255);
+                        byte alpha = (byte)Math.Clamp(m.BaseColor.A * (1.0 - t), 1, 255);
                         m.Stroke.DrawingAttributes.Color = Color.FromArgb(alpha, m.BaseColor.R, m.BaseColor.G, m.BaseColor.B);
                     }
                 }
             }
-
             if (toRemove.Count > 0)
             {
                 _isUpdatingUI = true;
-                foreach (var m in toRemove)
-                {
-                    _laserStrokes.Remove(m);
-                    if (LaserInkCanvas.Strokes.Contains(m.Stroke)) LaserInkCanvas.Strokes.Remove(m.Stroke);
-                }
+                foreach (var m in toRemove) { _laserStrokes.Remove(m); LaserInkCanvas.Strokes.Remove(m.Stroke); }
                 _isUpdatingUI = false;
-                if (_laserStrokes.Count == 0) _laserTickTimer.Stop();
+                if (_laserStrokes.Count == 0) _laserPerStrokeTimer.Stop();
             }
         }
 
@@ -3066,24 +3023,29 @@ namespace TeachingAnnotator
         {
             _penInRange = true;
             _lastLaserActivityUtc = DateTime.UtcNow;
-            if (LaserBtn.IsChecked == true) ShowIslandPulse("Laser Proximity", _laserGlowColor);
         }
 
         private void Window_StylusOutOfRange(object sender, StylusEventArgs e)
         {
             _penInRange = false;
             _isLaserDrawing = false;
+            if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity")
+                RestartLaserHoldTimer();
         }
 
         private void EnforceStrokeZOrder()
         {
             if (MainInkCanvas == null || MainInkCanvas.Strokes.Count == 0) return;
-            var h = new StrokeCollection(); var n = new StrokeCollection();
-            foreach (var s in MainInkCanvas.Strokes) { if (s.DrawingAttributes.IsHighlighter) h.Add(s); else n.Add(s); }
-            bool needsFix = false;
-            for (int i = 0; i < h.Count; i++) { if (MainInkCanvas.Strokes[i] != h[i]) { needsFix = true; break; } }
+            bool seenNormal = false, needsFix = false;
+            foreach (var s in MainInkCanvas.Strokes)
+            {
+                if (s.DrawingAttributes.IsHighlighter) { if (seenNormal) { needsFix = true; break; } }
+                else seenNormal = true;
+            }
             if (!needsFix) return;
 
+            var h = new StrokeCollection(); var n = new StrokeCollection();
+            foreach (var s in MainInkCanvas.Strokes) { if (s.DrawingAttributes.IsHighlighter) h.Add(s); else n.Add(s); }
             var selected = MainInkCanvas.GetSelectedStrokes();
             _isUpdatingUI = true; MainInkCanvas.Strokes.Clear(); MainInkCanvas.Strokes.Add(h); MainInkCanvas.Strokes.Add(n); _isUpdatingUI = false;
             if (selected != null && selected.Count > 0) MainInkCanvas.Select(selected);
@@ -3135,9 +3097,13 @@ namespace TeachingAnnotator
             if (pts.Count < 8) return input;
             Point start = (Point)pts[0], end = (Point)pts[pts.Count - 1];
             Rect bounds = input.GetBounds();
-            double dEnd = Math.Sqrt(Math.Pow(end.X - start.X, 2) + Math.Pow(end.Y - start.Y, 2));
+            double dEnd = Math.Sqrt((end.X - start.X) * (end.X - start.X) + (end.Y - start.Y) * (end.Y - start.Y));
             double len = 0;
-            for (int i = 1; i < pts.Count; i++) len += Math.Sqrt(Math.Pow(pts[i].X - pts[i - 1].X, 2) + Math.Pow(pts[i].Y - pts[i - 1].Y, 2));
+            for (int i = 1; i < pts.Count; i++)
+            {
+                double dx = pts[i].X - pts[i - 1].X, dy = pts[i].Y - pts[i - 1].Y;
+                len += Math.Sqrt(dx * dx + dy * dy);
+            }
             bool isClosed = dEnd < Math.Max(20.0, (bounds.Width + bounds.Height) * 0.16);
 
             if (isClosed && bounds.Width > 12 && bounds.Height > 12)
@@ -3191,7 +3157,7 @@ namespace TeachingAnnotator
 
         private StylusPointCollection SmoothAndTaperPoints(StylusPointCollection points)
         {
-            if (points == null || points.Count < 3) return points;
+            if (points == null || points.Count < 5) return points;
             var sm = new StylusPointCollection { points[0] };
             for (int i = 1; i < points.Count - 1; i++)
             {
@@ -3201,7 +3167,8 @@ namespace TeachingAnnotator
                 float p = curr.PressureFactor;
                 if (_settings.PressureEnabled)
                 {
-                    double dist = Math.Sqrt(Math.Pow(curr.X - prev.X, 2) + Math.Pow(curr.Y - prev.Y, 2));
+                    double dx = curr.X - prev.X, dy = curr.Y - prev.Y;
+                    double dist = Math.Sqrt(dx * dx + dy * dy);
                     float vFac = (float)Math.Clamp(1.0 - (dist / 120.0), 0.78, 1.0);
                     p = Math.Clamp(p * vFac, 0.05f, 1.0f);
                 }
@@ -3276,28 +3243,23 @@ namespace TeachingAnnotator
 
             if (LaserBtn.IsChecked == true)
             {
-                CustomDotCursor.StrokeThickness = 0;
+                CustomDotCursor.StrokeThickness = 2.0;
+                CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(165, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B));
                 CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor);
-                CursorGlow.Color = _laserGlowColor;
-                CursorGlow.Opacity = 0.95;
-                CursorGlow.BlurRadius = Math.Min(18, _settings.LaserGlow * 0.6);
-                CursorGlow.ShadowDepth = 0;
-                size = Math.Max(6, size + 3);
+                size = Math.Max(8, size + 5);
             }
-            else if (EraserBtn.IsChecked == true || _isBarrelErasing || _isRightErasing)
+            else if (EraserBtn.IsChecked == true || _isManualErasing)
             {
                 size = _settings.StrokeEraserEnabled ? 18 : size * 4;
                 CustomDotCursor.StrokeThickness = 1.4;
                 CustomDotCursor.Stroke = new SolidColorBrush(Colors.Gray);
                 CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(85, 255, 255, 255));
-                CursorGlow.Opacity = 0;
             }
             else
             {
                 if (HighlightBtn.IsChecked == true) { size *= 3; c = Color.FromArgb(90, c.R, c.G, c.B); }
                 CustomDotCursor.StrokeThickness = 0;
                 CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(180, c.R, c.G, c.B));
-                CursorGlow.Color = Colors.Black; CursorGlow.Opacity = 0.35; CursorGlow.BlurRadius = 3; CursorGlow.ShadowDepth = 1;
             }
             CustomDotCursor.Width = size;
             CustomDotCursor.Height = size;
@@ -3323,7 +3285,6 @@ namespace TeachingAnnotator
         {
             string txt = Math.Round(_zoom * 100) + "%";
             if (ZoomPercentInput != null) ZoomPercentInput.Text = txt;
-            if (IslandZoomText != null) IslandZoomText.Text = txt;
         }
 
         private void PerformZoom(double delta, Point? mousePos = null)
@@ -3652,7 +3613,6 @@ namespace TeachingAnnotator
             }
         }
 
-        // Tunneling PreviewKeyDown ensures Ctrl+A / Ctrl+Z / etc. fire BEFORE InkCanvas CommandBindings swallow them
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (NotebookView.Visibility != Visibility.Visible) return;
@@ -3704,7 +3664,6 @@ namespace TeachingAnnotator
                 if (e.Key >= Key.D1 && e.Key <= Key.D9) { int idx = e.Key - Key.D1; if (idx < _proInks.Length) SetInkColor(_proInks[idx].Hex); e.Handled = true; return; }
                 if (e.Key == Key.D0 && _proInks.Length > 9) { SetInkColor(_proInks[9].Hex); e.Handled = true; return; }
 
-                // BUG-01 FIX: Ctrl+A switches to Select mode BEFORE calling Select(Strokes) and prevents InkCanvas from swallowing it
                 if (e.Key == Key.A)
                 {
                     e.Handled = true;
@@ -3799,7 +3758,7 @@ if [ "$NO_BUILD" = false ]; then
   echo "==> Source written. Restoring + building (Release)..."
   dotnet build -c Release
   echo ""
-  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v200 (Liquid Glass + Dynamic Island)."
+  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v201 (Zero-Lag Liquid Glass)."
   echo "    Run the app:  dotnet run -c Release"
   echo "    Or the exe:   bin/Release/net8.0-windows10.0.19041.0/Anydraw.exe"
 else
