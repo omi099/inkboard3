@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 set -e
 NO_BUILD=false
@@ -1928,7 +1929,13 @@ namespace TeachingAnnotator
                     if (_settings.ScribbleEraseEnabled && IsScribble(newStroke))
                     {
                         var scribblePts = newStroke.StylusPoints.Select(p => (Point)p).ToList();
-                        var hits = MainInkCanvas.Strokes.Where(s => s != stroke && !e.Added.Contains(s) && s.HitTest(scribblePts, 4.0)).ToList();
+                        Rect scribbleBounds = newStroke.GetBounds();
+                        var hits = MainInkCanvas.Strokes.Where(s =>
+                            s != stroke &&
+                            !e.Added.Contains(s) &&
+                            s.GetBounds().IntersectsWith(scribbleBounds) &&
+                            scribblePts.Any(pt => s.HitTest(pt, 6.0))
+                        ).ToList();
                         if (hits.Count > 0) { foreach (var h in hits) { finalRemoved.Add(h); MainInkCanvas.Strokes.Remove(h); } continue; }
                     }
                     finalAdded.Add(newStroke);
@@ -2493,4 +2500,3 @@ if [ "$NO_BUILD" = false ]; then
 else
   echo "==> Source written (--no-build mode)."
 fi
-
