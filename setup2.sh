@@ -78,55 +78,366 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     StylusInRange="Window_StylusInRange" StylusOutOfRange="Window_StylusOutOfRange"
     StateChanged="Window_StateChanged" FontFamily="Segoe UI Variable, Segoe UI, Helvetica, Arial, sans-serif" Background="#09090B">
 
-<WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6"/></WindowChrome.WindowChrome>
+<WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6"/>
+</WindowChrome.WindowChrome>
 
 <Window.Resources>
-<Style TargetType="ToolTip">
-    <Setter Property="Background" Value="#121214"/><Setter Property="Foreground" Value="#F8FAFC"/><Setter Property="BorderBrush" Value="#2AFFFFFF"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,6"/><Setter Property="Placement" Value="Top"/><Setter Property="VerticalOffset" Value="-8"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"><Border.Effect><DropShadowEffect Color="Black" Opacity="0.5" BlurRadius="10" ShadowDepth="4"/></Border.Effect><ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/></Border></ControlTemplate></Setter.Value></Setter>
-</Style>
-<Style TargetType="Button" x:Key="DropdownItem">
-    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#94A3B8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="12,8"/><Setter Property="Margin" Value="0,2"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Medium"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-</Style>
-<Style TargetType="Button" x:Key="IconButton">
-    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#94A3B8"/><Setter Property="Cursor" Value="Hand"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-</Style>
-<Style TargetType="Button" x:Key="CaptionButton">
-    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#94A3B8"/><Setter Property="Width" Value="46"/><Setter Property="Height" Value="32"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
-    <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#22FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
-</Style>
-<Style TargetType="Button" x:Key="CloseCaptionButton" BasedOn="{StaticResource CaptionButton}"><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E81123"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
-<Style TargetType="RadioButton" x:Key="GlassTool">
-    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#94A3B8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="2,0"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,8"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-</Style>
-<Style TargetType="ToggleButton" x:Key="MenuToggle">
-    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#94A3B8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="10,7"/><Setter Property="Margin" Value="2,0"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton"><Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="#33FFFFFF"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-</Style>
-<Style x:Key="ScrollThumb" TargetType="Thumb"><Setter Property="Background" Value="#2AFFFFFF"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/></ControlTemplate></Setter.Value></Setter></Style>
-<Style TargetType="ScrollBar"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Width" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track></Border><ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter><Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger></Style.Triggers></Style>
-<Style TargetType="Thumb" x:Key="ResizeThumbStyle">
-    <Setter Property="Background" Value="#38BDF8"/>
-    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18"><Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="2"/></Ellipse.Effect></Ellipse></ControlTemplate></Setter.Value></Setter>
-</Style>
+    <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="#141417"/>
+        <Setter Property="Foreground" Value="#F8FAFC"/>
+        <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Placement" Value="Top"/>
+        <Setter Property="VerticalOffset" Value="-8"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <Border.Effect><DropShadowEffect Color="Black" Opacity="0.55" BlurRadius="12" ShadowDepth="4"/></Border.Effect>
+                        <ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="#E2E8F0"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                        <Border x:Name="box" Width="16" Height="16" CornerRadius="4" Background="#09090B" BorderBrush="#475569" BorderThickness="1.2" Margin="0,0,9,0" VerticalAlignment="Center">
+                            <Path x:Name="check" Data="M 3 8 L 6.5 11.5 L 13 4.5" Stroke="#09090B" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="box" Property="BorderBrush" Value="#38BDF8"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="box" Property="Background" Value="#38BDF8"/>
+                            <Setter TargetName="box" Property="BorderBrush" Value="#38BDF8"/>
+                            <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OverlayRadio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="#E2E8F0"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                        <Border x:Name="ring" Width="16" Height="16" CornerRadius="8" Background="#09090B" BorderBrush="#475569" BorderThickness="1.4" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Ellipse x:Name="dot" Width="8" Height="8" Fill="#38BDF8" Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ring" Property="BorderBrush" Value="#38BDF8"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="ring" Property="BorderBrush" Value="#38BDF8"/>
+                            <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Slider">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid Height="22" Background="Transparent">
+                        <Border Height="4" CornerRadius="2" Background="#26FFFFFF" VerticalAlignment="Center"/>
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Height="4" CornerRadius="2" Background="#38BDF8" VerticalAlignment="Center"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Height="4" Background="Transparent"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Ellipse x:Name="knob" Width="13" Height="13" Fill="#F8FAFC" Stroke="#09090B" StrokeThickness="1.5"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="knob" Property="Fill" Value="#38BDF8"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ContextMenu">
+        <Setter Property="Background" Value="#141417"/>
+        <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <Border.Effect><DropShadowEffect Color="Black" Opacity="0.65" BlurRadius="20" ShadowDepth="8"/></Border.Effect>
+                        <ItemsPresenter/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="#CBD5E1"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="itemBg" Background="Transparent" CornerRadius="6" Padding="12,7" Margin="0,1">
+                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="itemBg" Property="Background" Value="#28FFFFFF"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <Rectangle Height="1" Fill="#1EFFFFFF" Margin="6,4"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" x:Key="DropdownItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#CBD5E1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="#26FFFFFF"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="Button" x:Key="IconButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="#26FFFFFF"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.32"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="Button" x:Key="CaptionButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="Width" Value="46"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#22FFFFFF"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="Button" x:Key="CloseCaptionButton" BasedOn="{StaticResource CaptionButton}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#E81123"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="RadioButton" x:Key="GlassTool">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10" Padding="9,7">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#24FFFFFF"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#2638BDF8"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="#7738BDF8"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ToggleButton" x:Key="MenuToggle">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#CBD5E1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#26FFFFFF"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#30FFFFFF"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="#2AFFFFFF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Width" Value="10"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Border Background="{TemplateBinding Background}">
+                        <Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="Thumb" x:Key="ResizeThumbStyle">
+        <Setter Property="Background" Value="#38BDF8"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18" Stroke="#09090B" StrokeThickness="2">
+                        <Ellipse.Effect><DropShadowEffect Color="Black" BlurRadius="6" ShadowDepth="2"/></Ellipse.Effect>
+                    </Ellipse>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </Window.Resources>
 
 <Grid x:Name="RootGrid" Background="Transparent">
 <!-- ============ LIBRARY VIEW ============ -->
 <Grid x:Name="LibraryView" Visibility="Visible">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-    <Border Grid.Row="0" Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="0,0,0,1" MouseLeftButtonDown="Header_MouseDown">
-        <Grid Height="50">
+    <Border Grid.Row="0" Background="#121214" BorderBrush="#1EFFFFFF" BorderThickness="0,0,0,1" MouseLeftButtonDown="Header_MouseDown">
+        <Grid Height="52">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0">
-                <Path Data="M12 2 L2 22 L6 22 L12 10 L18 22 L22 22 Z" Fill="#EDE5DC" Height="20" Stretch="Uniform" Margin="0,0,10,0"/>
-                <TextBlock Text="Apex Library" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                <Path Data="M12 2 L2 22 L6 22 L12 10 L18 22 L22 22 Z" Fill="#EDE5DC" Height="20" Stretch="Uniform" Margin="0,0,12,0"/>
+                <TextBlock Text="Apex Library" FontSize="17" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
             </StackPanel>
-            <Border Grid.Column="1" Width="280" Margin="0,0,24,0" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="8" WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border Grid.Column="1" Width="280" Margin="0,0,20,0" Background="#09090B" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="8" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Grid>
                     <TextBlock x:Name="SearchPlaceholder" Text="Search workspaces..." Foreground="#64748B" Padding="12,8" VerticalAlignment="Center" IsHitTestVisible="False"/>
                     <TextBox x:Name="LibrarySearchBox" Padding="12,8" VerticalContentAlignment="Center" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextChanged="LibrarySearch_TextChanged" ToolTip="Search workspaces"/>
@@ -147,21 +458,21 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 <!-- ============ NOTEBOOK VIEW ============ -->
 <Grid x:Name="NotebookView" Visibility="Collapsed">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-    <Border Grid.Row="0" Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="0,0,0,1" Panel.ZIndex="100" MouseLeftButtonDown="Header_MouseDown">
+    <Border Grid.Row="0" Background="#121214" BorderBrush="#1EFFFFFF" BorderThickness="0,0,0,1" Panel.ZIndex="100" MouseLeftButtonDown="Header_MouseDown">
         <Grid Height="46">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Button Style="{StaticResource IconButton}" Click="BackToLibrary_Click" ToolTip="Back to Library" Padding="8">
-                    <Path Data="M 14 18 L 8 12 L 14 6" Stroke="White" StrokeThickness="2.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Height="14" Stretch="Uniform"/>
+                    <Path Data="M 14 18 L 8 12 L 14 6" Stroke="White" StrokeThickness="2.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Height="14" Stretch="Uniform"/>
                 </Button>
                 <TextBlock x:Name="NotebookTitleText" Text="Workspace" Foreground="White" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="12,0" Cursor="Hand" MouseLeftButtonUp="NotebookTitle_Click" ToolTip="Click to rename workspace"/>
             </StackPanel>
             <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="10,0" WindowChrome.IsHitTestVisibleInChrome="True">
                 <StackPanel x:Name="SectionTabsPanel" Orientation="Horizontal" VerticalAlignment="Bottom"/>
             </ScrollViewer>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,16,0" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource IconButton}" Click="ToggleSidebar_Click" ToolTip="Toggle Sidebar (Ctrl+B)" Padding="10,8" Margin="2,0"><Path Data="M 2 4 L 14 4 M 2 8 L 14 8 M 2 12 L 14 12" Stroke="White" StrokeThickness="1.5" Stretch="Uniform" Height="14"/></Button>
-                <Button Style="{StaticResource IconButton}" Click="AddSection_Click" ToolTip="Add Section" Padding="10,8" Margin="2,0"><TextBlock Text="+ Section" FontWeight="SemiBold" Foreground="White"/></Button>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource IconButton}" Click="ToggleSidebar_Click" ToolTip="Toggle Sidebar (Ctrl+B)" Padding="10,8" Margin="2,0"><Path Data="M 2 4 L 14 4 M 2 8 L 14 8 M 2 12 L 14 12" Stroke="White" StrokeThickness="1.5" Stretch="Uniform" Height="13"/></Button>
+                <Button Style="{StaticResource IconButton}" Click="AddSection_Click" ToolTip="Add Section" Padding="10,8" Margin="2,0"><TextBlock Text="+ Section" FontWeight="SemiBold" FontSize="12.5" Foreground="White"/></Button>
             </StackPanel>
             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top">
                 <Button Style="{StaticResource CaptionButton}" Click="Min_Click"><Path Data="M 1 5 L 9 5" Stroke="#94A3B8" StrokeThickness="1"/></Button>
@@ -174,10 +485,10 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     <Grid Grid.Row="1">
         <Grid.ColumnDefinitions><ColumnDefinition x:Name="SidebarColumn" Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         
-        <Border Grid.Column="0" Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="#121214" BorderBrush="#1EFFFFFF" BorderThickness="0,0,1,0">
             <DockPanel>
                 <Button DockPanel.Dock="Bottom" Style="{StaticResource IconButton}" Click="AddPage_Click" Margin="14" Padding="10" ToolTip="Add Page to Section (Ctrl+Right)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Text="+" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Text="Add Page" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="+" Foreground="#38BDF8" FontWeight="Bold" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Text="Add Page" Foreground="White" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/></StackPanel>
                 </Button>
                 <ScrollViewer x:Name="ThumbScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PageThumbPanel" Margin="14"/></ScrollViewer>
             </DockPanel>
@@ -221,27 +532,27 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
             </ScrollViewer>
 
             <!-- FLOATING TOOLBAR -->
-            <Border x:Name="MainToolbar" Background="#E6121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="18" Padding="8,6" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,22" Panel.ZIndex="600">
+            <Border x:Name="MainToolbar" Background="#E6121214" BorderBrush="#28FFFFFF" BorderThickness="1" CornerRadius="16" Padding="8,5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,22" Panel.ZIndex="600">
                 <Border.RenderTransform><TranslateTransform x:Name="ToolbarTransform" X="0" Y="0"/></Border.RenderTransform>
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="40" Opacity="0.65" ShadowDepth="12" Direction="270"/></Border.Effect>
                 <WrapPanel x:Name="ToolbarWrapPanel" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="ToolbarDrag_MouseDown" MouseMove="ToolbarDrag_MouseMove" MouseLeftButtonUp="ToolbarDrag_MouseUp" LostMouseCapture="ToolbarDrag_LostCapture" Padding="6,10" Margin="2,0,4,0" ToolTip="Drag Toolbar">
-                        <Path Data="M 2 4 A 1 1 0 1 1 2 6 A 1 1 0 1 1 2 4 Z M 2 11 A 1 1 0 1 1 2 13 A 1 1 0 1 1 2 11 Z M 2 18 A 1 1 0 1 1 2 20 A 1 1 0 1 1 2 18 Z M 8 4 A 1 1 0 1 1 8 6 A 1 1 0 1 1 8 4 Z M 8 11 A 1 1 0 1 1 8 13 A 1 1 0 1 1 8 11 Z M 8 18 A 1 1 0 1 1 8 20 A 1 1 0 1 1 8 18 Z" Fill="#94A3B8" Stretch="Uniform" Width="7"/>
+                        <Path Data="M 2 4 A 1 1 0 1 1 2 6 A 1 1 0 1 1 2 4 Z M 2 11 A 1 1 0 1 1 2 13 A 1 1 0 1 1 2 11 Z M 2 18 A 1 1 0 1 1 2 20 A 1 1 0 1 1 2 18 Z M 8 4 A 1 1 0 1 1 8 6 A 1 1 0 1 1 8 4 Z M 8 11 A 1 1 0 1 1 8 13 A 1 1 0 1 1 8 11 Z M 8 18 A 1 1 0 1 1 8 20 A 1 1 0 1 1 8 18 Z" Fill="#64748B" Stretch="Uniform" Width="7"/>
                     </Border>
 
                     <ToggleButton x:Name="FileMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="File &amp; Export">
                         <StackPanel Orientation="Horizontal"><TextBlock Text="File" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
                     </ToggleButton>
                     <Popup x:Name="FileMenuPopup" PlacementTarget="{Binding ElementName=FileMenuToggle}" IsOpen="{Binding IsChecked, ElementName=FileMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="8" MinWidth="230">
-                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="20" Opacity="0.6" ShadowDepth="8"/></Border.Effect>
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="8" MinWidth="235">
+                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="24" Opacity="0.65" ShadowDepth="8"/></Border.Effect>
                             <StackPanel>
                                 <Button Style="{StaticResource DropdownItem}" Click="ImportPdf_Click" Content="Import PDF (Ctrl+I)"/>
                                 <Button Style="{StaticResource DropdownItem}" Click="ImportImage_Click" Content="Import Image Background"/>
                                 <Button Style="{StaticResource DropdownItem}" Click="RemoveBackground_Click" Content="Convert to Blank Canvas"/>
                                 <Button Style="{StaticResource DropdownItem}" Click="Export_Click" Content="Export Section to PDF (Ctrl+E)"/>
-                                <Rectangle Height="1" Fill="#1AFFFFFF" Margin="4,4"/>
-                                <Button Style="{StaticResource DropdownItem}" Click="ClearInk_Click" Content="Clear Page Ink (Ctrl+Shift+C)" Foreground="#F43F5E"/>
+                                <Rectangle Height="1" Fill="#1EFFFFFF" Margin="4,5"/>
+                                <Button Style="{StaticResource DropdownItem}" Click="ClearInk_Click" Content="Clear Page Ink (Ctrl+Shift+C)" Foreground="#FB7185"/>
                             </StackPanel>
                         </Border>
                     </Popup>
@@ -250,8 +561,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <StackPanel Orientation="Horizontal"><TextBlock Text="Canvas" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
                     </ToggleButton>
                     <Popup x:Name="CanvasMenuPopup" PlacementTarget="{Binding ElementName=CanvasMenuToggle}" IsOpen="{Binding IsChecked, ElementName=CanvasMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="360">
-                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="20" Opacity="0.6" ShadowDepth="8"/></Border.Effect>
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="365">
+                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="24" Opacity="0.65" ShadowDepth="8"/></Border.Effect>
                             <StackPanel>
                                 <Grid Margin="0,0,0,12">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -282,11 +593,11 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                         <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="9" Content="Engineering"/>
                                     </StackPanel>
                                 </Grid>
-                                <Rectangle Height="1" Fill="#2AFFFFFF" Margin="0,4,0,10"/>
+                                <Rectangle Height="1" Fill="#1EFFFFFF" Margin="0,4,0,10"/>
                                 <Grid Margin="0,2">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Grid Spacing / Gap (px)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/>
-                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="4">
+                                    <TextBlock Grid.Column="0" Text="Grid Spacing / Gap (px)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/>
+                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="6">
                                         <TextBox x:Name="GridGapInput" Text="40" Width="56" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/>
                                     </Border>
                                 </Grid>
@@ -298,52 +609,52 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <StackPanel Orientation="Horizontal"><TextBlock Text="Config" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
                     </ToggleButton>
                     <Popup x:Name="SettingsMenuPopup" PlacementTarget="{Binding ElementName=SettingsMenuToggle}" IsOpen="{Binding IsChecked, ElementName=SettingsMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="295">
-                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="20" Opacity="0.6" ShadowDepth="8"/></Border.Effect>
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="300">
+                            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="24" Opacity="0.65" ShadowDepth="8"/></Border.Effect>
                             <StackPanel>
-                                <TextBlock Text="SYSTEM &amp; ENGINE" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
-                                <CheckBox x:Name="LightModeToggle" Content="Paper Mode (Warm Sepia Default)" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="StrokeEraserToggle" Content="Stroke Eraser (vs Point)" IsChecked="True" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="PenOnlyToggle" Content="Strict Palm Rejection" IsChecked="True" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="AutoExpandToggle" Content="Auto-Expand Infinite Canvas" IsChecked="True" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <TextBlock Text="SYSTEM &amp; ENGINE" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="LightModeToggle" Content="Paper Mode (Warm Sepia Default)" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="StrokeEraserToggle" Content="Stroke Eraser (vs Point)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="PenOnlyToggle" Content="Strict Palm Rejection" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="AutoExpandToggle" Content="Auto-Expand Infinite Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
 
                                 <TextBlock Text="INK OPACITY OVERRIDE" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                <CheckBox x:Name="EnableInkOpacityToggle" Content="Custom Ink Opacity" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="EnableInkOpacityToggle" Content="Custom Ink Opacity" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <Grid Margin="0,4">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/>
+                                    <TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="84" VerticalAlignment="Center" ValueChanged="Setting_Changed"/>
+                                        <Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/>
                                         <TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/>
                                     </StackPanel>
                                 </Grid>
 
                                 <TextBlock Text="LASER CONFIG &amp; GLOW" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                <CheckBox x:Name="LaserPermanentToggle" Content="Permanent Laser" Foreground="White" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="LaserPermanentToggle" Content="Permanent Laser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <Grid Margin="0,4">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Laser Core (Hex)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/>
-                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="4">
+                                    <TextBlock Grid.Column="0" Text="Laser Core (Hex)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/>
+                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="6">
                                         <TextBox x:Name="LaserCoreHexInput" Text="#FFFFFF" Width="70" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/>
                                     </Border>
                                 </Grid>
                                 <Grid Margin="0,4">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/>
-                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="4">
+                                    <TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/>
+                                    <Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="6">
                                         <TextBox x:Name="LaserGlowHexInput" Text="#A33830" Width="70" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/>
                                     </Border>
                                 </Grid>
-                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Hold (sec)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="4"><TextBox x:Name="LaserHoldInput" Text="1.2" Width="48" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Fade (sec)" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="4"><TextBox x:Name="LaserFadeInput" Text="0.6" Width="48" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Hold (sec)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserHoldInput" Text="1.2" Width="48" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Fade (sec)" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserFadeInput" Text="0.6" Width="48" Padding="4" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
                                 <Grid Margin="0,4">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Glow Radius" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="12"/>
+                                    <TextBlock Grid.Column="0" Text="Glow Radius" Foreground="#CBD5E1" VerticalAlignment="Center" FontSize="12"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <Slider x:Name="LaserGlowSlider" Minimum="1" Maximum="50" Value="24" Width="84" VerticalAlignment="Center" ValueChanged="Setting_Changed"/>
+                                        <Slider x:Name="LaserGlowSlider" Minimum="1" Maximum="50" Value="24" Width="88" ValueChanged="Setting_Changed"/>
                                         <TextBlock Text="{Binding Value, ElementName=LaserGlowSlider, StringFormat=F0}" Width="36" Foreground="White" TextAlignment="Center" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
@@ -351,40 +662,40 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </Border>
                     </Popup>
 
-                    <Rectangle Width="1" Fill="#2AFFFFFF" Margin="8,6"/>
+                    <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,6"/>
 
                     <Button x:Name="UndoBtn" Style="{StaticResource IconButton}" Click="UndoBtn_Click" ToolTip="Undo (Ctrl+Z)" Padding="8">
-                        <Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="16" Stretch="Uniform"/>
+                        <Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="15" Stretch="Uniform"/>
                     </Button>
                     <Button x:Name="RedoBtn" Style="{StaticResource IconButton}" Click="RedoBtn_Click" ToolTip="Redo (Ctrl+Y)" Padding="8">
-                        <Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="16" Stretch="Uniform"/>
+                        <Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="15" Stretch="Uniform"/>
                     </Button>
 
-                    <Rectangle Width="1" Fill="#2AFFFFFF" Margin="8,6"/>
+                    <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,6"/>
 
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="PointerBtn" Checked="Tool_Checked" ToolTip="Pan / Select (Esc) — Hold Space anywhere to Pan"><Path Data="M 6 4 L 14 24 L 17 17 L 24 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="SelectBtn" Checked="Tool_Checked" ToolTip="Smart Lasso (S)"><Path Data="M 4 10 C 6 4, 12 6, 18 8 C 22 10, 16 20, 10 18 C 4 16, 2 16, 4 10 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeDashArray="3,2" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="PenBtn" IsChecked="True" Checked="Tool_Checked" ToolTip="Pro Pen (P) — Hold Shift for Perfect Shapes"><Path Data="M 18 4 L 20 6 L 9 17 L 4 18 L 5 13 Z M 16 6 L 18 8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="HighlightBtn" Checked="Tool_Checked" ToolTip="Highlighter (M)"><Path Data="M 16 4 L 20 8 L 8 20 L 2 20 L 2 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="LaserBtn" Checked="Tool_Checked" ToolTip="Neon Laser (L)"><Path Data="M 7 17 L 15 9 A 2 2 0 0 1 18 12 L 10 20 A 2 2 0 0 1 7 17 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
-                    <RadioButton Style="{StaticResource GlassTool}" x:Name="EraserBtn" Checked="Tool_Checked" ToolTip="Smart Eraser (E) — Or Right-Click Hold"><Path Data="M 18 4 L 22 8 L 12 18 L 6 12 Z M 12 18 L 2 18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.2" StrokeLineJoin="Round" Fill="Transparent" Height="18" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="PointerBtn" Checked="Tool_Checked" ToolTip="Pan / Select (Esc) — Hold Space anywhere to Pan"><Path Data="M 6 4 L 14 24 L 17 17 L 24 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="SelectBtn" Checked="Tool_Checked" ToolTip="Smart Lasso (S)"><Path Data="M 4 10 C 6 4, 12 6, 18 8 C 22 10, 16 20, 10 18 C 4 16, 2 16, 4 10 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeDashArray="3,2" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="PenBtn" IsChecked="True" Checked="Tool_Checked" ToolTip="Pro Pen (P) — Hold Shift for Perfect Shapes"><Path Data="M 18 4 L 20 6 L 9 17 L 4 18 L 5 13 Z M 16 6 L 18 8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="HighlightBtn" Checked="Tool_Checked" ToolTip="Highlighter (M)"><Path Data="M 16 4 L 20 8 L 8 20 L 2 20 L 2 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="LaserBtn" Checked="Tool_Checked" ToolTip="Neon Laser (L)"><Path Data="M 7 17 L 15 9 A 2 2 0 0 1 18 12 L 10 20 A 2 2 0 0 1 7 17 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
+                    <RadioButton Style="{StaticResource GlassTool}" x:Name="EraserBtn" Checked="Tool_Checked" ToolTip="Smart Eraser (E) — Or Right-Click Hold"><Path Data="M 18 4 L 22 8 L 12 18 L 6 12 Z M 12 18 L 2 18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
 
-                    <Rectangle Width="1" Fill="#2AFFFFFF" Margin="8,6"/>
+                    <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,6"/>
 
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0">
-                        <Button x:Name="QuickInk1" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 1 (Right-click to save current ink)"><Ellipse x:Name="QuickInk1Dot" Width="16" Height="16" Fill="#1D4473" Stroke="#40FFFFFF" StrokeThickness="1"/></Button>
-                        <Button x:Name="QuickInk2" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 2 (Right-click to save current ink)"><Ellipse x:Name="QuickInk2Dot" Width="16" Height="16" Fill="#A33830" Stroke="#40FFFFFF" StrokeThickness="1"/></Button>
-                        <Button x:Name="QuickInk3" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 3 (Right-click to save current ink)"><Ellipse x:Name="QuickInk3Dot" Width="16" Height="16" Fill="#3B3530" Stroke="#40FFFFFF" StrokeThickness="1"/></Button>
+                        <Button x:Name="QuickInk1" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 1 (Right-click to save current ink)"><Ellipse x:Name="QuickInk1Dot" Width="16" Height="16" Fill="#1D4473" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
+                        <Button x:Name="QuickInk2" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 2 (Right-click to save current ink)"><Ellipse x:Name="QuickInk2Dot" Width="16" Height="16" Fill="#A33830" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
+                        <Button x:Name="QuickInk3" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 3 (Right-click to save current ink)"><Ellipse x:Name="QuickInk3Dot" Width="16" Height="16" Fill="#3B3530" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
                     </StackPanel>
 
                     <Button x:Name="ColorBtn" Style="{StaticResource IconButton}" Click="ColorBtn_Click" ToolTip="Full Ink &amp; Canvas Spectrum" Margin="2,0" Padding="6">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse x:Name="ActiveColorIndicator" Width="20" Height="20" Fill="#1D4473" Stroke="#60FFFFFF" StrokeThickness="1.5"/>
+                            <Ellipse x:Name="ActiveColorIndicator" Width="20" Height="20" Fill="#1D4473" Stroke="#70FFFFFF" StrokeThickness="1.5"/>
                             <TextBlock Text="&#9662;" Foreground="White" FontSize="9" Margin="6,2,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Popup x:Name="ColorPopup" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" PlacementTarget="{Binding ElementName=ColorBtn}" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="16" Padding="16">
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="16" Padding="16">
                             <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" Opacity="0.7" ShadowDepth="10"/></Border.Effect>
                             <StackPanel>
                                 <TextBlock Text="INK SPECTRUM (Ctrl+1..9)" Foreground="#94A3B8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
@@ -400,42 +711,42 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </Border>
                     </Popup>
 
-                    <Rectangle Width="1" Fill="#2AFFFFFF" Margin="8,6"/>
-                    <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="50" Value="2.8" Width="85" VerticalAlignment="Center" Margin="4,0" ValueChanged="Size_Changed" IsMoveToPointEnabled="True"/>
+                    <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,6"/>
+                    <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="50" Value="2.8" Width="85" Margin="4,0" ValueChanged="Size_Changed" IsMoveToPointEnabled="True"/>
                     <TextBox x:Name="SizeInput" Text="{Binding Value, ElementName=SizeSlider, Mode=OneWay, StringFormat=F1}" Width="34" TextAlignment="Center" VerticalAlignment="Center" Margin="2,0,4,0" FontWeight="Bold" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" KeyDown="SizeInput_KeyDown" LostFocus="SizeInput_LostFocus"/>
                 </WrapPanel>
             </Border>
 
             <!-- STATUS CONTROL PANEL -->
-            <Border x:Name="StatusControlPanel" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,22" Background="#E6121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="6,5" Panel.ZIndex="600">
+            <Border x:Name="StatusControlPanel" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,22" Background="#E6121214" BorderBrush="#28FFFFFF" BorderThickness="1" CornerRadius="14" Padding="6,5" Panel.ZIndex="600">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" Opacity="0.5" ShadowDepth="8"/></Border.Effect>
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource IconButton}" Click="PrevPage_Click" Padding="8,5" ToolTip="Previous Page (Ctrl+Left)"><Path Data="M 6 10 L 2 6 L 6 2" Stroke="White" StrokeThickness="2" Fill="Transparent" Stretch="Uniform" Width="6" Height="10"/></Button>
                     <TextBox x:Name="PageNumberInput" Text="1" Width="28" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus"/>
                     <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="#94A3B8" VerticalAlignment="Center" FontSize="13" Margin="2,0,4,0" FontWeight="SemiBold"/>
                     <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="8,5" ToolTip="Next Page / Add New (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="White" StrokeThickness="2" Fill="Transparent" Stretch="Uniform" Width="6" Height="10"/></Button>
-                    <Rectangle Width="1" Fill="#2AFFFFFF" Margin="6,4" VerticalAlignment="Stretch"/>
+                    <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,4" VerticalAlignment="Stretch"/>
                     <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="8,4" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
                     <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" Width="48" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus"/>
                     <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="8,4" ToolTip="Zoom In"><TextBlock Text="+" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
-                    <Button Style="{StaticResource IconButton}" Click="FitZoom_Click" Padding="7,4" ToolTip="Fit Page to Screen (F)"><TextBlock Text="Fit" Foreground="#94A3B8" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/></Button>
+                    <Button Style="{StaticResource IconButton}" Click="FitZoom_Click" Padding="7,4" ToolTip="Fit Page to Screen (F)"><TextBlock Text="Fit" Foreground="#38BDF8" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/></Button>
                 </StackPanel>
             </Border>
 
             <!-- EXPORT OVERLAY -->
             <Grid x:Name="ExportOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
-                <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="24" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="440">
+                <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="20" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="440">
                     <Border.Effect><DropShadowEffect Color="Black" BlurRadius="60" Opacity="0.8" ShadowDepth="20"/></Border.Effect>
                     <StackPanel>
-                        <TextBlock Text="Export Section to PDF" Foreground="White" FontSize="22" FontWeight="Bold" Margin="0,0,0,20"/>
-                        <TextBlock Text="EXPORT MODE" Foreground="#94A3B8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
-                        <RadioButton x:Name="ExportBothRadio" Content="Both (Background + Ink)" IsChecked="True" Foreground="White" FontSize="14" Margin="0,4"/>
-                        <RadioButton x:Name="ExportBgRadio" Content="Background Only (Clean Canvas)" Foreground="White" FontSize="14" Margin="0,4"/>
-                        <RadioButton x:Name="ExportInkRadio" Content="Ink Annotations Only" Foreground="White" FontSize="14" Margin="0,4"/>
-                        <CheckBox x:Name="OptimizeExportToggle" Content="Optimize Vectors (Smaller File Size)" IsChecked="True" Foreground="White" FontSize="14" Margin="0,12,0,0"/>
-                        <TextBlock Text="Vector scaling applied. Output matches exact section resolution." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,16,0,28"/>
+                        <TextBlock Text="Export Section to PDF" Foreground="White" FontSize="21" FontWeight="Bold" Margin="0,0,0,20"/>
+                        <TextBlock Text="EXPORT MODE" Foreground="#94A3B8" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <RadioButton x:Name="ExportBothRadio" Style="{StaticResource OverlayRadio}" Content="Both (Background + Ink)" IsChecked="True" Margin="0,5"/>
+                        <RadioButton x:Name="ExportBgRadio" Style="{StaticResource OverlayRadio}" Content="Background Only (Clean Canvas)" Margin="0,5"/>
+                        <RadioButton x:Name="ExportInkRadio" Style="{StaticResource OverlayRadio}" Content="Ink Annotations Only" Margin="0,5"/>
+                        <CheckBox x:Name="OptimizeExportToggle" Content="Optimize Vectors (Smaller File Size)" IsChecked="True" Margin="0,14,0,0"/>
+                        <TextBlock Text="Vector scaling applied. Output matches exact section resolution." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,14,0,26"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource DropdownItem}" Click="ExportCancel_Click" Content="Cancel" Margin="0,0,16,0" Padding="20,10"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="ExportCancel_Click" Content="Cancel" Margin="0,0,12,0" Padding="18,10"/>
                             <Button Background="#FFFFFF" Foreground="Black" FontWeight="Bold" Cursor="Hand" Click="ExportConfirm_Click" Content="Export Document" Padding="20,10">
                                 <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
                             </Button>
@@ -446,15 +757,15 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
             <!-- RENAME OVERLAY -->
             <Grid x:Name="RenameOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
-                <Border Background="#121214" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="24" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="400">
+                <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="20" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="400">
                     <Border.Effect><DropShadowEffect Color="Black" BlurRadius="60" Opacity="0.8" ShadowDepth="20"/></Border.Effect>
                     <StackPanel>
-                        <TextBlock x:Name="RenameTitle" Text="Rename" Foreground="White" FontSize="22" FontWeight="Bold" Margin="0,0,0,20"/>
-                        <Border Background="#09090B" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="8" Margin="0,0,0,28">
-                            <TextBox x:Name="RenameInput" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" Padding="12" FontSize="16"/>
+                        <TextBlock x:Name="RenameTitle" Text="Rename" Foreground="White" FontSize="21" FontWeight="Bold" Margin="0,0,0,18"/>
+                        <Border Background="#09090B" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="8" Margin="0,0,0,26">
+                            <TextBox x:Name="RenameInput" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" Padding="12" FontSize="15"/>
                         </Border>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource DropdownItem}" Click="RenameCancel_Click" Content="Cancel" Margin="0,0,16,0" Padding="20,10"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="RenameCancel_Click" Content="Cancel" Margin="0,0,12,0" Padding="18,10"/>
                             <Button Background="#FFFFFF" Foreground="Black" FontWeight="Bold" Cursor="Hand" Click="RenameOk_Click" Content="Save Changes" Padding="20,10">
                                 <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template>
                             </Button>
