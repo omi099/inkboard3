@@ -6,7 +6,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni (Production Grade) scaffolding..."
+echo "==> Anydraw Ultimate Apex Omni (Display-Accurate Edition) scaffolding..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 rm -rf TeachingAnnotator
 dotnet new wpf -n TeachingAnnotator -f net8.0 --force
@@ -25,7 +25,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>101.0.0</Version>
+    <Version>102.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -74,7 +74,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Anydraw Ultimate Omni" WindowState="Maximized" WindowStartupLocation="CenterScreen"
-    KeyDown="Window_KeyDown" KeyUp="Window_KeyUp" Closing="Window_Closing"
+    UseLayoutRounding="True" SnapsToDevicePixels="True"
+    KeyDown="Window_KeyDown" KeyUp="Window_KeyUp" Closing="Window_Closing" DpiChanged="Window_DpiChanged"
     StylusInRange="Window_StylusInRange" StylusOutOfRange="Window_StylusOutOfRange"
     StateChanged="Window_StateChanged" FontFamily="Segoe UI Variable, Segoe UI, Helvetica, Arial, sans-serif" Background="#09090B">
 
@@ -499,11 +500,11 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                 PreviewMouseWheel="MainScroll_PreviewMouseWheel" SizeChanged="MainScroll_SizeChanged"
                 PreviewMouseDown="MainScroll_PreviewMouseDown" PreviewMouseMove="MainScroll_PreviewMouseMove" PreviewMouseUp="MainScroll_PreviewMouseUp" LostMouseCapture="MainScroll_LostMouseCapture"
                 Background="Transparent" Panel.ZIndex="10">
-                <Grid x:Name="Workspace" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" Margin="20">
+                <Grid x:Name="Workspace" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" Margin="20" SnapsToDevicePixels="True" UseLayoutRounding="True">
                     <Grid.LayoutTransform><ScaleTransform x:Name="ZoomTransform" ScaleX="1" ScaleY="1"/></Grid.LayoutTransform>
                     
-                    <Grid x:Name="CanvasWrapper" HorizontalAlignment="Left" VerticalAlignment="Top">
-                        <Border x:Name="PageHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EDE5DC" ClipToBounds="True">
+                    <Grid x:Name="CanvasWrapper" HorizontalAlignment="Left" VerticalAlignment="Top" SnapsToDevicePixels="True">
+                        <Border x:Name="PageHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EDE5DC" ClipToBounds="True" SnapsToDevicePixels="True" UseLayoutRounding="True">
                             <Border.Effect><DropShadowEffect x:Name="PageShadow" Color="Black" BlurRadius="30" Opacity="0.45" ShadowDepth="8" Direction="270"/></Border.Effect>
                             <Grid>
                                 <Image x:Name="PdfImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed"/>
@@ -561,20 +562,21 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <StackPanel Orientation="Horizontal"><TextBlock Text="Canvas" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
                     </ToggleButton>
                     <Popup x:Name="CanvasMenuPopup" PlacementTarget="{Binding ElementName=CanvasMenuToggle}" IsOpen="{Binding IsChecked, ElementName=CanvasMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="365">
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="390">
                             <Border.Effect><DropShadowEffect Color="Black" BlurRadius="24" Opacity="0.65" ShadowDepth="8"/></Border.Effect>
                             <StackPanel>
                                 <Grid Margin="0,0,0,12">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                        <TextBlock Text="10 PAGE SIZES" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="PAGE &amp; DISPLAY SIZES" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+                                        <Button x:Name="DisplaySizeMenuBtn" Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="6" Content="My Display (Auto)"/>
+                                        <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="10" Content="Window Viewport (1:1)"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="0" Content="Auto-Expand Infinite"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="1" Content="A4 Portrait"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="2" Content="A4 Landscape"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="3" Content="Letter Portrait"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="4" Content="Letter Landscape"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="5" Content="Legal Portrait"/>
-                                        <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="6" Content="1080p Display"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="7" Content="4K Ultra HD"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="8" Content="iPad Pro"/>
                                         <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="9" Content="1:1 Square"/>
@@ -609,11 +611,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         <StackPanel Orientation="Horizontal"><TextBlock Text="Config" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
                     </ToggleButton>
                     <Popup x:Name="SettingsMenuPopup" PlacementTarget="{Binding ElementName=SettingsMenuToggle}" IsOpen="{Binding IsChecked, ElementName=SettingsMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="300">
+                        <Border Background="#141417" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="12" Padding="16" MinWidth="305">
                             <Border.Effect><DropShadowEffect Color="Black" BlurRadius="24" Opacity="0.65" ShadowDepth="8"/></Border.Effect>
                             <StackPanel>
                                 <TextBlock Text="SYSTEM &amp; ENGINE" Foreground="#94A3B8" FontSize="10" FontWeight="Bold" Margin="0,0,0,8"/>
                                 <CheckBox x:Name="LightModeToggle" Content="Paper Mode (Warm Sepia Default)" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="AutoFitOnOpenToggle" Content="Auto-Fit Page to Window on Open" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
@@ -727,9 +730,9 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="8,5" ToolTip="Next Page / Add New (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="White" StrokeThickness="2" Fill="Transparent" Stretch="Uniform" Width="6" Height="10"/></Button>
                     <Rectangle Width="1" Fill="#1EFFFFFF" Margin="6,4" VerticalAlignment="Stretch"/>
                     <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="8,4" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
-                    <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" Width="48" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus"/>
+                    <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="13" Width="48" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Click to enter zoom % (R = 100% Native 1:1)"/>
                     <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="8,4" ToolTip="Zoom In"><TextBlock Text="+" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/></Button>
-                    <Button Style="{StaticResource IconButton}" Click="FitZoom_Click" Padding="7,4" ToolTip="Fit Page to Screen (F)"><TextBlock Text="Fit" Foreground="#38BDF8" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/></Button>
+                    <Button Style="{StaticResource IconButton}" Click="FitZoom_Click" Padding="7,4" ToolTip="Fit Page to Screen (F) | Reset 100% (R)"><TextBlock Text="Fit" Foreground="#38BDF8" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/></Button>
                 </StackPanel>
             </Border>
 
@@ -786,6 +789,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Windows;
@@ -793,6 +797,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Ink;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
@@ -821,7 +826,7 @@ namespace TeachingAnnotator
         public string BgColor { get; set; } = "#EDE5DC";
         public int GridPattern { get; set; } = 1;
         public double GridGap { get; set; } = 40.0;
-        public int PageSizePreset { get; set; } = 6;
+        public int PageSizePreset { get; set; } = 6; // 6 = Exact Current Display Resolution
         public double CustomPageWidth { get; set; } = 0;
         public double CustomPageHeight { get; set; } = 0;
     }
@@ -870,6 +875,7 @@ namespace TeachingAnnotator
         public bool PenOnly { get; set; } = true;
         public bool ScribbleEraseEnabled { get; set; } = true;
         public bool AutoExpandInfinite { get; set; } = true;
+        public bool AutoFitOnOpen { get; set; } = true;
         public bool LightMode { get; set; } = true;
         public bool HideSystemCursor { get; set; } = true;
         public bool EnableCustomOpacity { get; set; } = false;
@@ -884,6 +890,26 @@ namespace TeachingAnnotator
 
     public partial class MainWindow : Window
     {
+        [DllImport("user32.dll")]
+        private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFOEX lpmi);
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+        private struct MONITORINFOEX
+        {
+            public int cbSize;
+            public RECT rcMonitor;
+            public RECT rcWork;
+            public uint dwFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string szDevice;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT { public int Left, Top, Right, Bottom; }
+
         private Library _library = new Library();
         private AppSettings _settings = new AppSettings();
         private Notebook _activeNotebook;
@@ -1011,7 +1037,55 @@ namespace TeachingAnnotator
             ApplySettingsToUI();
             UpdateUndoRedoButtons();
 
-            Loaded += (s, e) => { _appLoaded = true; ShowLibrary(); };
+            Loaded += (s, e) => { _appLoaded = true; UpdateDisplayMenuLabel(); ShowLibrary(); };
+        }
+
+        private void GetCurrentMonitorMetrics(out double dipW, out double dipH, out int physW, out int physH, out double dpiScale)
+        {
+            try
+            {
+                var hwnd = new WindowInteropHelper(this).Handle;
+                if (hwnd != IntPtr.Zero)
+                {
+                    IntPtr hMon = MonitorFromWindow(hwnd, 2);
+                    var mi = new MONITORINFOEX { cbSize = Marshal.SizeOf<MONITORINFOEX>() };
+                    if (hMon != IntPtr.Zero && GetMonitorInfo(hMon, ref mi))
+                    {
+                        physW = Math.Max(320, mi.rcMonitor.Right - mi.rcMonitor.Left);
+                        physH = Math.Max(240, mi.rcMonitor.Bottom - mi.rcMonitor.Top);
+                        var dpi = VisualTreeHelper.GetDpi(this);
+                        dpiScale = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
+                        double sy = dpi.DpiScaleY > 0 ? dpi.DpiScaleY : dpiScale;
+                        dipW = Math.Round(physW / dpiScale);
+                        dipH = Math.Round(physH / sy);
+                        return;
+                    }
+                }
+            }
+            catch { }
+
+            dipW = SystemParameters.PrimaryScreenWidth > 0 ? SystemParameters.PrimaryScreenWidth : 1920;
+            dipH = SystemParameters.PrimaryScreenHeight > 0 ? SystemParameters.PrimaryScreenHeight : 1080;
+            dpiScale = 1.0;
+            physW = (int)Math.Round(dipW);
+            physH = (int)Math.Round(dipH);
+        }
+
+        private void UpdateDisplayMenuLabel()
+        {
+            if (DisplaySizeMenuBtn == null) return;
+            GetCurrentMonitorMetrics(out _, out _, out int pw, out int ph, out double scale);
+            DisplaySizeMenuBtn.Content = $"My Display ({pw}\u00D7{ph} @ {Math.Round(scale * 100)}%)";
+        }
+
+        private void Window_DpiChanged(object sender, DpiChangedEventArgs e)
+        {
+            UpdateDisplayMenuLabel();
+            if (_activePage != null)
+            {
+                RefreshBounds();
+                UpdateGridBackground();
+            }
         }
 
         private void Header_MouseDown(object sender, MouseButtonEventArgs e)
@@ -1105,6 +1179,7 @@ namespace TeachingAnnotator
         {
             _isUpdatingUI = true;
             LightModeToggle.IsChecked = _settings.LightMode;
+            AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen;
             HideCursorToggle.IsChecked = _settings.HideSystemCursor;
             PressureToggle.IsChecked = _settings.PressureEnabled;
             StrokeEraserToggle.IsChecked = _settings.StrokeEraserEnabled;
@@ -1143,6 +1218,7 @@ namespace TeachingAnnotator
             if (!_appLoaded || _isUpdatingUI) return;
             bool oldLightMode = _settings.LightMode;
             _settings.LightMode = LightModeToggle.IsChecked == true;
+            _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true;
             _settings.HideSystemCursor = HideCursorToggle.IsChecked == true;
             _settings.PressureEnabled = PressureToggle.IsChecked == true;
             _settings.StrokeEraserEnabled = StrokeEraserToggle.IsChecked == true;
@@ -1394,6 +1470,7 @@ namespace TeachingAnnotator
             NotebookView.Visibility = Visibility.Visible;
             NotebookView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)));
             NotebookTitleText.Text = nb.Title;
+            UpdateDisplayMenuLabel();
             RenderSections();
             if (_activeSection.Pages.Count == 0) AddPageTo(_activeSection);
             SwitchPage(_activeSection.Pages[0]);
@@ -1726,9 +1803,7 @@ namespace TeachingAnnotator
             _isUpdatingUI = false;
             CancelLaserFade();
 
-            ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom;
-            UpdateZoomUI(); UpdatePageUI();
-
+            UpdatePageUI();
             Workspace.Opacity = 0;
             await RenderPageContent();
             if (myToken != _pageSwitchToken) return;
@@ -1739,8 +1814,30 @@ namespace TeachingAnnotator
             MainInkCanvas.Visibility = Visibility.Visible;
             _isUpdatingUI = false;
 
-            RefreshBounds(); UpdateGridBackground(); RenderThumbs(); SyncToolToUI();
-            MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0);
+            RefreshBounds();
+            UpdateGridBackground();
+            RenderThumbs();
+            SyncToolToUI();
+
+            MainScroll.UpdateLayout();
+            if (_settings.AutoFitOnOpen && page.PageSizePreset != 10)
+            {
+                if (MainScroll.ViewportWidth > 60 && MainScroll.ViewportHeight > 60 &&
+                    (Workspace.Width > MainScroll.ViewportWidth - 36 || Workspace.Height > MainScroll.ViewportHeight - 36))
+                {
+                    double zW = (MainScroll.ViewportWidth - 48) / Workspace.Width;
+                    double zH = (MainScroll.ViewportHeight - 48) / Workspace.Height;
+                    _zoom = Math.Clamp(Math.Min(zW, zH), 0.25, 1.0);
+                }
+                else _zoom = 1.0;
+            }
+            else if (page.PageSizePreset == 10) _zoom = 1.0;
+
+            ZoomTransform.ScaleX = _zoom;
+            ZoomTransform.ScaleY = _zoom;
+            UpdateZoomUI();
+            MainScroll.ScrollToHorizontalOffset(0);
+            MainScroll.ScrollToVerticalOffset(0);
             UpdateCanvasCentering();
             Workspace.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
         }
@@ -1873,10 +1970,18 @@ namespace TeachingAnnotator
                 case 3: w = 816; h = 1056; break;
                 case 4: w = 1056; h = 816; break;
                 case 5: w = 816; h = 1344; break;
-                case 6: w = 1920; h = 1080; break;
+                case 6: GetCurrentMonitorMetrics(out w, out h, out _, out _, out _); break;
                 case 7: w = 3840; h = 2160; break;
                 case 8: w = 1668; h = 2388; break;
                 case 9: w = 1200; h = 1200; break;
+                case 10:
+                    if (MainScroll != null && MainScroll.ViewportWidth > 120 && MainScroll.ViewportHeight > 120)
+                    {
+                        w = Math.Floor(MainScroll.ViewportWidth - 40);
+                        h = Math.Floor(MainScroll.ViewportHeight - 40);
+                    }
+                    else GetCurrentMonitorMetrics(out w, out h, out _, out _, out _);
+                    break;
                 default: w = 2400; h = 1600; break;
             }
         }
@@ -1888,6 +1993,8 @@ namespace TeachingAnnotator
             {
                 _activePage.PageSizePreset = p; _activePage.CustomPageWidth = 0; _activePage.CustomPageHeight = 0;
                 RefreshBounds(); UpdateGridBackground(); TouchModified();
+                if (p == 10) PerformZoom(1.0 - _zoom);
+                else if (_settings.AutoFitOnOpen) FitZoom_Click(null, null);
             }
             CanvasMenuToggle.IsChecked = false;
         }
@@ -1944,60 +2051,142 @@ namespace TeachingAnnotator
             RefreshBounds(); TouchModified();
         }
 
+        // DEVICE-PIXEL SNAPPED, SEAM-SAFE 10 MATHEMATICAL GRIDS
         private void UpdateGridBackground()
         {
             if (_activePage == null || _activePage.Kind != "Blank") return;
             Color cBg = SafeColor(_activePage.BgColor, SafeColor("#EDE5DC", Colors.White));
             bool isLight = IsColorLight(cBg);
-            Color major = isLight ? Color.FromArgb(26, 20, 18, 16) : Color.FromArgb(20, 255, 255, 255);
-            Color minor = isLight ? Color.FromArgb(13, 20, 18, 16) : Color.FromArgb(10, 255, 255, 255);
+            Color major = isLight ? Color.FromArgb(28, 20, 18, 16) : Color.FromArgb(22, 255, 255, 255);
+            Color minor = isLight ? Color.FromArgb(14, 20, 18, 16) : Color.FromArgb(11, 255, 255, 255);
+
+            var dpi = VisualTreeHelper.GetDpi(this);
+            double sx = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
+            double sy = dpi.DpiScaleY > 0 ? dpi.DpiScaleY : 1.0;
+            double pxX = 1.0 / sx;
+            double pxY = 1.0 / sy;
+            double SnapX(double v) => Math.Floor(v * sx) / sx + pxX * 0.5;
+            double SnapY(double v) => Math.Floor(v * sy) / sy + pxY * 0.5;
+
+            double rawGap = _activePage.GridGap >= 8 ? _activePage.GridGap : 40.0;
+            double gap = Math.Max(8.0, Math.Round(rawGap * sy) / sy);
 
             var group = new DrawingGroup();
-            double gap = _activePage.GridGap >= 8 ? _activePage.GridGap : 40.0;
-            var minorPen = new Pen(new SolidColorBrush(minor), 0.6);
-            var majorPen = new Pen(new SolidColorBrush(major), 1.0);
+            var minorPen = new Pen(new SolidColorBrush(minor), pxY);
+            var majorPen = new Pen(new SolidColorBrush(major), pxY);
             var gg = new GeometryGroup();
             var gm = new GeometryGroup();
 
-            if (_gridPattern == 7)
+            if (_gridPattern == 7) // Isometric
             {
-                double isoH = gap * 1.7320508;
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap * 2, isoH)) });
-                gm.Children.Add(new LineGeometry(new Point(gap, 0), new Point(gap, isoH)));
-                gm.Children.Add(new LineGeometry(new Point(0, isoH / 4), new Point(gap * 2, isoH * 0.75)));
-                gm.Children.Add(new LineGeometry(new Point(0, isoH * 0.75), new Point(gap * 2, isoH / 4)));
+                double isoH = Math.Round((gap * 1.7320508) * sy) / sy;
+                double tileW = gap * 2.0;
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tileW, isoH)) });
+                gm.Children.Add(new LineGeometry(new Point(SnapX(gap), 0), new Point(SnapX(gap), isoH)));
+                gm.Children.Add(new LineGeometry(new Point(0, isoH * 0.25), new Point(tileW, isoH * 0.75)));
+                gm.Children.Add(new LineGeometry(new Point(0, isoH * 0.75), new Point(tileW, isoH * 0.25)));
                 group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap * 2, isoH), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tileW, isoH), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
                 return;
             }
-            if (_gridPattern == 8)
+            if (_gridPattern == 8) // Hexagonal
             {
-                double q = gap / 2.0; double h = gap * 0.8660254;
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap * 2, h * 2)) });
+                double q = gap / 2.0;
+                double h = gap * 0.8660254;
+                double tileW = gap * 2.0, tileH = h * 2.0;
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tileW, tileH)) });
                 gm.Children.Add(new LineGeometry(new Point(q, 0), new Point(gap * 1.5, 0)));
-                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, 0), new Point(gap * 2, h)));
-                gm.Children.Add(new LineGeometry(new Point(gap * 2, h), new Point(gap * 1.5, h * 2)));
-                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, h * 2), new Point(q, h * 2)));
-                gm.Children.Add(new LineGeometry(new Point(q, h * 2), new Point(0, h)));
+                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, 0), new Point(tileW, h)));
+                gm.Children.Add(new LineGeometry(new Point(tileW, h), new Point(gap * 1.5, tileH)));
+                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, tileH), new Point(q, tileH)));
+                gm.Children.Add(new LineGeometry(new Point(q, tileH), new Point(0, h)));
                 gm.Children.Add(new LineGeometry(new Point(0, h), new Point(q, 0)));
                 group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap * 2, h * 2), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tileW, tileH), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
                 return;
             }
 
-            group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap * 2, gap * 2)) });
+            if (_gridPattern == 1) // Ruled Lines (Seam-free 1px snapped)
+            {
+                double tileW = gap, tileH = gap;
+                double y = SnapY(gap * 0.5);
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tileW, tileH)) });
+                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(tileW, y)));
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tileW, tileH), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 2) // Narrow Ruled (Even spacing)
+            {
+                double nGap = Math.Max(6.0, Math.Round((rawGap * 0.6) * sy) / sy);
+                double y = SnapY(nGap * 0.5);
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, nGap, nGap)) });
+                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(nGap, y)));
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, nGap, nGap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 3) // Square Grid
+            {
+                double x = SnapX(0), y = SnapY(0);
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
+                gm.Children.Add(new LineGeometry(new Point(x, 0), new Point(x, gap)));
+                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(gap, y)));
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 4) // Fine Grid
+            {
+                double half = Math.Max(4.0, Math.Round((gap * 0.5) * sy) / sy);
+                double tile = half * 2.0;
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) });
+                gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile)));
+                gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0))));
+                gg.Children.Add(new LineGeometry(new Point(SnapX(half), 0), new Point(SnapX(half), tile)));
+                gg.Children.Add(new LineGeometry(new Point(0, SnapY(half)), new Point(tile, SnapY(half))));
+                group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg });
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 5) // Dotted
+            {
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(major), Geometry = new EllipseGeometry(new Point(SnapX(gap * 0.5), SnapY(gap * 0.5)), 1.35, 1.35) });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 6) // Cross Grid
+            {
+                double cx = SnapX(gap * 0.5), cy = SnapY(gap * 0.5);
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
+                gm.Children.Add(new LineGeometry(new Point(cx - 3.0, cy), new Point(cx + 3.0, cy)));
+                gm.Children.Add(new LineGeometry(new Point(cx, cy - 3.0), new Point(cx, cy + 3.0)));
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
+            if (_gridPattern == 9) // Engineering
+            {
+                double q = Math.Max(4.0, Math.Round((gap * 0.25) * sy) / sy);
+                double tile = q * 4.0;
+                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) });
+                gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile)));
+                gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0))));
+                for (int k = 1; k <= 3; k++)
+                {
+                    gg.Children.Add(new LineGeometry(new Point(SnapX(q * k), 0), new Point(SnapX(q * k), tile)));
+                    gg.Children.Add(new LineGeometry(new Point(0, SnapY(q * k)), new Point(tile, SnapY(q * k))));
+                }
+                group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg });
+                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
+                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+                return;
+            }
 
-            if (_gridPattern == 1) { gm.Children.Add(new LineGeometry(new Point(0, gap), new Point(gap * 2, gap))); gm.Children.Add(new LineGeometry(new Point(0, gap * 2), new Point(gap * 2, gap * 2))); }
-            else if (_gridPattern == 2) { gm.Children.Add(new LineGeometry(new Point(0, gap * 0.6), new Point(gap * 2, gap * 0.6))); gm.Children.Add(new LineGeometry(new Point(0, gap * 1.2), new Point(gap * 2, gap * 1.2))); gm.Children.Add(new LineGeometry(new Point(0, gap * 1.8), new Point(gap * 2, gap * 1.8))); }
-            else if (_gridPattern == 3) { gm.Children.Add(new LineGeometry(new Point(gap, 0), new Point(gap, gap * 2))); gm.Children.Add(new LineGeometry(new Point(gap * 2, 0), new Point(gap * 2, gap * 2))); gm.Children.Add(new LineGeometry(new Point(0, gap), new Point(gap * 2, gap))); gm.Children.Add(new LineGeometry(new Point(0, gap * 2), new Point(gap * 2, gap * 2))); }
-            else if (_gridPattern == 4) { for (double i = gap / 2; i <= gap * 2 + 0.01; i += gap / 2) { if (Math.Abs(i - gap) < 0.1 || Math.Abs(i - gap * 2) < 0.1) { gm.Children.Add(new LineGeometry(new Point(i, 0), new Point(i, gap * 2))); gm.Children.Add(new LineGeometry(new Point(0, i), new Point(gap * 2, i))); } else { gg.Children.Add(new LineGeometry(new Point(i, 0), new Point(i, gap * 2))); gg.Children.Add(new LineGeometry(new Point(0, i), new Point(gap * 2, i))); } } }
-            else if (_gridPattern == 5) { var db = new SolidColorBrush(major); group.Children.Add(new GeometryDrawing { Brush = db, Geometry = new EllipseGeometry(new Point(gap, gap), 1.4, 1.4) }); group.Children.Add(new GeometryDrawing { Brush = db, Geometry = new EllipseGeometry(new Point(gap * 2, gap), 1.4, 1.4) }); group.Children.Add(new GeometryDrawing { Brush = db, Geometry = new EllipseGeometry(new Point(gap, gap * 2), 1.4, 1.4) }); group.Children.Add(new GeometryDrawing { Brush = db, Geometry = new EllipseGeometry(new Point(gap * 2, gap * 2), 1.4, 1.4) }); }
-            else if (_gridPattern == 6) { gm.Children.Add(new LineGeometry(new Point(gap - 3, gap), new Point(gap + 3, gap))); gm.Children.Add(new LineGeometry(new Point(gap, gap - 3), new Point(gap, gap + 3))); gm.Children.Add(new LineGeometry(new Point(gap * 2 - 3, gap), new Point(gap * 2 + 3, gap))); gm.Children.Add(new LineGeometry(new Point(gap * 2, gap - 3), new Point(gap * 2, gap + 3))); gm.Children.Add(new LineGeometry(new Point(gap - 3, gap * 2), new Point(gap + 3, gap * 2))); gm.Children.Add(new LineGeometry(new Point(gap, gap * 2 - 3), new Point(gap, gap * 2 + 3))); }
-            else if (_gridPattern == 9) { for (double i = gap / 4; i <= gap * 2 + 0.01; i += gap / 4) { if (Math.Abs(i - gap) < 0.1 || Math.Abs(i - gap * 2) < 0.1) { gm.Children.Add(new LineGeometry(new Point(i, 0), new Point(i, gap * 2))); gm.Children.Add(new LineGeometry(new Point(0, i), new Point(gap * 2, i))); } else { gg.Children.Add(new LineGeometry(new Point(i, 0), new Point(i, gap * 2))); gg.Children.Add(new LineGeometry(new Point(0, i), new Point(gap * 2, i))); } } }
-
-            if (gg.Children.Count > 0) group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg });
-            if (gm.Children.Count > 0) group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-            PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap * 2, gap * 2), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
+            // Blank (0)
+            PageHost.Background = new SolidColorBrush(cBg);
         }
 
         // ================= TOOLS =================
@@ -2437,6 +2626,8 @@ namespace TeachingAnnotator
         private void FitZoom_Click(object sender, RoutedEventArgs e)
         {
             if (MainScroll == null || Workspace.Width <= 0 || Workspace.Height <= 0) return;
+            MainScroll.UpdateLayout();
+            if (MainScroll.ViewportWidth <= 40 || MainScroll.ViewportHeight <= 40) return;
             double zW = (MainScroll.ViewportWidth - 48) / Workspace.Width, zH = (MainScroll.ViewportHeight - 48) / Workspace.Height;
             PerformZoom(Math.Clamp(Math.Min(zW, zH), 0.25, 2.5) - _zoom);
             MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0);
@@ -2452,7 +2643,13 @@ namespace TeachingAnnotator
             }
         }
         private void ZoomPercentInput_LostFocus(object sender, RoutedEventArgs e) { UpdateZoomUI(); }
-        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e) { UpdateCanvasCentering(); }
+        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (_activePage != null && _activePage.PageSizePreset == 10 && _activePage.Kind == "Blank" && _activePage.CustomPageWidth == 0)
+                RefreshBounds();
+            else
+                UpdateCanvasCentering();
+        }
 
         private void UpdateCanvasCentering()
         {
@@ -2630,12 +2827,12 @@ namespace TeachingAnnotator
                             var minorPen = new XPen(isLight ? XColor.FromArgb(14, 20, 18, 16) : XColor.FromArgb(10, 255, 255, 255), 0.5);
                             var majorPen = new XPen(isLight ? XColor.FromArgb(28, 20, 18, 16) : XColor.FromArgb(20, 255, 255, 255), 0.85);
 
-                            if (page.GridPattern == 1) for (double y = gap; y < h; y += gap) gfx.DrawLine(majorPen, 0, y, w, y);
-                            else if (page.GridPattern == 2) for (double y = gap * 0.6; y < h; y += gap * 0.6) gfx.DrawLine(majorPen, 0, y, w, y);
+                            if (page.GridPattern == 1) for (double y = gap * 0.5; y < h; y += gap) gfx.DrawLine(majorPen, 0, y, w, y);
+                            else if (page.GridPattern == 2) { double ng = Math.Max(6.0, gap * 0.6); for (double y = ng * 0.5; y < h; y += ng) gfx.DrawLine(majorPen, 0, y, w, y); }
                             else if (page.GridPattern == 3) { for (double x = gap; x < w; x += gap) gfx.DrawLine(majorPen, x, 0, x, h); for (double y = gap; y < h; y += gap) gfx.DrawLine(majorPen, 0, y, w, y); }
                             else if (page.GridPattern == 4) { int c = 1; for (double x = gap / 2; x < w; x += gap / 2, c++) gfx.DrawLine(c % 2 == 0 ? majorPen : minorPen, x, 0, x, h); c = 1; for (double y = gap / 2; y < h; y += gap / 2, c++) gfx.DrawLine(c % 2 == 0 ? majorPen : minorPen, 0, y, w, y); }
-                            else if (page.GridPattern == 5) { var db = new XSolidBrush(majorPen.Color); for (double x = gap; x < w; x += gap) for (double y = gap; y < h; y += gap) gfx.DrawEllipse(db, x - 1.3, y - 1.3, 2.6, 2.6); }
-                            else if (page.GridPattern == 6) { for (double x = gap; x < w; x += gap) for (double y = gap; y < h; y += gap) { gfx.DrawLine(majorPen, x - 3, y, x + 3, y); gfx.DrawLine(majorPen, x, y - 3, x, y + 3); } }
+                            else if (page.GridPattern == 5) { var db = new XSolidBrush(majorPen.Color); for (double x = gap * 0.5; x < w; x += gap) for (double y = gap * 0.5; y < h; y += gap) gfx.DrawEllipse(db, x - 1.3, y - 1.3, 2.6, 2.6); }
+                            else if (page.GridPattern == 6) { for (double x = gap * 0.5; x < w; x += gap) for (double y = gap * 0.5; y < h; y += gap) { gfx.DrawLine(majorPen, x - 3, y, x + 3, y); gfx.DrawLine(majorPen, x, y - 3, x, y + 3); } }
                             else if (page.GridPattern == 7) { double isoH = gap * 1.7320508; for (double tx = 0; tx < w; tx += gap * 2) for (double ty = 0; ty < h; ty += isoH) { gfx.DrawLine(majorPen, tx + gap, ty, tx + gap, ty + isoH); gfx.DrawLine(majorPen, tx, ty + isoH / 4, tx + gap * 2, ty + isoH * 0.75); gfx.DrawLine(majorPen, tx, ty + isoH * 0.75, tx + gap * 2, ty + isoH / 4); } }
                             else if (page.GridPattern == 8) { double hx = gap * 0.8660254; for (double tx = 0; tx < w; tx += gap * 2) for (double ty = 0; ty < h; ty += hx * 2) { gfx.DrawLine(majorPen, tx + gap / 2, ty, tx + gap * 1.5, ty); gfx.DrawLine(majorPen, tx + gap * 1.5, ty, tx + gap * 2, ty + hx); gfx.DrawLine(majorPen, tx + gap * 2, ty + hx, tx + gap * 1.5, ty + hx * 2); gfx.DrawLine(majorPen, tx + gap * 1.5, ty + hx * 2, tx + gap / 2, ty + hx * 2); gfx.DrawLine(majorPen, tx + gap / 2, ty + hx * 2, tx, ty + hx); gfx.DrawLine(majorPen, tx, ty + hx, tx + gap / 2, ty); } }
                             else if (page.GridPattern == 9) { int c = 1; for (double x = gap / 4; x < w; x += gap / 4, c++) gfx.DrawLine(c % 4 == 0 ? majorPen : minorPen, x, 0, x, h); c = 1; for (double y = gap / 4; y < h; y += gap / 4, c++) gfx.DrawLine(c % 4 == 0 ? majorPen : minorPen, 0, y, w, y); }
