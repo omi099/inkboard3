@@ -6,7 +6,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v204 (Wacom Audit + Live Laser Glow + Live Smooth)..."
+echo "==> Anydraw Ultimate Apex Omni v205 (Wacom Audit + Live Laser Glow + Live Smooth)..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -26,7 +26,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>204.0.0</Version>
+    <Version>205.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -294,11 +294,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                 <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><StackPanel Grid.Column="1" Orientation="Horizontal"><Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/><TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/></StackPanel></Grid>
 
                                 <TextBlock Text="LASER PROXIMITY &amp; GLOW" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                <WrapPanel Margin="0,0,0,6">
-                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="HoldWhileInProximity" Content="Hold In Proximity"/>
-                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="SmartFadeAfterLift" Content="Fade After Lift"/>
-                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="PerStrokeIndependent" Content="Per-Stroke Fade"/>
-                                </WrapPanel>
+                                <CheckBox x:Name="LaserProximityToggle" Content="Keep Laser While Pen Is Near Tablet" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+<CheckBox x:Name="LaserPerStrokeToggle" Content="If Above Is Off: Fade Strokes One By One" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="LaserPermanentToggle" Content="Permanent Laser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Core (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserCoreHexInput" Text="#FFFFFF" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
                                 <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserGlowHexInput" Text="#A33830" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
@@ -451,7 +448,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </AdornerDecorator>
                         <local:LaserInkCanvasControl x:Name="LaserInkCanvas" Background="Transparent" UseCustomCursor="True" Cursor="Arrow" IsHitTestVisible="False" Panel.ZIndex="15"
                             Stylus.IsFlicksEnabled="False" Stylus.IsPressAndHoldEnabled="False" Stylus.IsTapFeedbackEnabled="False" Stylus.IsTouchFeedbackEnabled="False"
-                            PreviewStylusDown="LaserInkCanvas_PreviewStylusDown" PreviewStylusUp="LaserInkCanvas_PreviewStylusUp" LostStylusCapture="LaserInkCanvas_LostStylusCapture"
+                            PreviewStylusDown="LaserInkCanvas_PreviewStylusDown" PreviewStylusMove="LaserInkCanvas_PreviewStylusMove" PreviewMouseMove="LaserInkCanvas_PreviewMouseMove" PreviewStylusUp="LaserInkCanvas_PreviewStylusUp" LostStylusCapture="LaserInkCanvas_LostStylusCapture"
                             PreviewMouseDown="LaserInkCanvas_PreviewMouseDown" PreviewMouseUp="LaserInkCanvas_PreviewMouseUp" LostMouseCapture="LaserInkCanvas_LostMouseCapture"
                             MouseMove="MainInkCanvas_MouseMove" MouseLeave="MainInkCanvas_MouseLeave" StylusLeave="LaserInkCanvas_StylusLeave"/>
                         <Thumb x:Name="CornerResizer" Style="{StaticResource ResizeThumbStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-9,-9" Cursor="SizeNWSE" DragDelta="CornerResizer_DragDelta" Panel.ZIndex="20" ToolTip="Drag to resize canvas"/>
@@ -647,7 +644,7 @@ namespace TeachingAnnotator
 
     public class AppSettings
     {
-        public int SettingsSchemaVersion { get; set; } = 2;
+        public int SettingsSchemaVersion { get; set; } = 0;
         public string UiThemeId { get; set; } = "AppleLiquidGlass";
         public string DynamicIslandMode { get; set; } = "AutoMorph";
         public double GlassOpacityPercent { get; set; } = 86.0;
@@ -733,7 +730,7 @@ namespace TeachingAnnotator
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
             MainInkCanvas.Strokes.StrokesChanged += MainInkCanvas_StrokesChanged;
-            LaserInkCanvas.Strokes.StrokesChanged += LaserInkCanvas_StrokesChanged;
+            
             MainInkCanvas.SelectionMoving += MainInkCanvas_SelectionTransforming; MainInkCanvas.SelectionMoved += MainInkCanvas_SelectionTransformed;
             MainInkCanvas.SelectionResizing += MainInkCanvas_SelectionTransforming; MainInkCanvas.SelectionResized += MainInkCanvas_SelectionTransformed;
 
@@ -845,7 +842,7 @@ namespace TeachingAnnotator
         private void ThemePreset_Click(object sender, RoutedEventArgs e) { ApplyUiTheme(((Button)sender).Tag.ToString()); ScheduleSave(); ShowIslandPulse($"Theme: {((Button)sender).Content}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color); }
         private void CycleUiTheme_Click(object sender, RoutedEventArgs e) { int idx = Array.IndexOf(_themeOrder, _settings.UiThemeId); string next = _themeOrder[(idx + 1) % _themeOrder.Length]; ApplyUiTheme(next); ScheduleSave(); ShowIslandPulse($"Theme: {next}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color); }
         private void IslandMode_Click(object sender, RoutedEventArgs e) { _settings.DynamicIslandMode = ((Button)sender).Tag.ToString(); ApplyUiTheme(_settings.UiThemeId); ScheduleSave(); }
-        private void LaserProxMode_Click(object sender, RoutedEventArgs e) { _settings.LaserProximityMode = ((Button)sender).Tag.ToString(); ScheduleSave(); ShowIslandPulse($"Laser: {_settings.LaserProximityMode}", _laserGlowColor); }
+
         private void ToggleZen_Click(object sender, RoutedEventArgs e) { MainToolbar.Visibility = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible; }
         private void Header_MouseDown(object sender, MouseButtonEventArgs e) { if (e.ChangedButton == MouseButton.Left && e.ButtonState == MouseButtonState.Pressed) this.DragMove(); }
         private void Min_Click(object sender, RoutedEventArgs e) { WindowState = WindowState.Minimized; }
@@ -864,7 +861,7 @@ namespace TeachingAnnotator
         {
             try { string sp = System.IO.Path.Combine(_root, "settings.json"); if (File.Exists(sp)) _settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(sp)) ?? new AppSettings(); } catch { }
             // Migrate stale old settings so HoldWhileInProximity takes effect immediately
-            if (_settings.SettingsSchemaVersion < 2) { _settings.LaserProximityMode = "HoldWhileInProximity"; _settings.SettingsSchemaVersion = 2; }
+            if (_settings.SettingsSchemaVersion < 3) { _settings.LaserProximityMode = "HoldWhileInProximity"; _settings.SettingsSchemaVersion = 3; }
             try { string lp = System.IO.Path.Combine(_root, "library.json"); if (File.Exists(lp)) _library = JsonSerializer.Deserialize<Library>(File.ReadAllText(lp)) ?? new Library(); } catch { }
         }
 
@@ -881,7 +878,7 @@ namespace TeachingAnnotator
             StylusTapToggle.IsChecked = _settings.StylusTapToggleEraser; PenDebugToggle.IsChecked = _settings.PenSignalDiagnostic; LiveSmoothToggle.IsChecked = _settings.LiveSmoothingEnabled;
             LightModeToggle.IsChecked = _settings.LightMode; AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen; HideCursorToggle.IsChecked = _settings.HideSystemCursor;
             PressureToggle.IsChecked = _settings.PressureEnabled; StrokeEraserToggle.IsChecked = _settings.StrokeEraserEnabled; PenOnlyToggle.IsChecked = _settings.PenOnly;
-            LaserPermanentToggle.IsChecked = _settings.LaserPermanent; ScribbleEraseToggle.IsChecked = _settings.ScribbleEraseEnabled; AutoExpandToggle.IsChecked = _settings.AutoExpandInfinite;
+            LaserProximityToggle.IsChecked = _settings.LaserProximityMode == "HoldWhileInProximity"; LaserPerStrokeToggle.IsChecked = _settings.LaserProximityMode == "PerStrokeIndependent"; LaserPermanentToggle.IsChecked = _settings.LaserPermanent; ScribbleEraseToggle.IsChecked = _settings.ScribbleEraseEnabled; AutoExpandToggle.IsChecked = _settings.AutoExpandInfinite;
             LaserCoreHexInput.Text = _settings.LaserCoreColor; LaserGlowHexInput.Text = _settings.LaserGlowColor; LaserHoldInput.Text = _settings.LaserHoldDelay.ToString("F1"); LaserFadeInput.Text = _settings.LaserFadeDuration.ToString("F1");
             CustomInkHex.Text = _settings.CustomInkHexStr; CustomBgHex.Text = _settings.CustomBgHexStr;
             QuickInk1Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk1, SafeColor("#1D4473", Colors.Navy))); QuickInk2Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk2, SafeColor("#A33830", Colors.Red))); QuickInk3Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk3, SafeColor("#3B3530", Colors.Black)));
@@ -899,7 +896,7 @@ namespace TeachingAnnotator
             _settings.StylusTapToggleEraser = StylusTapToggle.IsChecked == true; _settings.PenSignalDiagnostic = PenDebugToggle.IsChecked == true; _settings.LiveSmoothingEnabled = LiveSmoothToggle.IsChecked == true; MainInkCanvas.SmoothPlugin.SmoothingEnabled = _settings.LiveSmoothingEnabled;
             _settings.LightMode = LightModeToggle.IsChecked == true; _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true; _settings.HideSystemCursor = HideCursorToggle.IsChecked == true;
             _settings.PressureEnabled = PressureToggle.IsChecked == true; _settings.StrokeEraserEnabled = StrokeEraserToggle.IsChecked == true; _settings.PenOnly = PenOnlyToggle.IsChecked == true;
-            _settings.LaserPermanent = LaserPermanentToggle.IsChecked == true; _settings.ScribbleEraseEnabled = ScribbleEraseToggle.IsChecked == true; _settings.AutoExpandInfinite = AutoExpandToggle.IsChecked == true;
+            string mode = LaserProximityToggle.IsChecked == true ? "HoldWhileInProximity" : LaserPerStrokeToggle.IsChecked == true ? "PerStrokeIndependent" : "SmartFadeAfterLift"; if (mode != _settings.LaserProximityMode) { _settings.LaserProximityMode = mode; ClearLaserStrokes(); } _settings.LaserPermanent = LaserPermanentToggle.IsChecked == true; _settings.ScribbleEraseEnabled = ScribbleEraseToggle.IsChecked == true; _settings.AutoExpandInfinite = AutoExpandToggle.IsChecked == true;
             _settings.LaserCoreColor = LaserCoreHexInput.Text.Trim(); _settings.LaserGlowColor = LaserGlowHexInput.Text.Trim();
             _laserCoreColor = SafeColor(_settings.LaserCoreColor, Colors.White); _laserGlowColor = SafeColor(_settings.LaserGlowColor, SafeColor("#A33830", Colors.Red));
             LaserInkCanvas.LaserRenderer.SetColors(_laserCoreColor, _laserGlowColor);
@@ -1088,6 +1085,7 @@ namespace TeachingAnnotator
         {
             if (e.StylusDevice.TabletDevice.Type != TabletDeviceType.Stylus) return;
             _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow;
+            if (_settings.LaserProximityMode == "HoldWhileInProximity") CancelLaserGroupFade();
         }
 
         private void Window_StylusOutOfRange(object sender, StylusEventArgs e)
@@ -1104,8 +1102,10 @@ namespace TeachingAnnotator
         {
             if (e.StylusDevice.TabletDevice.Type != TabletDeviceType.Stylus) return;
             _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow;
+            if (_settings.PenSignalDiagnostic) { var down = string.Join(",", e.StylusDevice.StylusButtons.Cast<StylusButton>().Where(x => x.StylusButtonState == StylusButtonState.Down).Select(x => x.Name)); ShowIslandPulse($"Inv={e.StylusDevice.Inverted} Btn=[{down}] RMB={Mouse.RightButton}", Colors.Gold); }
             if (LaserBtn.IsChecked == true)
             {
+                if (_settings.LaserProximityMode == "HoldWhileInProximity") CancelLaserGroupFade();
                 Point p = e.GetPosition(CursorCanvas);
                 if (p.X >= 0 && p.Y >= 0 && p.X <= CursorCanvas.Width && p.Y <= CursorCanvas.Height) UpdateCursorAtPoint(p);
                 else CustomDotCursor.Visibility = Visibility.Hidden;
@@ -1133,7 +1133,7 @@ namespace TeachingAnnotator
             if (_settings.PenSignalDiagnostic) ShowIslandPulse($"BtnDown: {e.StylusButton.Name}", Colors.Orange);
             if (_settings.StylusTapToggleEraser)
             {
-                if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true; else EraserBtn.IsChecked = true;
+                ToggleEraserTool();
                 ShowIslandPulse(EraserBtn.IsChecked == true ? "Eraser ON" : "Pen ON", SafeColor("#A33830", Colors.Red));
                 e.Handled = true; return;
             }
@@ -1178,7 +1178,9 @@ namespace TeachingAnnotator
             else { double r = Math.Max(8.0, SizeSlider.Value * 3.5); MainInkCanvas.Strokes.Erase(new[] { pt }, new EllipseStylusShape(r, r)); }
         }
 
-        private void EnterManualEraseMode(string reason) { if (!_isManualErasing) { _isManualErasing = true; MainInkCanvas.SmoothPlugin.IsInkMode = false; UpdateCursor(); ShowIslandPulse(_settings.PenSignalDiagnostic ? $"Erase ({reason})" : "Eraser", SafeColor("#A33830", Colors.Red)); } }
+        private void EnterManualEraseMode(string reason) { if (LaserBtn.IsChecked != true && !_isManualErasing) { _isManualErasing = true; MainInkCanvas.SmoothPlugin.IsInkMode = false; MainInkCanvas.EditingMode = InkCanvasEditingMode.None; UpdateCursor(); ShowIslandPulse(_settings.PenSignalDiagnostic ? $"Erase ({reason})" : "Eraser", SafeColor("#A33830", Colors.Red)); } }
+        private DateTime _lastToggleUtc;
+        private void ToggleEraserTool() { if ((DateTime.UtcNow - _lastToggleUtc).TotalMilliseconds < 400) return; _lastToggleUtc = DateTime.UtcNow; if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true; else EraserBtn.IsChecked = true; }
         private void ExitManualEraseMode() { if (_isManualErasing) { _isManualErasing = false; ApplyPenAttributes(); } }
 
         private void InkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
@@ -1207,7 +1209,7 @@ namespace TeachingAnnotator
         {
             IslandExpandToggle.IsChecked = false;
             if (_settings.PenSignalDiagnostic) ShowIslandPulse("MouseRightDown", Colors.Orange);
-            if (_settings.StylusTapToggleEraser && e.StylusDevice != null) { if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true; else EraserBtn.IsChecked = true; e.Handled = true; return; }
+            if (_settings.StylusTapToggleEraser && e.StylusDevice != null) { ToggleEraserTool(); e.Handled = true; return; }
             EnterManualEraseMode("RightClick"); EraseAtPoint(e.GetPosition(MainInkCanvas)); MainInkCanvas.CaptureMouse(); e.Handled = true;
         }
         private void MainInkCanvas_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e) { if (MainInkCanvas.IsMouseCaptured) MainInkCanvas.ReleaseMouseCapture(); if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; } }
@@ -1250,12 +1252,12 @@ namespace TeachingAnnotator
             if (!_appLoaded || MainInkCanvas == null || LaserInkCanvas == null || ActiveColorIndicator == null || SizeSlider == null) return;
             Color act = ((SolidColorBrush)ActiveColorIndicator.Fill).Color; double sz = SizeSlider.Value; bool ign = !_settings.PressureEnabled; Cursor cur = _settings.HideSystemCursor ? Cursors.None : Cursors.Arrow;
             byte pA = _settings.EnableCustomOpacity ? (byte)(255 * (_settings.CustomOpacityValue / 100.0)) : (byte)255, hA = _settings.EnableCustomOpacity ? pA : (byte)105;
-            MainInkCanvas.EditingModeInverted = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
+            MainInkCanvas.EditingModeInverted = InkCanvasEditingMode.None;
             MainInkCanvas.SmoothPlugin.IsInkMode = PenBtn.IsChecked == true && !_isManualErasing;
 
             if (LaserBtn.IsChecked == true)
             {
-                MainInkCanvas.IsHitTestVisible = false; LaserInkCanvas.IsHitTestVisible = true; LaserInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+                MainInkCanvas.IsHitTestVisible = false; LaserInkCanvas.IsHitTestVisible = true; LaserInkCanvas.EditingMode = InkCanvasEditingMode.None;
                 LaserInkCanvas.LaserRenderer.SetColors(_laserCoreColor, _laserGlowColor);
                 LaserInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = _laserCoreColor, Width = sz, Height = sz, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true };
                 LaserInkCanvas.Cursor = cur;
@@ -1269,6 +1271,7 @@ namespace TeachingAnnotator
                 else if (HighlightBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(hA, act.R, act.G, act.B), Width = sz * 3, Height = sz * 3, IsHighlighter = true, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true }; MainInkCanvas.Cursor = cur; }
                 else if (EraserBtn.IsChecked == true) { MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint; if (!_settings.StrokeEraserEnabled) MainInkCanvas.EraserShape = new EllipseStylusShape(sz * 4, sz * 4); MainInkCanvas.Cursor = cur; }
             }
+            if (_isManualErasing) MainInkCanvas.EditingMode = InkCanvasEditingMode.None;
             UpdateCursor();
         }
 
@@ -1276,15 +1279,48 @@ namespace TeachingAnnotator
 
         // ================= LASER LIVE GLOW + TRUE PROXIMITY HOLD =================
         private void LaserInkCanvas_StylusLeave(object sender, StylusEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
-        private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e) { IslandExpandToggle.IsChecked = false; if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; } _isLaserDrawing = true; _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
-        private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
-        private void LaserInkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { _isLaserDrawing = false; }
-        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { IslandExpandToggle.IsChecked = false; _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
-        private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
-        private void LaserInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { _isLaserDrawing = false; }
+        private Stroke _liveCore, _liveGlow;
+        private int _fadeGen;
 
-        private void ClearLaserStrokes() { _laserHoldTimer.Stop(); _laserPerStrokeTimer.Stop(); _laserStrokes.Clear(); LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; _isUpdatingUI = true; LaserInkCanvas.Strokes.Clear(); _isUpdatingUI = false; }
-        private void CancelLaserGroupFade() { _laserHoldTimer.Stop(); LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; }
+        private void BeginLaser(Point p)
+        {
+            IslandExpandToggle.IsChecked = false; EndLaser();
+            _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade();
+            double w = SizeSlider.Value;
+            var core = new DrawingAttributes { Color = _laserCoreColor, Width = w, Height = w, FitToCurve = true, IgnorePressure = true };
+            var glow = core.Clone(); glow.Width = glow.Height = w * 2.6; glow.Color = Color.FromArgb(110, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B);
+            _liveGlow = new Stroke(new StylusPointCollection { new StylusPoint(p.X, p.Y) }, glow);
+            _liveCore = new Stroke(new StylusPointCollection { new StylusPoint(p.X, p.Y) }, core);
+            LaserInkCanvas.Strokes.Add(_liveGlow); LaserInkCanvas.Strokes.Add(_liveCore);
+        }
+        private void MoveLaser(Point p)
+        {
+            if (_liveCore == null) return;
+            _liveGlow.StylusPoints.Add(new StylusPoint(p.X, p.Y)); _liveCore.StylusPoints.Add(new StylusPoint(p.X, p.Y));
+            _lastLaserActivityUtc = DateTime.UtcNow;
+        }
+        private void EndLaser()
+        {
+            if (_liveCore == null) return;
+            if (_settings.LaserProximityMode == "PerStrokeIndependent")
+            {
+                foreach (var st in new[] { _liveGlow, _liveCore }) _laserStrokes.Add(new LaserStrokeMeta { Stroke = st, BaseColor = st.DrawingAttributes.Color });
+                _laserPerStrokeTimer.Start();
+            }
+            _liveCore = null; _liveGlow = null; _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow;
+            RestartLaserHoldTimer();
+        }
+        private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e) { if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; } _penInRange = e.StylusDevice.TabletDevice.Type == TabletDeviceType.Stylus; BeginLaser(e.GetPosition(LaserInkCanvas)); Stylus.Capture(LaserInkCanvas); }
+        private void LaserInkCanvas_PreviewStylusMove(object sender, StylusEventArgs e) { if (_liveCore == null || e.InAir) return; foreach (var sp in e.GetStylusPoints(LaserInkCanvas)) MoveLaser(new Point(sp.X, sp.Y)); UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
+        private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { EndLaser(); LaserInkCanvas.ReleaseStylusCapture(); }
+        private void LaserInkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { EndLaser(); }
+        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { if (e.StylusDevice != null || e.ChangedButton != MouseButton.Left || _spaceDown) return; BeginLaser(e.GetPosition(LaserInkCanvas)); LaserInkCanvas.CaptureMouse(); }
+        private void LaserInkCanvas_PreviewMouseMove(object sender, MouseEventArgs e) { if (e.StylusDevice == null && e.LeftButton == MouseButtonState.Pressed) MoveLaser(e.GetPosition(LaserInkCanvas)); }
+        private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { if (e.StylusDevice != null) return; EndLaser(); LaserInkCanvas.ReleaseMouseCapture(); }
+        private void LaserInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { if (e.StylusDevice == null) EndLaser(); }
+
+        private void ClearLaserStrokes() { _liveCore = null; _liveGlow = null; _isLaserDrawing = false; _laserPerStrokeTimer.Stop(); _laserStrokes.Clear(); CancelLaserGroupFade(); LaserInkCanvas.Strokes.Clear(); }
+        private void CancelLaserGroupFade() { _fadeGen++; _laserHoldTimer.Stop(); LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; }
 
         private void RestartLaserHoldTimer()
         {
@@ -1297,10 +1333,10 @@ namespace TeachingAnnotator
         {
             _laserHoldTimer.Stop();
             if (_settings.LaserPermanent || _isLaserDrawing) return;
-            if (_settings.LaserProximityMode == "HoldWhileInProximity" && _penInRange && (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds < 60.0) return;
+            if (_settings.LaserProximityMode == "HoldWhileInProximity" && _penInRange) return;
             if (LaserInkCanvas.Strokes.Count == 0) return;
             var anim = new DoubleAnimation(1.0, 0.0, new Duration(TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserFadeDuration))));
-            anim.Completed += (s, args) => { _isUpdatingUI = true; LaserInkCanvas.Strokes.Clear(); _laserStrokes.Clear(); _isUpdatingUI = false; LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; };
+            int gen = ++_fadeGen; anim.Completed += (s, args) => { if (gen != _fadeGen) return; _isUpdatingUI = true; LaserInkCanvas.Strokes.Clear(); _laserStrokes.Clear(); _isUpdatingUI = false; LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; };
             LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, anim);
         }
 
@@ -1417,7 +1453,7 @@ namespace TeachingAnnotator
         {
             foreach (Stroke st in strokes)
             {
-                var c = st.DrawingAttributes.Color; double th = st.DrawingAttributes.Width * sx; var rp = st.StylusPoints; if (rp.Count <= 1) continue;
+                var c = st.DrawingAttributes.Color; double th = st.DrawingAttributes.Width * sx; var rp = st.StylusPoints; if (rp.Count == 0) continue;
                 var pts = new List<StylusPoint> { rp[0] }; for (int j = 1; j < rp.Count - 1; j++) { if (opt) { double dx = rp[j].X - pts[^1].X, dy = rp[j].Y - pts[^1].Y; if (Math.Sqrt(dx * dx + dy * dy) < 1.3) continue; } pts.Add(rp[j]); } pts.Add(rp[^1]); if (pts.Count <= 1) continue;
                 if (st.DrawingAttributes.IsHighlighter || st.DrawingAttributes.IgnorePressure) { var xc = XColor.FromArgb(st.DrawingAttributes.IsHighlighter ? Math.Max(45, (int)(c.A * 0.65)) : c.A, c.R, c.G, c.B); var p = new XGraphicsPath(); p.StartFigure(); for (int j = 0; j < pts.Count - 1; j++) p.AddLine(pts[j].X * sx, pts[j].Y * sy, pts[j + 1].X * sx, pts[j + 1].Y * sy); g.DrawPath(new XPen(xc, Math.Max(0.25, th)) { LineJoin = XLineJoin.Round, LineCap = XLineCap.Round }, p); }
                 else { var xc = XColor.FromArgb(c.A, c.R, c.G, c.B); for (int j = 0; j < pts.Count - 1; j++) g.DrawLine(new XPen(xc, Math.Max(0.25, th * Math.Max(0.25, pts[j].PressureFactor * 2.0))) { LineCap = XLineCap.Round }, pts[j].X * sx, pts[j].Y * sy, pts[j + 1].X * sx, pts[j + 1].Y * sy); }
@@ -1467,7 +1503,7 @@ ANYDRAW_EOF
 if [ "$NO_BUILD" = false ]; then
   echo "==> Building Release..."
   dotnet build -c Release
-  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v204."
+  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v205."
 else
   echo "==> Source written (--no-build mode)."
 fi
