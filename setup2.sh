@@ -6,7 +6,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v208 (Wacom Audit + Live Laser Glow + Live Smooth)..."
+echo "==> Anydraw Ultimate Apex Omni v209 (Wacom Audit + Live Laser Glow + Live Smooth)..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -26,7 +26,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>208.0.0</Version>
+    <Version>209.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -572,24 +572,12 @@ namespace TeachingAnnotator
                 {
                     var rp = raw[i];
                     Point p0 = _lastSmoothed, target = (Point)rp;
-                    double a = Math.Clamp(0.45 + (target - p0).Length * 0.12, 0.45, 1.0);
+                    double a = Math.Clamp(0.22 + (target - p0).Length * 0.035, 0.22, 0.65);
                     if (isUp && i == raw.Count - 1) a = 1.0; // end exactly where the pen lifted
                     Point p1 = p0 + (target - p0) * a;
-                    Vector step = p1 - p0;
-                    float pr0 = _pressure, pr1 = Math.Clamp(0.6f * rp.PressureFactor + 0.4f * pr0, 0.02f, 1f);
-                    if (step.Length < 0.05) { result.Add(CloneAt(rp, p1.X, p1.Y, pr1)); _lastSmoothed = p1; _pressure = pr1; continue; }
-                    bool corner = _prevStep.Length == 0 || _prevStep * step < 0.5 * _prevStep.Length * step.Length;
-                    Vector m0 = corner ? step : _tangent;
-                    Vector m1 = corner ? step : step + (step - _prevStep) * 0.5;
-                    if (m1.Length > step.Length * 1.5) m1 *= step.Length * 1.5 / m1.Length;
-                    int n = Math.Clamp((int)Math.Ceiling(step.Length / 1.5), 1, 32);
-                    for (int k = 1; k <= n; k++)
-                    {
-                        double t = (double)k / n, t2 = t * t, t3 = t2 * t;
-                        double h1 = t3 - 2 * t2 + t, h2 = -2 * t3 + 3 * t2, h3 = t3 - t2;
-                        result.Add(CloneAt(rp, p0.X + h1 * m0.X + h2 * step.X + h3 * m1.X, p0.Y + h1 * m0.Y + h2 * step.Y + h3 * m1.Y, pr0 + (pr1 - pr0) * (float)t));
-                    }
-                    _lastSmoothed = p1; _prevStep = step; _tangent = m1; _pressure = pr1;
+                    float pr1 = Math.Clamp(0.4f * rp.PressureFactor + 0.6f * _pressure, 0.02f, 1f);
+                    result.Add(CloneAt(rp, p1.X, p1.Y, pr1));
+                    _lastSmoothed = p1; _pressure = pr1;
                 }
                 input.SetStylusPoints(result);
             }
@@ -601,6 +589,37 @@ namespace TeachingAnnotator
     public class SmoothInkCanvas : InkCanvas
     {
         public SmoothStylusPlugin SmoothPlugin { get; } = new SmoothStylusPlugin();
+
+        protected override void OnStrokeCollected(InkCanvasStrokeCollectedEventArgs e)
+        {
+            if (SmoothPlugin.SmoothingEnabled && e.Stroke.StylusPoints.Count > 4) Polish(e.Stroke);
+            base.OnStrokeCollected(e);
+        }
+
+        private static void Polish(Stroke stroke)
+        {
+            var points = stroke.StylusPoints.Clone();
+            int n = points.Count;
+            var keep = new bool[n];
+            for (int i = 3; i < n - 3; i++)
+            {
+                Vector a = (Point)points[i] - (Point)points[i - 3], b = (Point)points[i + 3] - (Point)points[i];
+                keep[i] = a.Length > 3 && b.Length > 3 && Math.Abs(Vector.AngleBetween(a, b)) > 65;
+            }
+            for (int pass = 0; pass < 3; pass++)
+            {
+                var source = points.Clone();
+                for (int i = 1; i < n - 1; i++)
+                {
+                    if (keep[i]) continue;
+                    var p = points[i];
+                    p.X = 0.25 * source[i - 1].X + 0.5 * source[i].X + 0.25 * source[i + 1].X;
+                    p.Y = 0.25 * source[i - 1].Y + 0.5 * source[i].Y + 0.25 * source[i + 1].Y;
+                    points[i] = p;
+                }
+            }
+            stroke.StylusPoints = points;
+        }
         public SmoothInkCanvas() : base()
         {
             int idx = this.StylusPlugIns.IndexOf(this.DynamicRenderer);
@@ -1132,8 +1151,7 @@ namespace TeachingAnnotator
             UpdatePageUI(); Workspace.Opacity = 0; await RenderPageContent(); if (tk != _pageSwitchToken) return;
             _isUpdatingUI = true; MainInkCanvas.Strokes.Clear(); MainInkCanvas.Strokes.Add(LoadStrokes(_activeNotebook, page)); MainInkCanvas.Visibility = Visibility.Visible; _isUpdatingUI = false;
             RefreshBounds(); UpdateGridBackground(); RenderThumbs(); SyncToolToUI(); MainScroll.UpdateLayout();
-            if (_settings.AutoFitOnOpen && page.PageSizePreset != 10) _zoom = (MainScroll.ViewportWidth > 60 && MainScroll.ViewportHeight > 60 && (Workspace.Width > MainScroll.ViewportWidth - 36 || Workspace.Height > MainScroll.ViewportHeight - 36)) ? Math.Clamp(Math.Min((MainScroll.ViewportWidth - 48) / Workspace.Width, (MainScroll.ViewportHeight - 48) / Workspace.Height), 0.25, 1.0) : 1.0;
-            else if (page.PageSizePreset == 10) _zoom = 1.0;
+            if (_settings.AutoFitOnOpen) _zoom = FitScale();
             ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom; UpdateZoomUI(); UpdateIslandTelemetry(); MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); UpdateCanvasCentering();
             Workspace.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160)));
         }
@@ -1369,8 +1387,8 @@ namespace TeachingAnnotator
                 LaserInkCanvas.IsHitTestVisible = false; MainInkCanvas.IsHitTestVisible = true;
                 if (PointerBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.Cursor = Cursors.Arrow; }
                 else if (SelectBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.Cursor = Cursors.Cross; }
-                else if (PenBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(pA, act.R, act.G, act.B), Width = sz, Height = sz, FitToCurve = !_settings.LiveSmoothingEnabled, IgnorePressure = ign, StylusTip = StylusTip.Ellipse }; MainInkCanvas.Cursor = cur; }
-                else if (HighlightBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(hA, act.R, act.G, act.B), Width = sz * 3, Height = sz * 3, IsHighlighter = true, FitToCurve = !_settings.LiveSmoothingEnabled, StylusTip = StylusTip.Ellipse, IgnorePressure = true }; MainInkCanvas.Cursor = cur; }
+                else if (PenBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(pA, act.R, act.G, act.B), Width = sz, Height = sz, FitToCurve = true, IgnorePressure = ign, StylusTip = StylusTip.Ellipse }; MainInkCanvas.Cursor = cur; }
+                else if (HighlightBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(hA, act.R, act.G, act.B), Width = sz * 3, Height = sz * 3, IsHighlighter = true, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true }; MainInkCanvas.Cursor = cur; }
                 else if (EraserBtn.IsChecked == true) { MainInkCanvas.EditingMode = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint; if (!_settings.StrokeEraserEnabled) MainInkCanvas.EraserShape = new EllipseStylusShape(sz * 4, sz * 4); MainInkCanvas.Cursor = cur; }
             }
             if (_isManualErasing) MainInkCanvas.EditingMode = InkCanvasEditingMode.None;
@@ -1506,13 +1524,14 @@ namespace TeachingAnnotator
         private void MainInkCanvas_MouseLeave(object sender, MouseEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
         private void MainInkCanvas_MouseEnter(object sender, MouseEventArgs e) { if (SelectBtn.IsChecked != true && PointerBtn.IsChecked != true && !_spaceDown) CustomDotCursor.Visibility = Visibility.Visible; }
 
-        private void UpdateZoomUI() { if (ZoomPercentInput != null) ZoomPercentInput.Text = Math.Round(_zoom * 100) + "%"; }
+        private double FitScale() { if (MainScroll == null || !(Workspace.Width > 0) || !(Workspace.Height > 0) || MainScroll.ViewportWidth <= 60 || MainScroll.ViewportHeight <= 60) return 1.0; return Math.Clamp(Math.Min((MainScroll.ViewportWidth - 41) / Workspace.Width, (MainScroll.ViewportHeight - 41) / Workspace.Height), 0.25, 8.0); }
+        private void UpdateZoomUI() { if (ZoomPercentInput != null) ZoomPercentInput.Text = Math.Round(_zoom / FitScale() * 100) + "%"; }
         private void PerformZoom(double delta, Point? mp = null) { double oz = _zoom, nz = Math.Clamp(_zoom + delta, 0.25, 8.0); if (Math.Abs(nz - oz) < 0.001) return; Point tg = mp ?? new Point(MainScroll.ViewportWidth / 2.0, MainScroll.ViewportHeight / 2.0); double ux = (MainScroll.HorizontalOffset + tg.X) / oz, uy = (MainScroll.VerticalOffset + tg.Y) / oz; _zoom = nz; ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom; UpdateZoomUI(); Workspace.UpdateLayout(); MainScroll.ScrollToHorizontalOffset(ux * nz - tg.X); MainScroll.ScrollToVerticalOffset(uy * nz - tg.Y); UpdateCanvasCentering(); if (_activePage != null && _activePage.Kind == "Pdf") { _pdfQualityTimer.Stop(); _pdfQualityTimer.Start(); } }
-        private void FitZoom_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; if (MainScroll == null || Workspace.Width <= 0 || Workspace.Height <= 0) return; MainScroll.UpdateLayout(); if (MainScroll.ViewportWidth <= 40 || MainScroll.ViewportHeight <= 40) return; PerformZoom(Math.Clamp(Math.Min((MainScroll.ViewportWidth - 48) / Workspace.Width, (MainScroll.ViewportHeight - 48) / Workspace.Height), 0.25, 2.5) - _zoom); MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); }
-        private void ResetZoom100_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; PerformZoom(1.0 - _zoom); }
-        private void ZoomPercentInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { if (double.TryParse(ZoomPercentInput.Text.Replace("%", "").Trim(), out double pct)) PerformZoom((Math.Clamp(pct, 25.0, 800.0) / 100.0) - _zoom); else UpdateZoomUI(); e.Handled = true; Workspace.Focus(); } }
+        private void FitZoom_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; MainScroll.UpdateLayout(); PerformZoom(FitScale() - _zoom); UpdateZoomUI(); MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); }
+        private void ResetZoom100_Click(object sender, RoutedEventArgs e) { FitZoom_Click(sender, e); }
+        private void ZoomPercentInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { if (double.TryParse(ZoomPercentInput.Text.Replace("%", "").Trim(), out double pct)) PerformZoom(pct / 100.0 * FitScale() - _zoom); UpdateZoomUI(); e.Handled = true; Workspace.Focus(); } }
         private void ZoomPercentInput_LostFocus(object sender, RoutedEventArgs e) { UpdateZoomUI(); }
-        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e) { if (_activePage != null && _activePage.PageSizePreset == 10 && _activePage.Kind == "Blank" && _activePage.CustomPageWidth == 0) RefreshBounds(); else UpdateCanvasCentering(); }
+        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e) { if (_activePage != null && _activePage.PageSizePreset == 10 && _activePage.Kind == "Blank" && _activePage.CustomPageWidth == 0) RefreshBounds(); else UpdateCanvasCentering(); UpdateZoomUI(); }
         private void UpdateCanvasCentering() { if (Workspace == null || MainScroll == null) return; double cw = Workspace.Width * _zoom, ch = Workspace.Height * _zoom; var t = new Thickness((!double.IsNaN(cw) && MainScroll.ViewportWidth > cw) ? (MainScroll.ViewportWidth - cw) / 2.0 : 20, (!double.IsNaN(ch) && MainScroll.ViewportHeight > ch) ? (MainScroll.ViewportHeight - ch) / 2.0 : 20, 20, 20); if (Workspace.Margin != t) Workspace.Margin = t; }
         private void ZoomOut_Click(object sender, RoutedEventArgs e) { PerformZoom(-0.20); }
         private void ZoomIn_Click(object sender, RoutedEventArgs e) { PerformZoom(0.20); }
@@ -1618,7 +1637,7 @@ ANYDRAW_EOF
 if [ "$NO_BUILD" = false ]; then
   echo "==> Building Release..."
   dotnet build -c Release
-  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v208."
+  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v209."
 else
   echo "==> Source written (--no-build mode)."
 fi
