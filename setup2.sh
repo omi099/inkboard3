@@ -1,17 +1,3 @@
-### Complete Audit: Exact Root Causes & Solutions Found
-
-| # | Bug Reported | Exact Root Cause | Exact Fix Applied in `v204` |
-| :--- | :--- | :--- | :--- |
-| **1** | **Laser draws plain white while dragging, then glows only after pen lift** | `LaserInkCanvas_StrokesChanged` only fires **on pen-up** (`StylusUp`). While actively dragging, WPF’s default `DynamicRenderer` drew a flat white stroke with no glow. | Added **`LaserDynamicRenderer : DynamicRenderer`** inside **`LaserInkCanvasControl : InkCanvas`**, overriding `OnDraw` with frozen GPU vector `StreamGeometry` pens to draw **both the wide translucent neon glow AND crisp white core LIVE on every frame** (0 `DropShadowEffect` shader cost!). |
-| **2** | **Laser vanishes even while pen is in Wacom tablet proximity** | **Two bugs combined:** (a) Your existing `%LocalAppData%\AnydrawApex\settings.json` still had the older `"SmartFadeAfterLift"` saved, overriding our `"HoldWhileInProximity"` default; (b) Child element `StylusOutOfRange` events on `LaserInkCanvas` / `CanvasWrapper` flipped `_penInRange = false` prematurely. | Added **`SettingsSchemaVersion = 2`** migration to force `"HoldWhileInProximity"`, tracked `_penInRange` **solely on `Window_StylusInRange` / `Window_StylusOutOfRange`** + `Window.PreviewStylusInAirMove` (filtering strictly to `TabletDeviceType.Stylus`), and removed premature fade timeout while hovering (60s safety idle only). |
-| **3** | **Wacom pen first side-button ("Erase") not detected** | (a) `SmoothStylusPlugin.HasRawBarrel` checked only the **last** point of a packet batch, missing mid-batch presses; (b) `PreviewStylusButtonDown` was attached only to `MainInkCanvas` (missed hover presses routed at `Window` level); (c) Windows' press-and-hold/barrel gesture ring hijacked held side buttons. | Hooked `PreviewStylusButtonDown`/`Up` & `PreviewStylusInAirMove` at **`Window`** level, scanned **all** points in `RawStylusInput` batches for `BarrelButton`/`SecondaryTipButton`, added **`WM_TABLET_QUERYSYSTEMGESTURESTATUS` (`0x02CC`)** to disable Windows' barrel-hold ring/menu hijack, kept **`Pen Side-Button Tap Toggles Eraser`** option, AND added a **`Show Pen Signal Diagnostic`** checkbox in `Design` so the Dynamic Island prints the exact hardware event your Wacom driver sends (`Inverted`, `Barrel`, `Btn Name`, `RightClick`). |
-| **4** | **Build safety (`CS0122`) & live ink smoothing** | Direct external access to `InkCanvas.DynamicRenderer` causes `CS0122`. | Kept `SmoothStylusPlugin` inside `SmoothInkCanvas : InkCanvas` (before `this.DynamicRenderer`) for silky-smooth live ink while writing with zero post-lift jump. |
-
----
-
-### Complete, Full & Final `setup2.sh` (v204)
-
-```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -1485,8 +1471,3 @@ if [ "$NO_BUILD" = false ]; then
 else
   echo "==> Source written (--no-build mode)."
 fi
-```
-
-### 10-Second Wacom Check
-1. Open **Design → Show Pen Signal Diagnostic (Island)** and press your Wacom pen's first side button—the Dynamic Island will immediately print the exact signal Windows sends (`BtnDown: ...`, `Down Inv=True`, `MouseRightDown`, etc.).
-2. If pressing the button shows **zero** signal at all, open **Wacom Center / Wacom Tablet Properties → Mapping** and ensure **Use Windows Ink** is **checked** (or map Button 1 to Keystroke **`E`**). Once checked, Button 1 will instantly trigger erasing in both Hold mode and Tap-Toggle mode.
