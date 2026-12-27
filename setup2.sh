@@ -7,7 +7,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v202 (Wacom + Live Smooth + Top Menu Bar)..."
+echo "==> Anydraw Ultimate Apex Omni v203 (SmoothStylusPlugin + Wacom + Top Menu Bar)..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -27,7 +27,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>202.0.0</Version>
+    <Version>203.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -75,6 +75,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 <Window x:Class="TeachingAnnotator.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TeachingAnnotator"
     Title="Anydraw Ultimate Omni" WindowState="Maximized" WindowStartupLocation="CenterScreen"
     UseLayoutRounding="True" SnapsToDevicePixels="True"
     PreviewKeyDown="Window_PreviewKeyDown" KeyUp="Window_KeyUp" Closing="Window_Closing" DpiChanged="Window_DpiChanged"
@@ -82,27 +83,15 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     StateChanged="Window_StateChanged" FontFamily="Segoe UI Variable, Segoe UI, Helvetica, Arial, sans-serif"
     Background="{DynamicResource ThemeWindowBg}">
 
-<WindowChrome.WindowChrome>
-    <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6"/>
-</WindowChrome.WindowChrome>
+<WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6"/></WindowChrome.WindowChrome>
 
 <Window.Resources>
     <SolidColorBrush x:Key="ThemeWindowBg" Color="#09090D"/>
     <SolidColorBrush x:Key="ThemeChromeBg" Color="#CC111217"/>
-    <LinearGradientBrush x:Key="ThemeIslandBg" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#E01C1E26" Offset="0"/>
-        <GradientStop Color="#C4101116" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="ThemeDockBg" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#D81B1D25" Offset="0"/>
-        <GradientStop Color="#BE101116" Offset="1"/>
-    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThemeIslandBg" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#E01C1E26" Offset="0"/><GradientStop Color="#C4101116" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThemeDockBg" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#D81B1D25" Offset="0"/><GradientStop Color="#BE101116" Offset="1"/></LinearGradientBrush>
     <SolidColorBrush x:Key="ThemePopoverBg" Color="#EC14151B"/>
-    <LinearGradientBrush x:Key="ThemeRimBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#78FFFFFF" Offset="0"/>
-        <GradientStop Color="#28FFFFFF" Offset="0.5"/>
-        <GradientStop Color="#14FFFFFF" Offset="1"/>
-    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThemeRimBrush" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#78FFFFFF" Offset="0"/><GradientStop Color="#28FFFFFF" Offset="0.5"/><GradientStop Color="#14FFFFFF" Offset="1"/></LinearGradientBrush>
     <SolidColorBrush x:Key="ThemeInnerSheenBrush" Color="#3AFFFFFF"/>
     <SolidColorBrush x:Key="ThemeTextPrimary" Color="#F8FAFC"/>
     <SolidColorBrush x:Key="ThemeTextMuted" Color="#94A3B8"/>
@@ -114,262 +103,93 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     <SolidColorBrush x:Key="ThemeDividerBrush" Color="#22FFFFFF"/>
 
     <Style TargetType="ToolTip">
-        <Setter Property="Background" Value="{DynamicResource ThemePopoverBg}"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource ThemeRimBrush}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="10,6"/>
-        <Setter Property="Placement" Value="Bottom"/>
-        <Setter Property="VerticalOffset" Value="6"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ToolTip">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="{DynamicResource ThemePopoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeRimBrush}"/><Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,6"/><Setter Property="Placement" Value="Bottom"/><Setter Property="VerticalOffset" Value="6"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/></Border></ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="CheckBox">
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="CheckBox">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
-                        <Border x:Name="box" Width="16" Height="16" CornerRadius="5" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeTextMuted}" BorderThickness="1.2" Margin="0,0,9,0" VerticalAlignment="Center">
-                            <Path x:Name="check" Data="M 3 8 L 6.5 11.5 L 13 4.5" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
-                        </Border>
-                        <ContentPresenter VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="box" Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
-                            <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
-                            <Setter TargetName="check" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/><Setter Property="FontSize" Value="12.5"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                <Border x:Name="box" Width="16" Height="16" CornerRadius="5" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeTextMuted}" BorderThickness="1.2" Margin="0,0,9,0" VerticalAlignment="Center">
+                    <Path x:Name="check" Data="M 3 8 L 6.5 11.5 L 13 4.5" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+                </Border><ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource ThemeAccentBrush}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style x:Key="OverlayRadio" TargetType="RadioButton">
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="FontSize" Value="13.5"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="RadioButton">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
-                        <Border x:Name="ring" Width="16" Height="16" CornerRadius="8" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeTextMuted}" BorderThickness="1.4" Margin="0,0,10,0" VerticalAlignment="Center">
-                            <Ellipse x:Name="dot" Width="8" Height="8" Fill="{DynamicResource ThemeAccentBrush}" Visibility="Collapsed"/>
-                        </Border>
-                        <ContentPresenter VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
-                            <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/><Setter Property="FontSize" Value="13.5"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                <Border x:Name="ring" Width="16" Height="16" CornerRadius="8" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeTextMuted}" BorderThickness="1.4" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Ellipse x:Name="dot" Width="8" Height="8" Fill="{DynamicResource ThemeAccentBrush}" Visibility="Collapsed"/>
+                </Border><ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/><Setter TargetName="dot" Property="Visibility" Value="Visible"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="Slider">
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Slider">
-                    <Grid Height="22" Background="Transparent">
-                        <Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeDividerBrush}" VerticalAlignment="Center"/>
-                        <Track x:Name="PART_Track">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
-                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeAccentBrush}" VerticalAlignment="Center"/></ControlTemplate></RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.DecreaseRepeatButton>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
-                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" Background="Transparent"/></ControlTemplate></RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.IncreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb>
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Ellipse x:Name="knob" Width="12" Height="12" Fill="#FFFFFF" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.8"/>
-                                            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="knob" Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/></Trigger></ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
-                            </Track.Thumb>
-                        </Track>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+            <Grid Height="22" Background="Transparent">
+                <Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeDividerBrush}" VerticalAlignment="Center"/>
+                <Track x:Name="PART_Track">
+                    <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" CornerRadius="2" Background="{DynamicResource ThemeAccentBrush}" VerticalAlignment="Center"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+                    <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+                    <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse x:Name="knob" Width="12" Height="12" Fill="#FFFFFF" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.8"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="knob" Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+                </Track>
+            </Grid>
+        </ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="ContextMenu">
-        <Setter Property="Background" Value="{DynamicResource ThemePopoverBg}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource ThemeRimBrush}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="6"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ContextMenu">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}"><ItemsPresenter/></Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="{DynamicResource ThemePopoverBg}"/><Setter Property="BorderBrush" Value="{DynamicResource ThemeRimBrush}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="6"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}"><ItemsPresenter/></Border></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style TargetType="MenuItem">
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="FontWeight" Value="Medium"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="itemBg" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="0,1"><ContentPresenter ContentSource="Header" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="itemBg" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/><Setter Property="FontSize" Value="12.5"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem"><Border x:Name="itemBg" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="0,1"><ContentPresenter ContentSource="Header" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="itemBg" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/></ControlTemplate></Setter.Value></Setter>
-    </Style>
-
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/></ControlTemplate></Setter.Value></Setter></Style>
     <Style TargetType="Button" x:Key="DropdownItem">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="12,7"/>
-        <Setter Property="Margin" Value="0,1"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="FontWeight" Value="Medium"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="12,7"/><Setter Property="Margin" Value="0,1"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="FontSize" Value="12.5"/><Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="Button" x:Key="SegmentChip">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="9,5"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="FontSize" Value="11"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="2"/><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="Button" x:Key="IconButton">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
-                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.32"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.32"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="Button" x:Key="CaptionButton">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Width" Value="44"/><Setter Property="Height" Value="30"/>
-        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/><Setter Property="Width" Value="44"/><Setter Property="Height" Value="30"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
         <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></Style.Triggers>
     </Style>
-    <Style TargetType="Button" x:Key="CloseCaptionButton" BasedOn="{StaticResource CaptionButton}">
-        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E81123"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
-    </Style>
-
+    <Style TargetType="Button" x:Key="CloseCaptionButton" BasedOn="{StaticResource CaptionButton}"><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E81123"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
     <Style TargetType="RadioButton" x:Key="GlassTool">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Margin" Value="1,0"/>
-        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="9" Padding="8,6"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
-                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ThemeActiveToolBorder}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="1,0"/><Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="9" Padding="8,6"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ThemeActiveToolBorder}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-
     <Style TargetType="ToggleButton" x:Key="MenuToggle">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="1,0"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger>
-                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="1,0"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton"><Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-
-    <Style x:Key="ScrollThumb" TargetType="Thumb">
-        <Setter Property="Background" Value="{DynamicResource ThemeDividerBrush}"/>
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/></ControlTemplate></Setter.Value></Setter>
-    </Style>
-    <Style TargetType="ScrollBar">
-        <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Width" Value="10"/>
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track></Border><ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-        <Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger></Style.Triggers>
-    </Style>
-    <Style TargetType="Thumb" x:Key="ResizeThumbStyle">
-        <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18" Stroke="#FFFFFF" StrokeThickness="1.8"/></ControlTemplate></Setter.Value></Setter>
-    </Style>
+    <Style x:Key="ScrollThumb" TargetType="Thumb"><Setter Property="Background" Value="{DynamicResource ThemeDividerBrush}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border Background="{TemplateBinding Background}" CornerRadius="3" Margin="2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ScrollBar"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Width" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb></Track></Border><ControlTemplate.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter><Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger></Style.Triggers></Style>
+    <Style TargetType="Thumb" x:Key="ResizeThumbStyle"><Setter Property="Background" Value="{DynamicResource ThemeAccentBrush}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Ellipse Fill="{TemplateBinding Background}" Width="18" Height="18" Stroke="#FFFFFF" StrokeThickness="1.8"/></ControlTemplate></Setter.Value></Setter></Style>
 </Window.Resources>
 
 <Grid x:Name="RootGrid" Background="Transparent">
-<!-- ============ LIBRARY VIEW ============ -->
 <Grid x:Name="LibraryView" Visibility="Visible">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <Border Grid.Row="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" MouseLeftButtonDown="Header_MouseDown">
@@ -392,20 +212,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
             </StackPanel>
         </Grid>
     </Border>
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-        <WrapPanel x:Name="NotebookGrid" Margin="32"/>
-    </ScrollViewer>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><WrapPanel x:Name="NotebookGrid" Margin="32"/></ScrollViewer>
 </Grid>
 
-<!-- ============ NOTEBOOK VIEW (100% UNOBSTRUCTED CANVAS + INTEGRATED MENU & DYNAMIC ISLAND) ============ -->
 <Grid x:Name="NotebookView" Visibility="Collapsed">
-    <Grid.RowDefinitions>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="*"/>
-    </Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
-    <!-- ROW 0: Slim Window Title, Menus, Section Tabs & Captions -->
     <Border Grid.Row="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" Panel.ZIndex="100" MouseLeftButtonDown="Header_MouseDown">
         <Grid Height="40">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -494,28 +306,14 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                     <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
                                     <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
                                 </WrapPanel>
-
                                 <TextBlock Text="GLASS &amp; DYNAMIC ISLAND" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,6,0,6"/>
                                 <WrapPanel Margin="0,0,0,6">
                                     <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AutoMorph" Content="Island: Auto"/>
                                     <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AlwaysCompact" Content="Compact"/>
                                     <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="Hidden" Content="Hidden"/>
                                 </WrapPanel>
-                                <Grid Margin="0,4">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Chrome Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <Slider x:Name="GlassOpacitySlider" Minimum="45" Maximum="98" Value="86" Width="96" ValueChanged="Setting_Changed"/>
-                                        <TextBlock Text="{Binding Value, ElementName=GlassOpacitySlider, StringFormat=F0}" Width="34" Foreground="{DynamicResource ThemeTextPrimary}" TextAlignment="Center" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Grid>
-                                <Grid Margin="0,4">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Custom Accent (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                    <Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6">
-                                        <TextBox x:Name="CustomAccentHexInput" Text="" Width="74" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed" ToolTip="Leave blank for theme default"/>
-                                    </Border>
-                                </Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Chrome Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><StackPanel Grid.Column="1" Orientation="Horizontal"><Slider x:Name="GlassOpacitySlider" Minimum="45" Maximum="98" Value="86" Width="96" ValueChanged="Setting_Changed"/><TextBlock Text="{Binding Value, ElementName=GlassOpacitySlider, StringFormat=F0}" Width="34" Foreground="{DynamicResource ThemeTextPrimary}" TextAlignment="Center" VerticalAlignment="Center"/></StackPanel></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Custom Accent (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="CustomAccentHexInput" Text="" Width="74" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed" ToolTip="Leave blank for theme default"/></Border></Grid>
 
                                 <TextBlock Text="WACOM / STYLUS &amp; INK ENGINE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
                                 <CheckBox x:Name="StylusTapToggle" Content="Pen Side-Button Tap Toggles Eraser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
@@ -531,14 +329,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
                                 <TextBlock Text="INK OPACITY OVERRIDE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
                                 <CheckBox x:Name="EnableInkOpacityToggle" Content="Custom Ink Opacity" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <Grid Margin="0,4">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/>
-                                        <TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/>
-                                    </StackPanel>
-                                </Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><StackPanel Grid.Column="1" Orientation="Horizontal"><Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/><TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/></StackPanel></Grid>
 
                                 <TextBlock Text="LASER PROXIMITY &amp; GLOW" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
                                 <WrapPanel Margin="0,0,0,6">
@@ -575,44 +366,25 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         </Grid>
     </Border>
 
-    <!-- ROW 1: INTEGRATED MENU TOOL BAR + UNIFIED DYNAMIC ISLAND CAPSULE (ZERO CANVAS BLOCKING) -->
     <Border x:Name="MainToolbar" Grid.Row="1" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" Padding="10,4" Panel.ZIndex="95">
         <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Left/Center Tools, Quick Inks & Size in the Menu Bar -->
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="UndoBtn" Style="{StaticResource IconButton}" Click="UndoBtn_Click" ToolTip="Undo (Ctrl+Z)" Padding="7,6">
-                    <Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/>
-                </Button>
-                <Button x:Name="RedoBtn" Style="{StaticResource IconButton}" Click="RedoBtn_Click" ToolTip="Redo (Ctrl+Y)" Padding="7,6">
-                    <Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/>
-                </Button>
-
+                <Button x:Name="UndoBtn" Style="{StaticResource IconButton}" Click="UndoBtn_Click" ToolTip="Undo (Ctrl+Z)" Padding="7,6"><Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/></Button>
+                <Button x:Name="RedoBtn" Style="{StaticResource IconButton}" Click="RedoBtn_Click" ToolTip="Redo (Ctrl+Y)" Padding="7,6"><Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/></Button>
                 <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
-
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="PointerBtn" Checked="Tool_Checked" ToolTip="Pan / Select (Esc) — Hold Space anywhere to Pan"><Path Data="M 6 4 L 14 24 L 17 17 L 24 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="SelectBtn" Checked="Tool_Checked" ToolTip="Smart Lasso (S) — Ctrl+A selects all strokes"><Path Data="M 4 10 C 6 4, 12 6, 18 8 C 22 10, 16 20, 10 18 C 4 16, 2 16, 4 10 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeDashArray="3,2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="PenBtn" IsChecked="True" Checked="Tool_Checked" ToolTip="Pro Pen (P) — Hold Shift for Perfect Shapes"><Path Data="M 18 4 L 20 6 L 9 17 L 4 18 L 5 13 Z M 16 6 L 18 8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="HighlightBtn" Checked="Tool_Checked" ToolTip="Highlighter (M)"><Path Data="M 16 4 L 20 8 L 8 20 L 2 20 L 2 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="LaserBtn" Checked="Tool_Checked" ToolTip="Neon Laser (L) — Live Proximity Pointer"><Path Data="M 7 17 L 15 9 A 2 2 0 0 1 18 12 L 10 20 A 2 2 0 0 1 7 17 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
                 <RadioButton Style="{StaticResource GlassTool}" x:Name="EraserBtn" Checked="Tool_Checked" ToolTip="Smart Eraser (E) — Or Wacom Pen Button / Right-Click"><Path Data="M 18 4 L 22 8 L 12 18 L 6 12 Z M 12 18 L 2 18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
-
                 <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
-
                 <Button x:Name="QuickInk1" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 1 (Right-click to save current)"><Ellipse x:Name="QuickInk1Dot" Width="15" Height="15" Fill="#1D4473" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
                 <Button x:Name="QuickInk2" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 2 (Right-click to save current)"><Ellipse x:Name="QuickInk2Dot" Width="15" Height="15" Fill="#A33830" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
                 <Button x:Name="QuickInk3" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 3 (Right-click to save current)"><Ellipse x:Name="QuickInk3Dot" Width="15" Height="15" Fill="#3B3530" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
-
                 <Button x:Name="ColorBtn" Style="{StaticResource IconButton}" Click="ColorBtn_Click" ToolTip="Full Ink &amp; Canvas Spectrum" Margin="2,0" Padding="5">
-                    <StackPanel Orientation="Horizontal">
-                        <Ellipse x:Name="ActiveColorIndicator" Width="18" Height="18" Fill="#1D4473" Stroke="#70FFFFFF" StrokeThickness="1.5"/>
-                        <TextBlock Text="&#9662;" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="9" Margin="5,2,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"><Ellipse x:Name="ActiveColorIndicator" Width="18" Height="18" Fill="#1D4473" Stroke="#70FFFFFF" StrokeThickness="1.5"/><TextBlock Text="&#9662;" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="9" Margin="5,2,0,0" VerticalAlignment="Center"/></StackPanel>
                 </Button>
                 <Popup x:Name="ColorPopup" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" PlacementTarget="{Binding ElementName=ColorBtn}" Placement="Bottom" VerticalOffset="6">
                     <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
@@ -621,7 +393,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                             <WrapPanel Width="248" x:Name="PaletteGrid"/>
                             <TextBlock Text="CUSTOM INK HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
                             <TextBox x:Name="CustomInkHex" Width="130" HorizontalAlignment="Left" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="1" BorderBrush="{DynamicResource ThemeDividerBrush}" Padding="6" TextChanged="CustomInkHex_TextChanged" ToolTip="e.g. #1D4473"/>
-
                             <TextBlock Text="EYE-COMFORT PAPER &amp; NIGHT CANVASES" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,14,0,8"/>
                             <WrapPanel Width="248" x:Name="BgPaletteGrid"/>
                             <TextBlock Text="CUSTOM CANVAS HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
@@ -629,13 +400,11 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         </StackPanel>
                     </Border>
                 </Popup>
-
                 <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
                 <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="50" Value="2.8" Width="78" Margin="3,0" ValueChanged="Size_Changed" IsMoveToPointEnabled="True"/>
                 <TextBox x:Name="SizeInput" Text="{Binding Value, ElementName=SizeSlider, Mode=OneWay, StringFormat=F1}" Width="32" TextAlignment="Center" VerticalAlignment="Center" Margin="2,0" FontWeight="Bold" FontSize="12" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" KeyDown="SizeInput_KeyDown" LostFocus="SizeInput_LostFocus"/>
             </WrapPanel>
 
-            <!-- Right: SINGLE UNIFIED DYNAMIC ISLAND CAPSULE (Slides +/-, Page Arrows, Aspect %, Expandable Dropdown) -->
             <Border x:Name="DynamicIslandBorder" Grid.Column="2" Background="{DynamicResource ThemeIslandBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.1" CornerRadius="16" Padding="8,2" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Ellipse x:Name="IslandSectionDot" Width="7" Height="7" Fill="#1D4473" Margin="2,0,5,0" VerticalAlignment="Center"/>
@@ -643,28 +412,18 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     <TextBox x:Name="PageNumberInput" Text="1" Width="24" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="12" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus" ToolTip="Jump to slide/page"/>
                     <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="{DynamicResource ThemeTextMuted}" VerticalAlignment="Center" FontSize="11.5" Margin="0,0,2,0" FontWeight="SemiBold"/>
                     <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="5,3" ToolTip="Next Slide/Page (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
-
                     <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,0"/>
-
                     <Border x:Name="IslandActivityPill" Visibility="Collapsed" Background="{DynamicResource ThemeActiveToolBg}" BorderBrush="{DynamicResource ThemeActiveToolBorder}" BorderThickness="1" CornerRadius="9" Padding="6,1" Margin="0,0,6,0" RenderTransformOrigin="0.5,0.5">
                         <Border.RenderTransform><ScaleTransform x:Name="IslandPulseScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse x:Name="IslandActivityDot" Width="6" Height="6" Fill="#38BDF8" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"><Ellipse x:Name="IslandActivityDot" Width="6" Height="6" Fill="#38BDF8" Margin="0,0,4,0" VerticalAlignment="Center"/><TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
                     </Border>
-
                     <Ellipse x:Name="IslandToolDot" Width="7" Height="7" Fill="#1D4473" Margin="0,0,5,0" VerticalAlignment="Center"/>
                     <TextBlock x:Name="IslandToolText" Text="Pen · 2.8" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="11.5" FontWeight="Medium" VerticalAlignment="Center"/>
-
                     <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,0"/>
-
                     <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="5,1" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/></Button>
                     <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="11.5" Width="42" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Aspect Zoom % (R = 100%)"/>
                     <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="5,1" ToolTip="Zoom In"><TextBlock Text="+" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/></Button>
-
                     <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,0"/>
-
                     <ToggleButton x:Name="IslandExpandToggle" Style="{StaticResource MenuToggle}" Padding="5,3" ToolTip="Expand / Close Quick Controls">
                         <Path Data="M 2 4 L 6 8 L 10 4" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="9" Stretch="Uniform"/>
                     </ToggleButton>
@@ -701,10 +460,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         </Grid>
     </Border>
 
-    <!-- ROW 2: 100% OPEN DRAWING WORKSPACE -->
     <Grid Grid.Row="2">
         <Grid.ColumnDefinitions><ColumnDefinition x:Name="SidebarColumn" Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        
         <Border Grid.Column="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,1,0">
             <DockPanel>
                 <Button DockPanel.Dock="Bottom" Style="{StaticResource IconButton}" Click="AddPage_Click" Margin="14" Padding="10" ToolTip="Add Page to Section (Ctrl+Right)">
@@ -721,7 +478,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                 Background="Transparent" Panel.ZIndex="10">
                 <Grid x:Name="Workspace" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" Margin="20" SnapsToDevicePixels="True" UseLayoutRounding="True">
                     <Grid.LayoutTransform><ScaleTransform x:Name="ZoomTransform" ScaleX="1" ScaleY="1"/></Grid.LayoutTransform>
-                    
                     <Grid x:Name="CanvasWrapper" HorizontalAlignment="Left" VerticalAlignment="Top" SnapsToDevicePixels="True"
                         PreviewStylusInAirMove="CanvasWrapper_PreviewStylusInAirMove" PreviewStylusMove="CanvasWrapper_PreviewStylusMove" StylusLeave="CanvasWrapper_StylusLeave" StylusOutOfRange="CanvasWrapper_StylusOutOfRange">
                         <Border x:Name="PageHost" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EDE5DC" BorderBrush="#26000000" BorderThickness="1" ClipToBounds="True" SnapsToDevicePixels="True" UseLayoutRounding="True">
@@ -730,9 +486,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                 <Image x:Name="BgImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed"/>
                             </Grid>
                         </Border>
-                        
                         <AdornerDecorator>
-                            <InkCanvas x:Name="MainInkCanvas" Background="Transparent" UseCustomCursor="True" Cursor="Arrow" Focusable="True"
+                            <local:SmoothInkCanvas x:Name="MainInkCanvas" Background="Transparent" UseCustomCursor="True" Cursor="Arrow" Focusable="True"
                                 Stylus.IsFlicksEnabled="False" Stylus.IsPressAndHoldEnabled="False" Stylus.IsTapFeedbackEnabled="False" Stylus.IsTouchFeedbackEnabled="False"
                                 PreviewStylusInAirMove="InkCanvas_PreviewStylusInAirMove" PreviewStylusButtonDown="InkCanvas_PreviewStylusButtonDown" PreviewStylusButtonUp="InkCanvas_PreviewStylusButtonUp"
                                 PreviewStylusDown="InkCanvas_PreviewStylusDown" PreviewStylusUp="InkCanvas_PreviewStylusUp" PreviewStylusMove="InkCanvas_PreviewStylusMove" StylusOutOfRange="InkCanvas_StylusOutOfRange" LostStylusCapture="InkCanvas_LostStylusCapture"
@@ -740,7 +495,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                 MouseMove="MainInkCanvas_MouseMove" MouseLeave="MainInkCanvas_MouseLeave" MouseEnter="MainInkCanvas_MouseEnter"
                                 PreviewMouseRightButtonDown="MainInkCanvas_PreviewMouseRightButtonDown" PreviewMouseRightButtonUp="MainInkCanvas_PreviewMouseRightButtonUp" LostMouseCapture="MainInkCanvas_LostMouseCapture" Panel.ZIndex="10"/>
                         </AdornerDecorator>
-                        
                         <InkCanvas x:Name="LaserInkCanvas" Background="Transparent" UseCustomCursor="True" Cursor="Arrow" IsHitTestVisible="False" Panel.ZIndex="15"
                             Stylus.IsFlicksEnabled="False" Stylus.IsPressAndHoldEnabled="False" Stylus.IsTapFeedbackEnabled="False" Stylus.IsTouchFeedbackEnabled="False"
                             PreviewStylusInAirMove="LaserInkCanvas_PreviewStylusInAirMove" PreviewStylusMove="LaserInkCanvas_PreviewStylusMove"
@@ -748,17 +502,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                             PreviewStylusDown="LaserInkCanvas_PreviewStylusDown" PreviewStylusUp="LaserInkCanvas_PreviewStylusUp" LostStylusCapture="LaserInkCanvas_LostStylusCapture"
                             PreviewMouseDown="LaserInkCanvas_PreviewMouseDown" PreviewMouseUp="LaserInkCanvas_PreviewMouseUp" LostMouseCapture="LaserInkCanvas_LostMouseCapture"
                             MouseMove="MainInkCanvas_MouseMove" MouseLeave="MainInkCanvas_MouseLeave"/>
-                        
                         <Thumb x:Name="CornerResizer" Style="{StaticResource ResizeThumbStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-9,-9" Cursor="SizeNWSE" DragDelta="CornerResizer_DragDelta" Panel.ZIndex="20" ToolTip="Drag to resize canvas"/>
                     </Grid>
-                    
-                    <Canvas x:Name="CursorCanvas" IsHitTestVisible="False" Panel.ZIndex="999">
-                        <Ellipse x:Name="CustomDotCursor" Visibility="Hidden" IsHitTestVisible="False"/>
-                    </Canvas>
+                    <Canvas x:Name="CursorCanvas" IsHitTestVisible="False" Panel.ZIndex="999"><Ellipse x:Name="CustomDotCursor" Visibility="Hidden" IsHitTestVisible="False"/></Canvas>
                 </Grid>
             </ScrollViewer>
 
-            <!-- EXPORT OVERLAY -->
             <Grid x:Name="ExportOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
                 <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="22" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="440">
                     <StackPanel>
@@ -779,7 +528,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                 </Border>
             </Grid>
 
-            <!-- RENAME OVERLAY -->
             <Grid x:Name="RenameOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
                 <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="22" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="400">
                     <StackPanel>
@@ -831,24 +579,31 @@ using PdfSharp.Drawing;
 
 namespace TeachingAnnotator
 {
-    // Real-time live smoothing DynamicRenderer: smooths points AS YOU WRITE so ink never snaps after lift
-    public class SmoothDynamicRenderer : DynamicRenderer
+    public class SmoothStylusPlugin : StylusPlugIn
     {
         private readonly object _lock = new object();
         private Point _lastSmoothed;
         private bool _hasPoint = false;
-        public bool SmoothingEnabled { get; set; } = true;
+        public volatile bool SmoothingEnabled = true;
+        public volatile bool IsInkMode = true;
+        public volatile bool RawBarrelDown = false;
+
+        private static bool HasRawBarrel(StylusPointCollection pts)
+        {
+            if (pts == null || pts.Count == 0) return false;
+            var last = pts[pts.Count - 1];
+            if (last.HasProperty(StylusPointProperties.BarrelButton) && last.GetPropertyValue(StylusPointProperties.BarrelButton) != 0) return true;
+            if (last.HasProperty(StylusPointProperties.SecondaryTipButton) && last.GetPropertyValue(StylusPointProperties.SecondaryTipButton) != 0) return true;
+            return false;
+        }
 
         protected override void OnStylusDown(RawStylusInput rawStylusInput)
         {
+            var pts = rawStylusInput.GetStylusPoints();
+            RawBarrelDown = HasRawBarrel(pts);
             lock (_lock)
             {
-                var pts = rawStylusInput.GetStylusPoints();
-                if (pts != null && pts.Count > 0)
-                {
-                    _lastSmoothed = (Point)pts[0];
-                    _hasPoint = true;
-                }
+                if (pts != null && pts.Count > 0) { _lastSmoothed = (Point)pts[0]; _hasPoint = true; }
                 else _hasPoint = false;
             }
             base.OnStylusDown(rawStylusInput);
@@ -856,32 +611,31 @@ namespace TeachingAnnotator
 
         protected override void OnStylusMove(RawStylusInput rawStylusInput)
         {
-            if (SmoothingEnabled)
+            var raw = rawStylusInput.GetStylusPoints();
+            RawBarrelDown = HasRawBarrel(raw);
+
+            if (SmoothingEnabled && IsInkMode && !RawBarrelDown && raw != null && raw.Count > 0)
             {
-                var raw = rawStylusInput.GetStylusPoints();
-                if (raw != null && raw.Count > 0)
+                lock (_lock)
                 {
-                    lock (_lock)
+                    if (_hasPoint)
                     {
-                        if (_hasPoint)
+                        var smoothed = new StylusPointCollection(raw.Description);
+                        for (int i = 0; i < raw.Count; i++)
                         {
-                            var smoothed = new StylusPointCollection(raw.Description);
-                            for (int i = 0; i < raw.Count; i++)
-                            {
-                                var rp = raw[i];
-                                double sx = 0.65 * rp.X + 0.35 * _lastSmoothed.X;
-                                double sy = 0.65 * rp.Y + 0.35 * _lastSmoothed.Y;
-                                float pressure = Math.Clamp(rp.PressureFactor, 0.05f, 1.0f);
+                            var rp = raw[i];
+                            double sx = 0.65 * rp.X + 0.35 * _lastSmoothed.X;
+                            double sy = 0.65 * rp.Y + 0.35 * _lastSmoothed.Y;
+                            float pressure = Math.Clamp(rp.PressureFactor, 0.05f, 1.0f);
 
-                                double dx = sx - _lastSmoothed.X, dy = sy - _lastSmoothed.Y;
-                                if (dx * dx + dy * dy > 16.0)
-                                    smoothed.Add(ClonePointAt(rp, 0.5 * (_lastSmoothed.X + sx), 0.5 * (_lastSmoothed.Y + sy), pressure));
+                            double dx = sx - _lastSmoothed.X, dy = sy - _lastSmoothed.Y;
+                            if (dx * dx + dy * dy > 16.0)
+                                smoothed.Add(ClonePointAt(rp, 0.5 * (_lastSmoothed.X + sx), 0.5 * (_lastSmoothed.Y + sy), pressure));
 
-                                smoothed.Add(ClonePointAt(rp, sx, sy, pressure));
-                                _lastSmoothed = new Point(sx, sy);
-                            }
-                            rawStylusInput.SetStylusPoints(smoothed);
+                            smoothed.Add(ClonePointAt(rp, sx, sy, pressure));
+                            _lastSmoothed = new Point(sx, sy);
                         }
+                        rawStylusInput.SetStylusPoints(smoothed);
                     }
                 }
             }
@@ -890,6 +644,7 @@ namespace TeachingAnnotator
 
         protected override void OnStylusUp(RawStylusInput rawStylusInput)
         {
+            RawBarrelDown = false;
             lock (_lock) { _hasPoint = false; }
             base.OnStylusUp(rawStylusInput);
         }
@@ -901,6 +656,18 @@ namespace TeachingAnnotator
             sp.Y = y;
             sp.PressureFactor = pressure;
             return sp;
+        }
+    }
+
+    public class SmoothInkCanvas : InkCanvas
+    {
+        public SmoothStylusPlugin SmoothPlugin { get; } = new SmoothStylusPlugin();
+
+        public SmoothInkCanvas() : base()
+        {
+            int idx = this.StylusPlugIns.IndexOf(this.DynamicRenderer);
+            if (idx >= 0) this.StylusPlugIns.Insert(idx, SmoothPlugin);
+            else this.StylusPlugIns.Add(SmoothPlugin);
         }
     }
 
@@ -1009,12 +776,8 @@ namespace TeachingAnnotator
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
         private struct MONITORINFOEX
         {
-            public int cbSize;
-            public RECT rcMonitor;
-            public RECT rcWork;
-            public uint dwFlags;
-            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
-            public string szDevice;
+            public int cbSize; public RECT rcMonitor; public RECT rcWork; public uint dwFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string szDevice;
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -1026,7 +789,6 @@ namespace TeachingAnnotator
         private Section _activeSection;
         private NotePage _activePage;
 
-        private readonly SmoothDynamicRenderer _smoothRenderer = new SmoothDynamicRenderer();
         private readonly string _root;
         private double _zoom = 1.0;
         private bool _appLoaded = false;
@@ -1077,39 +839,25 @@ namespace TeachingAnnotator
         private readonly string[] _themeOrder = { "AppleLiquidGlass", "LiquidGlassLight", "KyotoPaperMinimal", "EInkMonochrome", "ObsidianProStudio" };
 
         private readonly (string Hex, string Name)[] _proInks = {
-            ("#1D4473", "Eye-Comfort Whiteboard Dark Blue"),
-            ("#164078", "Classic Dry-Erase Dark Blue"),
-            ("#3B3530", "Warm Espresso Charcoal"),
-            ("#A33830", "Soft Crimson Marker"),
-            ("#28332B", "Deep Forest Ink"),
-            ("#6B635B", "Warm Graphite Pencil"),
-            ("#B86B4B", "Terracotta Accent"),
-            ("#E8C56E", "Muted Amber Highlighter"),
-            ("#60827D", "Muted Sage Teal"),
-            ("#7CA5D6", "Night Chalk Blue"),
-            ("#D6CFC5", "Night Warm Chalk"),
-            ("#E29578", "Night Soft Coral"),
-            ("#8AB17D", "Night Soft Sage"),
-            ("#B392AC", "Night Muted Plum")
+            ("#1D4473", "Eye-Comfort Whiteboard Dark Blue"), ("#164078", "Classic Dry-Erase Dark Blue"),
+            ("#3B3530", "Warm Espresso Charcoal"), ("#A33830", "Soft Crimson Marker"),
+            ("#28332B", "Deep Forest Ink"), ("#6B635B", "Warm Graphite Pencil"),
+            ("#B86B4B", "Terracotta Accent"), ("#E8C56E", "Muted Amber Highlighter"),
+            ("#60827D", "Muted Sage Teal"), ("#7CA5D6", "Night Chalk Blue"),
+            ("#D6CFC5", "Night Warm Chalk"), ("#E29578", "Night Soft Coral"),
+            ("#8AB17D", "Night Soft Sage"), ("#B392AC", "Night Muted Plum")
         };
 
         private readonly (string Hex, string Name)[] _paperCanvases = {
-            ("#EDE5DC", "Warm Diary Parchment (Sepia)"),
-            ("#DCE7D9", "Soft Sage Ledger"),
-            ("#E7E6E2", "Kindle E-Ink Stone"),
-            ("#DFE6ED", "Morning Mist Slate"),
-            ("#EAE2DF", "Cotton Clay (Zero Yellow)"),
-            ("#F2ECE4", "Clean Cream Notebook"),
-            ("#E6DDD0", "Cozy Dim Sepia (Evening)"),
-            ("#FFFFFF", "Crisp White")
+            ("#EDE5DC", "Warm Diary Parchment (Sepia)"), ("#DCE7D9", "Soft Sage Ledger"),
+            ("#E7E6E2", "Kindle E-Ink Stone"), ("#DFE6ED", "Morning Mist Slate"),
+            ("#EAE2DF", "Cotton Clay (Zero Yellow)"), ("#F2ECE4", "Clean Cream Notebook"),
+            ("#E6DDD0", "Cozy Dim Sepia (Evening)"), ("#FFFFFF", "Crisp White")
         };
 
         private readonly (string Hex, string Name)[] _nightCanvases = {
-            ("#232220", "Matte Night Charcoal (Zero Halation)"),
-            ("#121214", "Obsidian Studio"),
-            ("#16191D", "Midnight Slate"),
-            ("#141A16", "Deep Forest Night"),
-            ("#181513", "Warm Espresso Dark")
+            ("#232220", "Matte Night Charcoal (Zero Halation)"), ("#121214", "Obsidian Studio"),
+            ("#16191D", "Midnight Slate"), ("#141A16", "Deep Forest Night"), ("#181513", "Warm Espresso Dark")
         };
 
         public MainWindow()
@@ -1119,9 +867,6 @@ namespace TeachingAnnotator
             Directory.CreateDirectory(_root);
             Directory.CreateDirectory(System.IO.Path.Combine(_root, "notebooks"));
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-
-            // Live real-time smoothing while writing
-            MainInkCanvas.DynamicRenderer = _smoothRenderer;
 
             MainInkCanvas.Strokes.StrokesChanged += MainInkCanvas_StrokesChanged;
             LaserInkCanvas.Strokes.StrokesChanged += LaserInkCanvas_StrokesChanged;
@@ -1154,7 +899,7 @@ namespace TeachingAnnotator
             _penSize = _settings.PenSize;
             _highlightSize = _settings.HighlightSize;
             _laserSize = _settings.LaserSize;
-            _smoothRenderer.SmoothingEnabled = _settings.LiveSmoothingEnabled;
+            MainInkCanvas.SmoothPlugin.SmoothingEnabled = _settings.LiveSmoothingEnabled;
 
             BuildPalettes();
             ApplySettingsToUI();
@@ -1164,7 +909,6 @@ namespace TeachingAnnotator
             Loaded += (s, e) => { _appLoaded = true; UpdateDisplayMenuLabel(); ApplyUiTheme(_settings.UiThemeId); ShowLibrary(); };
         }
 
-        // ================= WIN32 MONITOR & THEME ENGINE =================
         private void GetCurrentMonitorMetrics(out double dipW, out double dipH, out int physW, out int physH, out double dpiScale)
         {
             try
@@ -1188,12 +932,9 @@ namespace TeachingAnnotator
                 }
             }
             catch { }
-
             dipW = SystemParameters.PrimaryScreenWidth > 0 ? SystemParameters.PrimaryScreenWidth : 1920;
             dipH = SystemParameters.PrimaryScreenHeight > 0 ? SystemParameters.PrimaryScreenHeight : 1080;
-            dpiScale = 1.0;
-            physW = (int)Math.Round(dipW);
-            physH = (int)Math.Round(dipH);
+            dpiScale = 1.0; physW = (int)Math.Round(dipW); physH = (int)Math.Round(dipH);
         }
 
         private void UpdateDisplayMenuLabel()
@@ -1243,38 +984,29 @@ namespace TeachingAnnotator
             switch (themeId)
             {
                 case "LiquidGlassLight":
-                    isDark = false;
-                    winBg = "#E3DFD8"; chromeBg = "#E2F6F4EF"; isl1 = "#EEFCFBF8"; isl2 = "#D8ECE8E0";
+                    isDark = false; winBg = "#E3DFD8"; chromeBg = "#E2F6F4EF"; isl1 = "#EEFCFBF8"; isl2 = "#D8ECE8E0";
                     dock1 = "#EAFBF9F5"; dock2 = "#D4ECE7DF"; popBg = "#F5F7F4EE";
                     rim1 = "#FFFFFFFF"; rim2 = "#5094A3B8"; rim3 = "#26000000"; sheen = "#95FFFFFF";
-                    txt1 = "#1E293B"; txt2 = "#64748B"; accent = "#007AFF"; hover = "#18000000"; inputBg = "#EAE4DC"; div = "#22000000";
-                    break;
+                    txt1 = "#1E293B"; txt2 = "#64748B"; accent = "#007AFF"; hover = "#18000000"; inputBg = "#EAE4DC"; div = "#22000000"; break;
                 case "KyotoPaperMinimal":
-                    isDark = false;
-                    winBg = "#E5DDD3"; chromeBg = "#EDE5DC"; isl1 = "#F4EFE7"; isl2 = "#EFE8DE";
+                    isDark = false; winBg = "#E5DDD3"; chromeBg = "#EDE5DC"; isl1 = "#F4EFE7"; isl2 = "#EFE8DE";
                     dock1 = "#F4EFE7"; dock2 = "#EDE5DC"; popBg = "#F7F2EB";
                     rim1 = "#D2C7BA"; rim2 = "#C7BBB0"; rim3 = "#BFB2A6"; sheen = "#40FFFFFF";
-                    txt1 = "#3B3530"; txt2 = "#786F66"; accent = "#B86B4B"; hover = "#143B3530"; inputBg = "#E8DFD4"; div = "#283B3530";
-                    break;
+                    txt1 = "#3B3530"; txt2 = "#786F66"; accent = "#B86B4B"; hover = "#143B3530"; inputBg = "#E8DFD4"; div = "#283B3530"; break;
                 case "EInkMonochrome":
-                    isDark = false;
-                    winBg = "#DBD9D3"; chromeBg = "#E7E6E2"; isl1 = "#EFEEEA"; isl2 = "#E7E6E2";
+                    isDark = false; winBg = "#DBD9D3"; chromeBg = "#E7E6E2"; isl1 = "#EFEEEA"; isl2 = "#E7E6E2";
                     dock1 = "#EFEEEA"; dock2 = "#E7E6E2"; popBg = "#F2F1ED";
                     rim1 = "#552E2F30"; rim2 = "#402E2F30"; rim3 = "#552E2F30"; sheen = "#00FFFFFF";
-                    txt1 = "#1F2022"; txt2 = "#5C5E61"; accent = "#2E2F30"; hover = "#14000000"; inputBg = "#DFDDD8"; div = "#302E2F30";
-                    break;
+                    txt1 = "#1F2022"; txt2 = "#5C5E61"; accent = "#2E2F30"; hover = "#14000000"; inputBg = "#DFDDD8"; div = "#302E2F30"; break;
                 case "ObsidianProStudio":
-                    isDark = true;
-                    winBg = "#08080A"; chromeBg = "#111114"; isl1 = "#18191E"; isl2 = "#111216";
+                    isDark = true; winBg = "#08080A"; chromeBg = "#111114"; isl1 = "#18191E"; isl2 = "#111216";
                     dock1 = "#18191E"; dock2 = "#111216"; popBg = "#15161B";
                     rim1 = "#36FFFFFF"; rim2 = "#1FFFFFFF"; rim3 = "#14FFFFFF"; sheen = "#18FFFFFF";
-                    txt1 = "#F8FAFC"; txt2 = "#94A3B8"; accent = "#38BDF8"; hover = "#24FFFFFF"; inputBg = "#0B0B0E"; div = "#22FFFFFF";
-                    break;
+                    txt1 = "#F8FAFC"; txt2 = "#94A3B8"; accent = "#38BDF8"; hover = "#24FFFFFF"; inputBg = "#0B0B0E"; div = "#22FFFFFF"; break;
             }
 
             Color cAccent = SafeColor(accent, Colors.DodgerBlue);
-            if (!string.IsNullOrWhiteSpace(_settings.CustomAccentHex))
-                cAccent = SafeColor(_settings.CustomAccentHex, cAccent);
+            if (!string.IsNullOrWhiteSpace(_settings.CustomAccentHex)) cAccent = SafeColor(_settings.CustomAccentHex, cAccent);
 
             double gPct = Math.Clamp(_settings.GlassOpacityPercent, 45, 100);
             Resources["ThemeWindowBg"] = new SolidColorBrush(SafeColor(winBg, Colors.Black));
@@ -1299,9 +1031,7 @@ namespace TeachingAnnotator
             Resources["ThemeInputBg"] = new SolidColorBrush(SafeColor(inputBg, Colors.Black));
             Resources["ThemeDividerBrush"] = new SolidColorBrush(SafeColor(div, Colors.Gray));
 
-            if (DynamicIslandBorder != null)
-                DynamicIslandBorder.Visibility = _settings.DynamicIslandMode == "Hidden" ? Visibility.Collapsed : Visibility.Visible;
-
+            if (DynamicIslandBorder != null) DynamicIslandBorder.Visibility = _settings.DynamicIslandMode == "Hidden" ? Visibility.Collapsed : Visibility.Visible;
             ApplyNativeWindowBackdrop(isDark);
         }
 
@@ -1314,16 +1044,13 @@ namespace TeachingAnnotator
             var ease = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseOut };
             IslandPulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(170)) { EasingFunction = ease });
             IslandPulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(170)) { EasingFunction = ease });
-            _islandPulseTimer.Stop();
-            _islandPulseTimer.Start();
+            _islandPulseTimer.Stop(); _islandPulseTimer.Start();
         }
 
         private void UpdateIslandTelemetry()
         {
             if (IslandSectionDot == null) return;
-            if (_activeSection != null)
-                IslandSectionDot.Fill = new SolidColorBrush(SafeColor(_activeSection.Color, Colors.DodgerBlue));
-
+            if (_activeSection != null) IslandSectionDot.Fill = new SolidColorBrush(SafeColor(_activeSection.Color, Colors.DodgerBlue));
             if (ActiveColorIndicator != null && SizeSlider != null)
             {
                 IslandToolDot.Fill = ActiveColorIndicator.Fill;
@@ -1332,43 +1059,12 @@ namespace TeachingAnnotator
             }
         }
 
-        private void ThemePreset_Click(object sender, RoutedEventArgs e)
-        {
-            string id = ((Button)sender).Tag.ToString();
-            ApplyUiTheme(id);
-            ScheduleSave();
-            ShowIslandPulse($"Theme: {((Button)sender).Content}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color);
-        }
+        private void ThemePreset_Click(object sender, RoutedEventArgs e) { ApplyUiTheme(((Button)sender).Tag.ToString()); ScheduleSave(); ShowIslandPulse($"Theme: {((Button)sender).Content}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color); }
+        private void CycleUiTheme_Click(object sender, RoutedEventArgs e) { int idx = Array.IndexOf(_themeOrder, _settings.UiThemeId); string next = _themeOrder[(idx + 1) % _themeOrder.Length]; ApplyUiTheme(next); ScheduleSave(); ShowIslandPulse($"Theme: {next}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color); }
+        private void IslandMode_Click(object sender, RoutedEventArgs e) { _settings.DynamicIslandMode = ((Button)sender).Tag.ToString(); ApplyUiTheme(_settings.UiThemeId); ScheduleSave(); }
+        private void LaserProxMode_Click(object sender, RoutedEventArgs e) { _settings.LaserProximityMode = ((Button)sender).Tag.ToString(); ScheduleSave(); ShowIslandPulse($"Laser: {_settings.LaserProximityMode}", _laserGlowColor); }
+        private void ToggleZen_Click(object sender, RoutedEventArgs e) { MainToolbar.Visibility = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible; }
 
-        private void CycleUiTheme_Click(object sender, RoutedEventArgs e)
-        {
-            int idx = Array.IndexOf(_themeOrder, _settings.UiThemeId);
-            string next = _themeOrder[(idx + 1) % _themeOrder.Length];
-            ApplyUiTheme(next);
-            ScheduleSave();
-            ShowIslandPulse($"Theme: {next}", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color);
-        }
-
-        private void IslandMode_Click(object sender, RoutedEventArgs e)
-        {
-            _settings.DynamicIslandMode = ((Button)sender).Tag.ToString();
-            ApplyUiTheme(_settings.UiThemeId);
-            ScheduleSave();
-        }
-
-        private void LaserProxMode_Click(object sender, RoutedEventArgs e)
-        {
-            _settings.LaserProximityMode = ((Button)sender).Tag.ToString();
-            ScheduleSave();
-            ShowIslandPulse($"Laser: {_settings.LaserProximityMode}", _laserGlowColor);
-        }
-
-        private void ToggleZen_Click(object sender, RoutedEventArgs e)
-        {
-            MainToolbar.Visibility = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        // ================= CHROME & HELPERS =================
         private void Header_MouseDown(object sender, MouseButtonEventArgs e) { if (e.ChangedButton == MouseButton.Left && e.ButtonState == MouseButtonState.Pressed) this.DragMove(); }
         private void Min_Click(object sender, RoutedEventArgs e) { WindowState = WindowState.Minimized; }
         private void Max_Click(object sender, RoutedEventArgs e) { WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized; }
@@ -1376,9 +1072,7 @@ namespace TeachingAnnotator
 
         private void Window_StateChanged(object sender, EventArgs e)
         {
-            string maxPath = "M 1 1 L 9 1 L 9 9 L 1 9 Z";
-            string restorePath = "M 3 1 L 9 1 L 9 7 M 1 3 L 7 3 L 7 9 L 1 9 Z";
-            string p = WindowState == WindowState.Maximized ? restorePath : maxPath;
+            string p = WindowState == WindowState.Maximized ? "M 3 1 L 9 1 L 9 7 M 1 3 L 7 3 L 7 9 L 1 9 Z" : "M 1 1 L 9 1 L 9 9 L 1 9 Z";
             if (NoteMaxIcon != null) NoteMaxIcon.Data = Geometry.Parse(p);
             if (LibMaxIcon != null) LibMaxIcon.Data = Geometry.Parse(p);
         }
@@ -1387,24 +1081,13 @@ namespace TeachingAnnotator
         private bool IsColorLight(Color c) => (0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B) > 138.0;
         private string NotebookFolder(Notebook nb) { var f = System.IO.Path.Combine(_root, "notebooks", nb.Id); Directory.CreateDirectory(f); return f; }
         private string InkFile(Notebook nb, NotePage p) { return System.IO.Path.Combine(NotebookFolder(nb), p.Id + ".isf"); }
-
-        private void AtomicWriteText(string path, string content)
-        {
-            string tmp = path + ".tmp";
-            File.WriteAllText(tmp, content);
-            File.Move(tmp, path, true);
-        }
+        private void AtomicWriteText(string path, string content) { string tmp = path + ".tmp"; File.WriteAllText(tmp, content); File.Move(tmp, path, true); }
 
         private void CleanupOrphanedAsset(string fileName)
         {
             if (string.IsNullOrEmpty(fileName)) return;
-            bool stillReferenced = _library.Notebooks.Any(nb => nb.Sections.Any(sec => sec.Pages.Any(pg => pg.PdfFileName == fileName || pg.ImageFileName == fileName)));
-            if (!stillReferenced)
-            {
-                string abs = System.IO.Path.Combine(_root, fileName);
-                _pdfCache.Remove(abs);
-                try { if (File.Exists(abs)) File.Delete(abs); } catch { }
-            }
+            bool used = _library.Notebooks.Any(nb => nb.Sections.Any(sec => sec.Pages.Any(pg => pg.PdfFileName == fileName || pg.ImageFileName == fileName)));
+            if (!used) { string abs = System.IO.Path.Combine(_root, fileName); _pdfCache.Remove(abs); try { if (File.Exists(abs)) File.Delete(abs); } catch { } }
         }
 
         private void LoadSettingsAndLibrary()
@@ -1448,11 +1131,7 @@ namespace TeachingAnnotator
             if (_activePage != null)
             {
                 _thumbCache.Remove(_activePage.Id);
-                if (SidebarColumn != null && SidebarColumn.Width.Value > 0)
-                {
-                    _thumbRenderTimer.Stop();
-                    _thumbRenderTimer.Start();
-                }
+                if (SidebarColumn != null && SidebarColumn.Width.Value > 0) { _thumbRenderTimer.Stop(); _thumbRenderTimer.Start(); }
             }
         }
 
@@ -1463,7 +1142,6 @@ namespace TeachingAnnotator
             CustomAccentHexInput.Text = _settings.CustomAccentHex ?? "";
             StylusTapToggle.IsChecked = _settings.StylusTapToggleEraser;
             LiveSmoothToggle.IsChecked = _settings.LiveSmoothingEnabled;
-
             LightModeToggle.IsChecked = _settings.LightMode;
             AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen;
             HideCursorToggle.IsChecked = _settings.HideSystemCursor;
@@ -1479,11 +1157,9 @@ namespace TeachingAnnotator
             LaserFadeInput.Text = _settings.LaserFadeDuration.ToString("F1");
             CustomInkHex.Text = _settings.CustomInkHexStr;
             CustomBgHex.Text = _settings.CustomBgHexStr;
-
             QuickInk1Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk1, SafeColor("#1D4473", Colors.Navy)));
             QuickInk2Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk2, SafeColor("#A33830", Colors.Red)));
             QuickInk3Dot.Fill = new SolidColorBrush(SafeColor(_settings.QuickInk3, SafeColor("#3B3530", Colors.Black)));
-
             EnableInkOpacityToggle.IsChecked = _settings.EnableCustomOpacity;
             InkOpacitySlider.Value = _settings.CustomOpacityValue;
 
@@ -1507,7 +1183,7 @@ namespace TeachingAnnotator
             _settings.CustomAccentHex = CustomAccentHexInput.Text.Trim();
             _settings.StylusTapToggleEraser = StylusTapToggle.IsChecked == true;
             _settings.LiveSmoothingEnabled = LiveSmoothToggle.IsChecked == true;
-            _smoothRenderer.SmoothingEnabled = _settings.LiveSmoothingEnabled;
+            MainInkCanvas.SmoothPlugin.SmoothingEnabled = _settings.LiveSmoothingEnabled;
 
             _settings.LightMode = LightModeToggle.IsChecked == true;
             _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true;
@@ -1522,15 +1198,12 @@ namespace TeachingAnnotator
             _settings.LaserGlowColor = LaserGlowHexInput.Text.Trim();
             _laserCoreColor = SafeColor(_settings.LaserCoreColor, Colors.White);
             _laserGlowColor = SafeColor(_settings.LaserGlowColor, SafeColor("#A33830", Colors.Red));
-
             _settings.EnableCustomOpacity = EnableInkOpacityToggle.IsChecked == true;
             _settings.CustomOpacityValue = InkOpacitySlider.Value;
 
             if (double.TryParse(LaserHoldInput.Text, out double h)) _settings.LaserHoldDelay = Math.Max(0.1, h);
             if (double.TryParse(LaserFadeInput.Text, out double f)) _settings.LaserFadeDuration = Math.Max(0.1, f);
-
-            if (_activePage != null && double.TryParse(GridGapInput.Text, out double gap) && gap >= 8 && gap <= 400)
-                _activePage.GridGap = gap;
+            if (_activePage != null && double.TryParse(GridGapInput.Text, out double gap) && gap >= 8 && gap <= 400) _activePage.GridGap = gap;
 
             if (oldLightMode != _settings.LightMode && _activePage != null && _activePage.Kind == "Blank")
             {
@@ -1546,61 +1219,33 @@ namespace TeachingAnnotator
 
         private void InkOpacityInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { CommitInkOpacityInput(); e.Handled = true; Workspace.Focus(); } }
         private void InkOpacityInput_LostFocus(object sender, RoutedEventArgs e) { CommitInkOpacityInput(); }
-        private void CommitInkOpacityInput()
-        {
-            if (double.TryParse(InkOpacityInput.Text, out double val)) InkOpacitySlider.Value = Math.Clamp(val, 10, 100);
-            else InkOpacityInput.Text = InkOpacitySlider.Value.ToString("F0");
-        }
+        private void CommitInkOpacityInput() { if (double.TryParse(InkOpacityInput.Text, out double val)) InkOpacitySlider.Value = Math.Clamp(val, 10, 100); else InkOpacityInput.Text = InkOpacitySlider.Value.ToString("F0"); }
 
         private void SizeInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { CommitSizeInput(); e.Handled = true; Workspace.Focus(); } }
         private void SizeInput_LostFocus(object sender, RoutedEventArgs e) { CommitSizeInput(); }
-        private void CommitSizeInput()
-        {
-            if (double.TryParse(SizeInput.Text, out double val)) SizeSlider.Value = Math.Clamp(val, 0.5, 50);
-            else SizeInput.Text = SizeSlider.Value.ToString("F1");
-        }
+        private void CommitSizeInput() { if (double.TryParse(SizeInput.Text, out double val)) SizeSlider.Value = Math.Clamp(val, 0.5, 50); else SizeInput.Text = SizeSlider.Value.ToString("F1"); }
 
         private void BuildPalettes()
         {
-            PaletteGrid.Children.Clear();
-            BgPaletteGrid.Children.Clear();
-
+            PaletteGrid.Children.Clear(); BgPaletteGrid.Children.Clear();
             foreach (var item in _proInks)
             {
-                var border = new Border
-                {
-                    Width = 27, Height = 27, Margin = new Thickness(4), CornerRadius = new CornerRadius(14),
-                    Background = new SolidColorBrush(SafeColor(item.Hex, Colors.White)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(75, 255, 255, 255)), BorderThickness = new Thickness(1),
-                    Cursor = Cursors.Hand, ToolTip = $"{item.Name} ({item.Hex})"
-                };
-                string h = item.Hex;
-                border.MouseLeftButtonDown += (s, e) => { SetInkColor(h); ColorPopup.IsOpen = false; };
+                var border = new Border { Width = 27, Height = 27, Margin = new Thickness(4), CornerRadius = new CornerRadius(14), Background = new SolidColorBrush(SafeColor(item.Hex, Colors.White)), BorderBrush = new SolidColorBrush(Color.FromArgb(75, 255, 255, 255)), BorderThickness = new Thickness(1), Cursor = Cursors.Hand, ToolTip = $"{item.Name} ({item.Hex})" };
+                string h = item.Hex; border.MouseLeftButtonDown += (s, e) => { SetInkColor(h); ColorPopup.IsOpen = false; };
                 PaletteGrid.Children.Add(border);
             }
-
             foreach (var item in _paperCanvases.Concat(_nightCanvases))
             {
-                var border = new Border
-                {
-                    Width = 34, Height = 26, Margin = new Thickness(4), CornerRadius = new CornerRadius(7),
-                    Background = new SolidColorBrush(SafeColor(item.Hex, Colors.Black)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(100, 148, 163, 184)), BorderThickness = new Thickness(1),
-                    Cursor = Cursors.Hand, ToolTip = $"{item.Name} ({item.Hex})"
-                };
-                string h = item.Hex;
-                border.MouseLeftButtonDown += (s, e) => { SetCanvasColor(h); ColorPopup.IsOpen = false; };
+                var border = new Border { Width = 34, Height = 26, Margin = new Thickness(4), CornerRadius = new CornerRadius(7), Background = new SolidColorBrush(SafeColor(item.Hex, Colors.Black)), BorderBrush = new SolidColorBrush(Color.FromArgb(100, 148, 163, 184)), BorderThickness = new Thickness(1), Cursor = Cursors.Hand, ToolTip = $"{item.Name} ({item.Hex})" };
+                string h = item.Hex; border.MouseLeftButtonDown += (s, e) => { SetCanvasColor(h); ColorPopup.IsOpen = false; };
                 BgPaletteGrid.Children.Add(border);
             }
         }
 
         private void QuickInk_Click(object sender, RoutedEventArgs e)
         {
-            if (sender == QuickInk1) SetInkColor(_settings.QuickInk1);
-            else if (sender == QuickInk2) SetInkColor(_settings.QuickInk2);
-            else if (sender == QuickInk3) SetInkColor(_settings.QuickInk3);
-            if (PointerBtn.IsChecked == true || EraserBtn.IsChecked == true || SelectBtn.IsChecked == true || LaserBtn.IsChecked == true)
-                PenBtn.IsChecked = true;
+            if (sender == QuickInk1) SetInkColor(_settings.QuickInk1); else if (sender == QuickInk2) SetInkColor(_settings.QuickInk2); else if (sender == QuickInk3) SetInkColor(_settings.QuickInk3);
+            if (PointerBtn.IsChecked == true || EraserBtn.IsChecked == true || SelectBtn.IsChecked == true || LaserBtn.IsChecked == true) PenBtn.IsChecked = true;
         }
 
         private void QuickInk_RightClick(object sender, MouseButtonEventArgs e)
@@ -1610,108 +1255,63 @@ namespace TeachingAnnotator
             if (sender == QuickInk1) { _settings.QuickInk1 = hex; QuickInk1Dot.Fill = new SolidColorBrush(cur); }
             else if (sender == QuickInk2) { _settings.QuickInk2 = hex; QuickInk2Dot.Fill = new SolidColorBrush(cur); }
             else if (sender == QuickInk3) { _settings.QuickInk3 = hex; QuickInk3Dot.Fill = new SolidColorBrush(cur); }
-            ScheduleSave();
-            ShowIslandPulse($"Saved Quick Ink {hex}", cur);
-            e.Handled = true;
+            ScheduleSave(); ShowIslandPulse($"Saved Quick Ink {hex}", cur); e.Handled = true;
         }
 
         private void SetInkColor(string hex)
         {
-            Color c = SafeColor(hex, Colors.White);
-            ActiveColorIndicator.Fill = new SolidColorBrush(c);
-
-            if (MainInkCanvas != null && MainInkCanvas.GetSelectedStrokes().Count > 0)
-            {
-                foreach (var s in MainInkCanvas.GetSelectedStrokes()) s.DrawingAttributes.Color = c;
-                TouchModified();
-            }
-
-            if (HighlightBtn.IsChecked == true) { _highlightColor = c; _settings.HighlightColor = hex; }
-            else { _penColor = c; _settings.PenColor = hex; }
-
-            ApplyPenAttributes();
-            UpdateIslandTelemetry();
-            ScheduleSave();
+            Color c = SafeColor(hex, Colors.White); ActiveColorIndicator.Fill = new SolidColorBrush(c);
+            if (MainInkCanvas != null && MainInkCanvas.GetSelectedStrokes().Count > 0) { foreach (var s in MainInkCanvas.GetSelectedStrokes()) s.DrawingAttributes.Color = c; TouchModified(); }
+            if (HighlightBtn.IsChecked == true) { _highlightColor = c; _settings.HighlightColor = hex; } else { _penColor = c; _settings.PenColor = hex; }
+            ApplyPenAttributes(); UpdateIslandTelemetry(); ScheduleSave();
         }
 
-        private void SetCanvasColor(string hex)
-        {
-            if (_activePage != null) { _activePage.BgColor = hex; TouchModified(); }
-            UpdateGridBackground();
-            ShowIslandPulse($"Canvas {hex}", SafeColor(hex, Colors.Beige));
-        }
+        private void SetCanvasColor(string hex) { if (_activePage != null) { _activePage.BgColor = hex; TouchModified(); } UpdateGridBackground(); ShowIslandPulse($"Canvas {hex}", SafeColor(hex, Colors.Beige)); }
 
         private void CustomInkHex_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (!_appLoaded || _isUpdatingUI) return;
             string t = CustomInkHex.Text.Trim();
-            if (t.Length == 7 || t.Length == 9 || t.Length == 4)
-            {
-                try { var _ = (Color)ColorConverter.ConvertFromString(t); SetInkColor(t); _settings.CustomInkHexStr = t; ScheduleSave(); } catch { }
-            }
+            if (t.Length == 7 || t.Length == 9 || t.Length == 4) { try { var _ = (Color)ColorConverter.ConvertFromString(t); SetInkColor(t); _settings.CustomInkHexStr = t; ScheduleSave(); } catch { } }
         }
 
         private void CustomBgHex_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (!_appLoaded || _isUpdatingUI) return;
             string t = CustomBgHex.Text.Trim();
-            if (t.Length == 7 || t.Length == 9 || t.Length == 4)
-            {
-                try { var _ = (Color)ColorConverter.ConvertFromString(t); SetCanvasColor(t); _settings.CustomBgHexStr = t; ScheduleSave(); } catch { }
-            }
+            if (t.Length == 7 || t.Length == 9 || t.Length == 4) { try { var _ = (Color)ColorConverter.ConvertFromString(t); SetCanvasColor(t); _settings.CustomBgHexStr = t; ScheduleSave(); } catch { } }
         }
 
-        // ================= LIBRARY / NOTEBOOKS =================
         private void ShowLibrary()
         {
-            SaveActivePageStrokes();
-            PersistAll();
-            _activeNotebook = null; _activeSection = null; _activePage = null;
-            _thumbCache.Clear(); _thumbImages.Clear(); _pdfCache.Clear();
-
-            LibraryView.Opacity = 0;
-            LibraryView.Visibility = Visibility.Visible;
-            NotebookView.Visibility = Visibility.Collapsed;
+            SaveActivePageStrokes(); PersistAll();
+            _activeNotebook = null; _activeSection = null; _activePage = null; _thumbCache.Clear(); _thumbImages.Clear(); _pdfCache.Clear();
+            LibraryView.Opacity = 0; LibraryView.Visibility = Visibility.Visible; NotebookView.Visibility = Visibility.Collapsed;
             LibraryView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
             RenderLibrary(LibrarySearchBox.Text);
         }
 
-        private void LibrarySearch_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            SearchPlaceholder.Visibility = string.IsNullOrEmpty(LibrarySearchBox.Text) ? Visibility.Visible : Visibility.Collapsed;
-            if (_appLoaded) RenderLibrary(LibrarySearchBox.Text);
-        }
+        private void LibrarySearch_TextChanged(object sender, TextChangedEventArgs e) { SearchPlaceholder.Visibility = string.IsNullOrEmpty(LibrarySearchBox.Text) ? Visibility.Visible : Visibility.Collapsed; if (_appLoaded) RenderLibrary(LibrarySearchBox.Text); }
 
         private void RenderLibrary(string filter)
         {
             NotebookGrid.Children.Clear();
-            var newBtn = new Border
-            {
-                Width = 200, Height = 260, CornerRadius = new CornerRadius(18), Margin = new Thickness(16),
-                BorderBrush = (Brush)Resources["ThemeRimBrush"], BorderThickness = new Thickness(1.2),
-                Background = (Brush)Resources["ThemeDockBg"], Cursor = Cursors.Hand
-            };
+            var newBtn = new Border { Width = 200, Height = 260, CornerRadius = new CornerRadius(18), Margin = new Thickness(16), BorderBrush = (Brush)Resources["ThemeRimBrush"], BorderThickness = new Thickness(1.2), Background = (Brush)Resources["ThemeDockBg"], Cursor = Cursors.Hand };
             var sp = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             sp.Children.Add(new TextBlock { Text = "+", FontSize = 48, FontWeight = FontWeights.Light, Foreground = (Brush)Resources["ThemeAccentBrush"], HorizontalAlignment = HorizontalAlignment.Center });
             sp.Children.Add(new TextBlock { Text = "New Workspace", Foreground = (Brush)Resources["ThemeTextPrimary"], Margin = new Thickness(0, 10, 0, 0), FontWeight = FontWeights.SemiBold, FontSize = 14 });
-            newBtn.Child = sp;
-            newBtn.MouseLeftButtonUp += (s, e) => NewNotebook();
+            newBtn.Child = sp; newBtn.MouseLeftButtonUp += (s, e) => NewNotebook();
             NotebookGrid.Children.Add(newBtn);
 
             foreach (var nb in _library.Notebooks.OrderByDescending(n => n.Modified))
             {
                 if (!string.IsNullOrWhiteSpace(filter) && !(nb.Title ?? "").ToLower().Contains(filter.ToLower())) continue;
-                var cover = new Border
-                {
-                    Width = 200, Height = 260, CornerRadius = new CornerRadius(18), Margin = new Thickness(16),
-                    Background = new SolidColorBrush(SafeColor(nb.CoverColor, Colors.Navy)), Cursor = Cursors.Hand
-                };
+                var cover = new Border { Width = 200, Height = 260, CornerRadius = new CornerRadius(18), Margin = new Thickness(16), Background = new SolidColorBrush(SafeColor(nb.CoverColor, Colors.Navy)), Cursor = Cursors.Hand };
                 var grid = new Grid();
                 grid.Children.Add(new Border { Width = 16, HorizontalAlignment = HorizontalAlignment.Left, Background = new SolidColorBrush(Color.FromArgb(60, 0, 0, 0)), CornerRadius = new CornerRadius(18, 0, 0, 18) });
                 var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(24, 16, 16, 20) };
                 stack.Children.Add(new TextBlock { Text = nb.Title, Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 16, TextWrapping = TextWrapping.Wrap });
-                int pages = nb.Sections.Sum(sec => sec.Pages.Count);
-                stack.Children.Add(new TextBlock { Text = $"{nb.Sections.Count} sections \u00B7 {pages} pages", Foreground = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)), FontSize = 12, Margin = new Thickness(0, 6, 0, 0) });
+                stack.Children.Add(new TextBlock { Text = $"{nb.Sections.Count} sections \u00B7 {nb.Sections.Sum(sec => sec.Pages.Count)} pages", Foreground = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)), FontSize = 12, Margin = new Thickness(0, 6, 0, 0) });
                 grid.Children.Add(stack);
 
                 var delBtn = new Button { Style = (Style)FindResource("IconButton"), Width = 30, Height = 30, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(8), ToolTip = "Delete Workspace" };
@@ -1719,8 +1319,7 @@ namespace TeachingAnnotator
                 delBtn.Click += (s, e) => { e.Handled = true; DeleteNotebook(nb); };
                 grid.Children.Add(delBtn);
 
-                cover.Child = grid;
-                cover.MouseLeftButtonUp += (s, e) => { if (!e.Handled) OpenNotebook(nb); };
+                cover.Child = grid; cover.MouseLeftButtonUp += (s, e) => { if (!e.Handled) OpenNotebook(nb); };
                 NotebookGrid.Children.Add(cover);
             }
         }
@@ -1730,10 +1329,7 @@ namespace TeachingAnnotator
             var nb = new Notebook { Title = "Workspace " + (_library.Notebooks.Count + 1), CoverColor = _covers[_rng.Next(_covers.Length)] };
             var sec = new Section { Title = "Section 1" };
             sec.Pages.Add(new NotePage { BgColor = _settings.LightMode ? "#EDE5DC" : "#232220", GridPattern = 1, PageSizePreset = 6 });
-            nb.Sections.Add(sec);
-            _library.Notebooks.Add(nb);
-            PersistAll();
-            OpenNotebook(nb);
+            nb.Sections.Add(sec); _library.Notebooks.Add(nb); PersistAll(); OpenNotebook(nb);
         }
 
         private void DeleteNotebook(Notebook nb)
@@ -1743,69 +1339,38 @@ namespace TeachingAnnotator
             _library.Notebooks.Remove(nb);
             try { Directory.Delete(NotebookFolder(nb), true); } catch { }
             foreach (var asset in assets) CleanupOrphanedAsset(asset);
-            PersistAll();
-            RenderLibrary(LibrarySearchBox.Text);
+            PersistAll(); RenderLibrary(LibrarySearchBox.Text);
         }
 
         private void OpenNotebook(Notebook nb)
         {
-            _activeNotebook = nb;
-            if (nb.Sections.Count == 0) AddSectionTo(nb);
-            _activeSection = nb.Sections[0];
-
-            NotebookView.Opacity = 0;
-            LibraryView.Visibility = Visibility.Collapsed;
-            NotebookView.Visibility = Visibility.Visible;
+            _activeNotebook = nb; if (nb.Sections.Count == 0) AddSectionTo(nb); _activeSection = nb.Sections[0];
+            NotebookView.Opacity = 0; LibraryView.Visibility = Visibility.Collapsed; NotebookView.Visibility = Visibility.Visible;
             NotebookView.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
-            NotebookTitleText.Text = nb.Title;
-            UpdateDisplayMenuLabel();
-            RenderSections();
+            NotebookTitleText.Text = nb.Title; UpdateDisplayMenuLabel(); RenderSections();
             if (_activeSection.Pages.Count == 0) AddPageTo(_activeSection);
             SwitchPage(_activeSection.Pages[0]);
         }
 
         private void BackToLibrary_Click(object sender, RoutedEventArgs e) { ShowLibrary(); }
-        private void NotebookTitle_Click(object sender, MouseButtonEventArgs e)
-        {
-            if (_activeNotebook == null) return;
-            ShowRename("Rename Workspace", _activeNotebook.Title, t =>
-            {
-                _activeNotebook.Title = string.IsNullOrWhiteSpace(t) ? _activeNotebook.Title : t.Trim();
-                NotebookTitleText.Text = _activeNotebook.Title;
-                TouchModified();
-            });
-        }
+        private void NotebookTitle_Click(object sender, MouseButtonEventArgs e) { if (_activeNotebook != null) ShowRename("Rename Workspace", _activeNotebook.Title, t => { _activeNotebook.Title = string.IsNullOrWhiteSpace(t) ? _activeNotebook.Title : t.Trim(); NotebookTitleText.Text = _activeNotebook.Title; TouchModified(); }); }
 
-        // ================= SECTIONS =================
         private void RenderSections()
         {
             SectionTabsPanel.Children.Clear();
             foreach (var sec in _activeNotebook.Sections)
             {
-                var b = new Border
-                {
-                    CornerRadius = new CornerRadius(10, 10, 0, 0), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(0, 0, 4, 0),
-                    Cursor = Cursors.Hand, Background = sec == _activeSection ? (Brush)Resources["ThemeHoverBg"] : Brushes.Transparent
-                };
+                var b = new Border { CornerRadius = new CornerRadius(10, 10, 0, 0), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(0, 0, 4, 0), Cursor = Cursors.Hand, Background = sec == _activeSection ? (Brush)Resources["ThemeHoverBg"] : Brushes.Transparent };
                 var sp = new StackPanel { Orientation = Orientation.Horizontal };
-                var textBlock = new TextBlock
-                {
-                    Text = sec.Title, ToolTip = "Double-click or Right-click to rename",
-                    Foreground = sec == _activeSection ? (Brush)Resources["ThemeTextPrimary"] : (Brush)Resources["ThemeTextMuted"],
-                    FontWeight = FontWeights.SemiBold, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center
-                };
                 sp.Children.Add(new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, Fill = new SolidColorBrush(SafeColor(sec.Color, Colors.SkyBlue)), Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
-                sp.Children.Add(textBlock);
+                sp.Children.Add(new TextBlock { Text = sec.Title, ToolTip = "Double-click or Right-click to rename", Foreground = sec == _activeSection ? (Brush)Resources["ThemeTextPrimary"] : (Brush)Resources["ThemeTextMuted"], FontWeight = FontWeights.SemiBold, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center });
                 if (_activeNotebook.Sections.Count > 1)
                 {
                     var close = new Button { Style = (Style)FindResource("IconButton"), Margin = new Thickness(9, 0, 0, 0), ToolTip = "Delete Section" };
                     close.Content = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 0 0 L 8 8 M 8 0 L 0 8"), Stroke = (Brush)Resources["ThemeTextMuted"], StrokeThickness = 1.5, Stretch = Stretch.Uniform, Width = 7, Height = 7 };
-                    var target = sec;
-                    close.Click += (s, e) => { e.Handled = true; DeleteSection(target); };
-                    sp.Children.Add(close);
+                    var target = sec; close.Click += (s, e) => { e.Handled = true; DeleteSection(target); }; sp.Children.Add(close);
                 }
-                b.Child = sp;
-                var sTarget = sec;
+                b.Child = sp; var sTarget = sec;
                 b.MouseLeftButtonUp += (s, e) => { if (!e.Handled) SwitchSection(sTarget); };
                 b.MouseRightButtonUp += (s, e) => { e.Handled = true; ShowRename("Rename Section", sTarget.Title, t => { sTarget.Title = string.IsNullOrWhiteSpace(t) ? sTarget.Title : t.Trim(); TouchModified(); RenderSections(); UpdateIslandTelemetry(); }); };
                 b.MouseLeftButtonDown += (s, e) => { if (e.ClickCount == 2) { e.Handled = true; ShowRename("Rename Section", sTarget.Title, t => { sTarget.Title = string.IsNullOrWhiteSpace(t) ? sTarget.Title : t.Trim(); TouchModified(); RenderSections(); UpdateIslandTelemetry(); }); } };
@@ -1817,18 +1382,10 @@ namespace TeachingAnnotator
         {
             var s = new Section { Title = "Section " + (nb.Sections.Count + 1), Color = _covers[_rng.Next(_covers.Length)] };
             s.Pages.Add(new NotePage { BgColor = _settings.LightMode ? "#EDE5DC" : "#232220", GridPattern = 1, PageSizePreset = 6 });
-            nb.Sections.Add(s);
-            return s;
+            nb.Sections.Add(s); return s;
         }
 
-        private void ToggleSidebar_Click(object sender, RoutedEventArgs e)
-        {
-            SidebarColumn.Width = SidebarColumn.Width.Value > 0 ? new GridLength(0) : new GridLength(210);
-            UpdateLayout();
-            UpdateCanvasCentering();
-            if (SidebarColumn.Width.Value > 0) RenderThumbs();
-        }
-
+        private void ToggleSidebar_Click(object sender, RoutedEventArgs e) { SidebarColumn.Width = SidebarColumn.Width.Value > 0 ? new GridLength(0) : new GridLength(210); UpdateLayout(); UpdateCanvasCentering(); if (SidebarColumn.Width.Value > 0) RenderThumbs(); }
         private void AddSection_Click(object sender, RoutedEventArgs e) { var s = AddSectionTo(_activeNotebook); TouchModified(); RenderSections(); SwitchSection(s); }
 
         private void DeleteSection(Section sec)
@@ -1836,53 +1393,28 @@ namespace TeachingAnnotator
             if (_activeNotebook.Sections.Count <= 1) return;
             if (MessageBox.Show("Delete section \"" + sec.Title + "\"?", "Delete Section", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
             var assets = sec.Pages.SelectMany(p => new[] { p.PdfFileName, p.ImageFileName }).Where(f => !string.IsNullOrEmpty(f)).Distinct().ToList();
-            foreach (var p in sec.Pages)
-            {
-                _thumbCache.Remove(p.Id);
-                try { var f = InkFile(_activeNotebook, p); if (File.Exists(f)) File.Delete(f); } catch { }
-            }
-            int idx = _activeNotebook.Sections.IndexOf(sec);
-            _activeNotebook.Sections.Remove(sec);
+            foreach (var p in sec.Pages) { _thumbCache.Remove(p.Id); try { var f = InkFile(_activeNotebook, p); if (File.Exists(f)) File.Delete(f); } catch { } }
+            int idx = _activeNotebook.Sections.IndexOf(sec); _activeNotebook.Sections.Remove(sec);
             foreach (var asset in assets) CleanupOrphanedAsset(asset);
-            TouchModified();
-            RenderSections();
-            SwitchSection(_activeNotebook.Sections[Math.Max(0, idx - 1)]);
+            TouchModified(); RenderSections(); SwitchSection(_activeNotebook.Sections[Math.Max(0, idx - 1)]);
         }
 
         private void SwitchSection(Section sec) { SaveActivePageStrokes(); _activeSection = sec; RenderSections(); if (sec.Pages.Count == 0) AddPageTo(sec); SwitchPage(sec.Pages[0]); }
 
-        // ================= PAGES / THUMBNAILS =================
         private NotePage AddPageTo(Section sec, int insertIndex = -1)
         {
             var p = new NotePage { Kind = "Blank" };
-            if (_activePage != null)
-            {
-                p.BgColor = _activePage.BgColor;
-                p.GridPattern = _activePage.GridPattern;
-                p.PageSizePreset = _activePage.PageSizePreset;
-                p.GridGap = _activePage.GridGap;
-                p.CustomPageWidth = _activePage.CustomPageWidth;
-                p.CustomPageHeight = _activePage.CustomPageHeight;
-            }
-            else
-            {
-                p.BgColor = _settings.LightMode ? "#EDE5DC" : "#232220";
-            }
-            if (insertIndex >= 0 && insertIndex <= sec.Pages.Count) sec.Pages.Insert(insertIndex, p);
-            else sec.Pages.Add(p);
+            if (_activePage != null) { p.BgColor = _activePage.BgColor; p.GridPattern = _activePage.GridPattern; p.PageSizePreset = _activePage.PageSizePreset; p.GridGap = _activePage.GridGap; p.CustomPageWidth = _activePage.CustomPageWidth; p.CustomPageHeight = _activePage.CustomPageHeight; }
+            else p.BgColor = _settings.LightMode ? "#EDE5DC" : "#232220";
+            if (insertIndex >= 0 && insertIndex <= sec.Pages.Count) sec.Pages.Insert(insertIndex, p); else sec.Pages.Add(p);
             return p;
         }
 
-        private void UpdateActiveThumbInPlace()
-        {
-            if (_activePage == null || SidebarColumn.Width.Value <= 0) return;
-            if (_thumbImages.TryGetValue(_activePage.Id, out var img)) EnsureThumb(_activePage, img);
-        }
+        private void UpdateActiveThumbInPlace() { if (_activePage != null && SidebarColumn.Width.Value > 0 && _thumbImages.TryGetValue(_activePage.Id, out var img)) EnsureThumb(_activePage, img); }
 
         private void RenderThumbs()
         {
-            PageThumbPanel.Children.Clear();
-            _thumbImages.Clear();
+            PageThumbPanel.Children.Clear(); _thumbImages.Clear();
             if (_activeSection == null || SidebarColumn.Width.Value <= 0) return;
 
             int activeIdx = _activePage != null ? Math.Max(0, _activeSection.Pages.IndexOf(_activePage)) : 0;
@@ -1890,101 +1422,47 @@ namespace TeachingAnnotator
 
             for (int i = 0; i < _activeSection.Pages.Count; i++)
             {
-                var page = _activeSection.Pages[i];
-                bool isActive = page == _activePage;
-                var card = new Border
-                {
-                    Margin = new Thickness(0, 0, 0, 12), CornerRadius = new CornerRadius(12),
-                    BorderThickness = new Thickness(isActive ? 2 : 1),
-                    BorderBrush = isActive ? (Brush)Resources["ThemeAccentBrush"] : (Brush)Resources["ThemeDividerBrush"],
-                    Background = isActive ? (Brush)Resources["ThemeActiveToolBg"] : Brushes.Transparent,
-                    Cursor = Cursors.Hand
-                };
-
+                var page = _activeSection.Pages[i]; bool isActive = page == _activePage;
+                var card = new Border { Margin = new Thickness(0, 0, 0, 12), CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(isActive ? 2 : 1), BorderBrush = isActive ? (Brush)Resources["ThemeAccentBrush"] : (Brush)Resources["ThemeDividerBrush"], Background = isActive ? (Brush)Resources["ThemeActiveToolBg"] : Brushes.Transparent, Cursor = Cursors.Hand };
                 var g = new Grid();
-                var preview = new Border
-                {
-                    Height = 104, CornerRadius = new CornerRadius(8), Margin = new Thickness(8, 8, 8, 28),
-                    Background = new SolidColorBrush(SafeColor(page.BgColor, Colors.Black)), ClipToBounds = true
-                };
+                var preview = new Border { Height = 104, CornerRadius = new CornerRadius(8), Margin = new Thickness(8, 8, 8, 28), Background = new SolidColorBrush(SafeColor(page.BgColor, Colors.Black)), ClipToBounds = true };
                 var img = new Image { Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
-                preview.Child = img;
-                _thumbImages[page.Id] = img;
-                deferred.Add((page, img, Math.Abs(i - activeIdx)));
-
+                preview.Child = img; _thumbImages[page.Id] = img; deferred.Add((page, img, Math.Abs(i - activeIdx)));
                 g.Children.Add(preview);
-                g.Children.Add(new TextBlock
-                {
-                    Text = "Page " + (i + 1), Foreground = isActive ? (Brush)Resources["ThemeTextPrimary"] : (Brush)Resources["ThemeTextMuted"],
-                    FontSize = 11, FontWeight = isActive ? FontWeights.Bold : FontWeights.Medium,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 7)
-                });
+                g.Children.Add(new TextBlock { Text = "Page " + (i + 1), Foreground = isActive ? (Brush)Resources["ThemeTextPrimary"] : (Brush)Resources["ThemeTextMuted"], FontSize = 11, FontWeight = isActive ? FontWeights.Bold : FontWeights.Medium, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 7) });
 
                 if (_activeSection.Pages.Count > 1)
                 {
                     var delBtn = new Button { Style = (Style)FindResource("IconButton"), Width = 22, Height = 22, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(10), ToolTip = "Delete Page" };
                     delBtn.Content = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 0 0 L 10 10 M 10 0 L 0 10"), Stroke = new SolidColorBrush(Color.FromRgb(244, 63, 94)), StrokeThickness = 2, Stretch = Stretch.Uniform, Width = 8, Height = 8 };
-                    var captured = page;
-                    delBtn.Click += (s, e) => { e.Handled = true; DeletePageSafe(captured); };
-                    g.Children.Add(delBtn);
+                    var captured = page; delBtn.Click += (s, e) => { e.Handled = true; DeletePageSafe(captured); }; g.Children.Add(delBtn);
                 }
 
-                var ctx = new ContextMenu();
-                var tPage = page;
-                var miInsert = new MenuItem { Header = "Insert Blank Page After" };
-                miInsert.Click += (s, e) => { int idx = _activeSection.Pages.IndexOf(tPage); var np = AddPageTo(_activeSection, idx + 1); TouchModified(); RenderThumbs(); SwitchPage(np); };
-                var miDup = new MenuItem { Header = "Duplicate Page" };
-                miDup.Click += (s, e) => DuplicatePage(tPage);
-                var miDel = new MenuItem { Header = "Delete Page" };
-                miDel.Click += (s, e) => DeletePageSafe(tPage);
-                ctx.Items.Add(miInsert); ctx.Items.Add(miDup); ctx.Items.Add(new Separator()); ctx.Items.Add(miDel);
-                card.ContextMenu = ctx;
+                var ctx = new ContextMenu(); var tPage = page;
+                var miInsert = new MenuItem { Header = "Insert Blank Page After" }; miInsert.Click += (s, e) => { int idx = _activeSection.Pages.IndexOf(tPage); var np = AddPageTo(_activeSection, idx + 1); TouchModified(); RenderThumbs(); SwitchPage(np); };
+                var miDup = new MenuItem { Header = "Duplicate Page" }; miDup.Click += (s, e) => DuplicatePage(tPage);
+                var miDel = new MenuItem { Header = "Delete Page" }; miDel.Click += (s, e) => DeletePageSafe(tPage);
+                ctx.Items.Add(miInsert); ctx.Items.Add(miDup); ctx.Items.Add(new Separator()); ctx.Items.Add(miDel); card.ContextMenu = ctx;
 
                 card.Child = g;
                 card.PreviewMouseLeftButtonDown += (s, e) => { _dragStartPoint = e.GetPosition(null); };
-                card.MouseMove += (s, e) =>
-                {
-                    if (e.LeftButton == MouseButtonState.Pressed)
-                    {
-                        Point cur = e.GetPosition(null);
-                        if (Math.Abs(cur.X - _dragStartPoint.X) > SystemParameters.MinimumHorizontalDragDistance || Math.Abs(cur.Y - _dragStartPoint.Y) > SystemParameters.MinimumVerticalDragDistance)
-                            DragDrop.DoDragDrop(card, tPage, DragDropEffects.Move);
-                    }
-                };
+                card.MouseMove += (s, e) => { if (e.LeftButton == MouseButtonState.Pressed) { Point cur = e.GetPosition(null); if (Math.Abs(cur.X - _dragStartPoint.X) > SystemParameters.MinimumHorizontalDragDistance || Math.Abs(cur.Y - _dragStartPoint.Y) > SystemParameters.MinimumVerticalDragDistance) DragDrop.DoDragDrop(card, tPage, DragDropEffects.Move); } };
                 card.AllowDrop = true;
                 card.DragOver += (s, e) => { if (e.Data.GetDataPresent(typeof(NotePage))) { e.Effects = DragDropEffects.Move; e.Handled = true; } };
-                card.Drop += (s, e) =>
-                {
-                    var dp = e.Data.GetData(typeof(NotePage)) as NotePage;
-                    if (dp != null && dp != tPage)
-                    {
-                        int o = _activeSection.Pages.IndexOf(dp);
-                        int n = _activeSection.Pages.IndexOf(tPage);
-                        if (o >= 0 && n >= 0) { _activeSection.Pages.RemoveAt(o); _activeSection.Pages.Insert(n, dp); TouchModified(); RenderThumbs(); UpdatePageUI(); }
-                    }
-                };
+                card.Drop += (s, e) => { var dp = e.Data.GetData(typeof(NotePage)) as NotePage; if (dp != null && dp != tPage) { int o = _activeSection.Pages.IndexOf(dp), n = _activeSection.Pages.IndexOf(tPage); if (o >= 0 && n >= 0) { _activeSection.Pages.RemoveAt(o); _activeSection.Pages.Insert(n, dp); TouchModified(); RenderThumbs(); UpdatePageUI(); } } };
                 card.MouseLeftButtonUp += (s, e) => { if (!e.Handled) SwitchPage(tPage); };
                 PageThumbPanel.Children.Add(card);
             }
-
-            foreach (var item in deferred.OrderBy(d => d.Dist))
-                EnsureThumb(item.Page, item.Img);
+            foreach (var item in deferred.OrderBy(d => d.Dist)) EnsureThumb(item.Page, item.Img);
         }
 
         private void DuplicatePage(NotePage src)
         {
             if (src == null || _activeSection == null) return;
             SaveActivePageStrokes();
-            var clone = new NotePage
-            {
-                Kind = src.Kind, PdfFileName = src.PdfFileName, PdfPageIndex = src.PdfPageIndex, PdfWidth = src.PdfWidth, PdfHeight = src.PdfHeight,
-                ImageFileName = src.ImageFileName, ImageWidth = src.ImageWidth, ImageHeight = src.ImageHeight,
-                BgColor = src.BgColor, GridPattern = src.GridPattern, GridGap = src.GridGap,
-                PageSizePreset = src.PageSizePreset, CustomPageWidth = src.CustomPageWidth, CustomPageHeight = src.CustomPageHeight
-            };
+            var clone = new NotePage { Kind = src.Kind, PdfFileName = src.PdfFileName, PdfPageIndex = src.PdfPageIndex, PdfWidth = src.PdfWidth, PdfHeight = src.PdfHeight, ImageFileName = src.ImageFileName, ImageWidth = src.ImageWidth, ImageHeight = src.ImageHeight, BgColor = src.BgColor, GridPattern = src.GridPattern, GridGap = src.GridGap, PageSizePreset = src.PageSizePreset, CustomPageWidth = src.CustomPageWidth, CustomPageHeight = src.CustomPageHeight };
             try { string srcInk = InkFile(_activeNotebook, src); if (File.Exists(srcInk)) File.Copy(srcInk, InkFile(_activeNotebook, clone), true); } catch { }
-            int idx = _activeSection.Pages.IndexOf(src);
-            _activeSection.Pages.Insert(idx + 1, clone);
+            int idx = _activeSection.Pages.IndexOf(src); _activeSection.Pages.Insert(idx + 1, clone);
             TouchModified(); RenderThumbs(); SwitchPage(clone);
         }
 
@@ -1998,205 +1476,97 @@ namespace TeachingAnnotator
                 if (_thumbCache.TryGetValue(p.Id, out cached)) { img.Source = cached; return; }
 
                 GetPageDimensions(p.PageSizePreset, out double w, out double h);
-                if (p.CustomPageWidth > 0) w = p.CustomPageWidth;
-                if (p.CustomPageHeight > 0) h = p.CustomPageHeight;
+                if (p.CustomPageWidth > 0) w = p.CustomPageWidth; if (p.CustomPageHeight > 0) h = p.CustomPageHeight;
                 if (p.Kind == "Pdf" && p.PdfWidth > 0) { w = p.PdfWidth; h = p.PdfHeight; }
                 if (p.Kind == "Image" && p.ImageWidth > 0) { w = p.ImageWidth; h = p.ImageHeight; }
 
-                BitmapSource pdfBmp = null;
-                BitmapImage imgBmp = null;
-                if (p.Kind == "Pdf" && !string.IsNullOrEmpty(p.PdfFileName))
-                {
-                    try { string abs = System.IO.Path.Combine(_root, p.PdfFileName); var doc = await GetPdfDoc(abs); pdfBmp = await RenderPdf(doc, (uint)p.PdfPageIndex, w, h, 0.25); } catch { }
-                }
-                else if (p.Kind == "Image" && !string.IsNullOrEmpty(p.ImageFileName))
-                {
-                    try
-                    {
-                        string abs = System.IO.Path.Combine(_root, p.ImageFileName);
-                        imgBmp = new BitmapImage();
-                        imgBmp.BeginInit(); imgBmp.CacheOption = BitmapCacheOption.OnLoad; imgBmp.UriSource = new Uri(abs); imgBmp.DecodePixelWidth = 280; imgBmp.EndInit(); imgBmp.Freeze();
-                    }
-                    catch { }
-                }
+                BitmapSource pdfBmp = null; BitmapImage imgBmp = null;
+                if (p.Kind == "Pdf" && !string.IsNullOrEmpty(p.PdfFileName)) { try { var doc = await GetPdfDoc(System.IO.Path.Combine(_root, p.PdfFileName)); pdfBmp = await RenderPdf(doc, (uint)p.PdfPageIndex, w, h, 0.25); } catch { } }
+                else if (p.Kind == "Image" && !string.IsNullOrEmpty(p.ImageFileName)) { try { imgBmp = new BitmapImage(); imgBmp.BeginInit(); imgBmp.CacheOption = BitmapCacheOption.OnLoad; imgBmp.UriSource = new Uri(System.IO.Path.Combine(_root, p.ImageFileName)); imgBmp.DecodePixelWidth = 280; imgBmp.EndInit(); imgBmp.Freeze(); } catch { } }
 
                 DrawingVisual visual = new DrawingVisual();
                 using (DrawingContext dc = visual.RenderOpen())
                 {
                     dc.DrawRectangle(new SolidColorBrush(SafeColor(p.BgColor, Colors.White)), null, new Rect(0, 0, w, h));
-                    if (pdfBmp != null) dc.DrawImage(pdfBmp, new Rect(0, 0, w, h));
-                    else if (imgBmp != null) dc.DrawImage(imgBmp, new Rect(0, 0, w, h));
-
+                    if (pdfBmp != null) dc.DrawImage(pdfBmp, new Rect(0, 0, w, h)); else if (imgBmp != null) dc.DrawImage(imgBmp, new Rect(0, 0, w, h));
                     StrokeCollection strokes = (p == _activePage && MainInkCanvas != null) ? MainInkCanvas.Strokes : LoadStrokes(_activeNotebook, p);
-                    if (strokes != null && strokes.Count > 0)
-                        foreach (Stroke s in strokes) s.Draw(dc);
+                    if (strokes != null && strokes.Count > 0) foreach (Stroke s in strokes) s.Draw(dc);
                 }
 
                 double scale = 170.0 / Math.Max(w, h);
-                int rW = Math.Max(1, (int)(w * scale));
-                int rH = Math.Max(1, (int)(h * scale));
-                RenderTargetBitmap rtb = new RenderTargetBitmap(rW, rH, 96, 96, PixelFormats.Pbgra32);
+                RenderTargetBitmap rtb = new RenderTargetBitmap(Math.Max(1, (int)(w * scale)), Math.Max(1, (int)(h * scale)), 96, 96, PixelFormats.Pbgra32);
                 DrawingVisual scaledVisual = new DrawingVisual();
                 using (DrawingContext dc = scaledVisual.RenderOpen()) { dc.PushTransform(new ScaleTransform(scale, scale)); dc.DrawDrawing(visual.Drawing); dc.Pop(); }
-                rtb.Render(scaledVisual);
-                rtb.Freeze();
-                _thumbCache[p.Id] = rtb;
-                img.Source = rtb;
+                rtb.Render(scaledVisual); rtb.Freeze(); _thumbCache[p.Id] = rtb; img.Source = rtb;
             }
             catch { }
             finally { _thumbGate.Release(); }
         }
 
-        private void AddPage_Click(object sender, RoutedEventArgs e)
-        {
-            IslandExpandToggle.IsChecked = false;
-            int idx = _activePage != null ? _activeSection.Pages.IndexOf(_activePage) + 1 : _activeSection.Pages.Count;
-            var p = AddPageTo(_activeSection, idx);
-            TouchModified(); RenderThumbs(); SwitchPage(p);
-        }
+        private void AddPage_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; int idx = _activePage != null ? _activeSection.Pages.IndexOf(_activePage) + 1 : _activeSection.Pages.Count; var p = AddPageTo(_activeSection, idx); TouchModified(); RenderThumbs(); SwitchPage(p); }
 
         private void DeletePageSafe(NotePage page)
         {
             if (_activeSection == null || _activeSection.Pages.Count <= 1 || page == null) return;
             bool hasInk = (page == _activePage) ? MainInkCanvas.Strokes.Count > 0 : File.Exists(InkFile(_activeNotebook, page));
             if (hasInk && MessageBox.Show("This page contains ink annotations. Delete it?", "Delete Page", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
-
             int idx = _activeSection.Pages.IndexOf(page);
             try { var f = InkFile(_activeNotebook, page); if (File.Exists(f)) File.Delete(f); } catch { }
             _thumbCache.Remove(page.Id);
             string pdfAsset = page.PdfFileName, imgAsset = page.ImageFileName;
             bool wasAct = page == _activePage;
             if (wasAct) { _isUpdatingUI = true; MainInkCanvas.Strokes.Clear(); _isUpdatingUI = false; _activePage = null; }
-            _activeSection.Pages.Remove(page);
-            CleanupOrphanedAsset(pdfAsset);
-            CleanupOrphanedAsset(imgAsset);
+            _activeSection.Pages.Remove(page); CleanupOrphanedAsset(pdfAsset); CleanupOrphanedAsset(imgAsset);
             TouchModified(); RenderThumbs();
-            if (wasAct) SwitchPage(_activeSection.Pages[Math.Max(0, idx - 1)]);
-            else UpdatePageUI();
+            if (wasAct) SwitchPage(_activeSection.Pages[Math.Max(0, idx - 1)]); else UpdatePageUI();
         }
 
         private async void SwitchPage(NotePage page)
         {
             if (page == null) return;
             long myToken = ++_pageSwitchToken;
-
-            SaveActivePageStrokes();
-            _activePage = page;
-            _undo.Clear(); _redo.Clear();
-            UpdateUndoRedoButtons();
-
-            _isUpdatingUI = true;
-            MainInkCanvas.Strokes.Clear();
-            ClearLaserStrokes();
-            _gridPattern = page.GridPattern;
-            GridGapInput.Text = page.GridGap.ToString("F0");
-            _isUpdatingUI = false;
-
-            UpdatePageUI();
-            Workspace.Opacity = 0;
+            SaveActivePageStrokes(); _activePage = page; _undo.Clear(); _redo.Clear(); UpdateUndoRedoButtons();
+            _isUpdatingUI = true; MainInkCanvas.Strokes.Clear(); ClearLaserStrokes(); _gridPattern = page.GridPattern; GridGapInput.Text = page.GridGap.ToString("F0"); _isUpdatingUI = false;
+            UpdatePageUI(); Workspace.Opacity = 0;
             await RenderPageContent();
             if (myToken != _pageSwitchToken) return;
 
-            _isUpdatingUI = true;
-            MainInkCanvas.Strokes.Clear();
-            MainInkCanvas.Strokes.Add(LoadStrokes(_activeNotebook, page));
-            MainInkCanvas.Visibility = Visibility.Visible;
-            _isUpdatingUI = false;
-
-            RefreshBounds();
-            UpdateGridBackground();
-            RenderThumbs();
-            SyncToolToUI();
-
+            _isUpdatingUI = true; MainInkCanvas.Strokes.Clear(); MainInkCanvas.Strokes.Add(LoadStrokes(_activeNotebook, page)); MainInkCanvas.Visibility = Visibility.Visible; _isUpdatingUI = false;
+            RefreshBounds(); UpdateGridBackground(); RenderThumbs(); SyncToolToUI();
             MainScroll.UpdateLayout();
             if (_settings.AutoFitOnOpen && page.PageSizePreset != 10)
             {
-                if (MainScroll.ViewportWidth > 60 && MainScroll.ViewportHeight > 60 &&
-                    (Workspace.Width > MainScroll.ViewportWidth - 36 || Workspace.Height > MainScroll.ViewportHeight - 36))
-                {
-                    double zW = (MainScroll.ViewportWidth - 48) / Workspace.Width;
-                    double zH = (MainScroll.ViewportHeight - 48) / Workspace.Height;
-                    _zoom = Math.Clamp(Math.Min(zW, zH), 0.25, 1.0);
-                }
+                if (MainScroll.ViewportWidth > 60 && MainScroll.ViewportHeight > 60 && (Workspace.Width > MainScroll.ViewportWidth - 36 || Workspace.Height > MainScroll.ViewportHeight - 36))
+                    _zoom = Math.Clamp(Math.Min((MainScroll.ViewportWidth - 48) / Workspace.Width, (MainScroll.ViewportHeight - 48) / Workspace.Height), 0.25, 1.0);
                 else _zoom = 1.0;
             }
             else if (page.PageSizePreset == 10) _zoom = 1.0;
 
-            ZoomTransform.ScaleX = _zoom;
-            ZoomTransform.ScaleY = _zoom;
-            UpdateZoomUI();
-            UpdateIslandTelemetry();
-            MainScroll.ScrollToHorizontalOffset(0);
-            MainScroll.ScrollToVerticalOffset(0);
-            UpdateCanvasCentering();
+            ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom; UpdateZoomUI(); UpdateIslandTelemetry();
+            MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); UpdateCanvasCentering();
             Workspace.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160)));
         }
 
-        private void UpdatePageUI()
-        {
-            if (_activeSection == null || _activePage == null || PageNumberInput == null) return;
-            _isUpdatingUI = true;
-            PageNumberInput.Text = (_activeSection.Pages.IndexOf(_activePage) + 1).ToString();
-            TotalPagesText.Text = "/ " + _activeSection.Pages.Count;
-            _isUpdatingUI = false;
-            UpdateIslandTelemetry();
-        }
-
+        private void UpdatePageUI() { if (_activeSection == null || _activePage == null || PageNumberInput == null) return; _isUpdatingUI = true; PageNumberInput.Text = (_activeSection.Pages.IndexOf(_activePage) + 1).ToString(); TotalPagesText.Text = "/ " + _activeSection.Pages.Count; _isUpdatingUI = false; UpdateIslandTelemetry(); }
         private void PageNumberInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { CommitPageJumpInput(); e.Handled = true; Workspace.Focus(); } }
         private void PageNumberInput_LostFocus(object sender, RoutedEventArgs e) { CommitPageJumpInput(); }
-        private void CommitPageJumpInput()
-        {
-            if (_activeSection == null || _isUpdatingUI) return;
-            if (int.TryParse(PageNumberInput.Text, out int n))
-            {
-                int idx = n - 1;
-                if (idx >= 0 && idx < _activeSection.Pages.Count) SwitchPage(_activeSection.Pages[idx]);
-                else UpdatePageUI();
-            }
-            else UpdatePageUI();
-        }
-
-        private void ShiftActivePageSelection(int offset)
-        {
-            if (_activeSection == null || _activePage == null) return;
-            int tgt = _activeSection.Pages.IndexOf(_activePage) + offset;
-            if (tgt >= 0 && tgt < _activeSection.Pages.Count) SwitchPage(_activeSection.Pages[tgt]);
-        }
-
+        private void CommitPageJumpInput() { if (_activeSection == null || _isUpdatingUI) return; if (int.TryParse(PageNumberInput.Text, out int n)) { int idx = n - 1; if (idx >= 0 && idx < _activeSection.Pages.Count) SwitchPage(_activeSection.Pages[idx]); else UpdatePageUI(); } else UpdatePageUI(); }
+        private void ShiftActivePageSelection(int offset) { if (_activeSection == null || _activePage == null) return; int tgt = _activeSection.Pages.IndexOf(_activePage) + offset; if (tgt >= 0 && tgt < _activeSection.Pages.Count) SwitchPage(_activeSection.Pages[tgt]); }
         private void PrevPage_Click(object sender, RoutedEventArgs e) { ShiftActivePageSelection(-1); }
-        private void NextPage_Click(object sender, RoutedEventArgs e)
-        {
-            if (_activeSection == null || _activePage == null) return;
-            int idx = _activeSection.Pages.IndexOf(_activePage);
-            if (idx < _activeSection.Pages.Count - 1) SwitchPage(_activeSection.Pages[idx + 1]);
-            else { var p = AddPageTo(_activeSection); TouchModified(); RenderThumbs(); SwitchPage(p); }
-        }
+        private void NextPage_Click(object sender, RoutedEventArgs e) { if (_activeSection == null || _activePage == null) return; int idx = _activeSection.Pages.IndexOf(_activePage); if (idx < _activeSection.Pages.Count - 1) SwitchPage(_activeSection.Pages[idx + 1]); else { var p = AddPageTo(_activeSection); TouchModified(); RenderThumbs(); SwitchPage(p); } }
 
-        private async System.Threading.Tasks.Task<Windows.Data.Pdf.PdfDocument> GetPdfDoc(string absPath)
-        {
-            if (_pdfCache.TryGetValue(absPath, out var d)) return d;
-            var file = await StorageFile.GetFileFromPathAsync(absPath);
-            var doc = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(file);
-            _pdfCache[absPath] = doc;
-            return doc;
-        }
+        private async System.Threading.Tasks.Task<Windows.Data.Pdf.PdfDocument> GetPdfDoc(string absPath) { if (_pdfCache.TryGetValue(absPath, out var d)) return d; var doc = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(await StorageFile.GetFileFromPathAsync(absPath)); _pdfCache[absPath] = doc; return doc; }
 
         private async System.Threading.Tasks.Task<BitmapImage> RenderPdf(Windows.Data.Pdf.PdfDocument doc, uint index, double w, double h, double scale)
         {
-            using (var page = doc.GetPage(index))
-            using (var stream = new InMemoryRandomAccessStream())
+            using (var page = doc.GetPage(index)) using (var stream = new InMemoryRandomAccessStream())
             {
-                var opt = new Windows.Data.Pdf.PdfPageRenderOptions { DestinationWidth = (uint)Math.Max(1, w * scale), DestinationHeight = (uint)Math.Max(1, h * scale) };
-                await page.RenderToStreamAsync(stream, opt);
+                await page.RenderToStreamAsync(stream, new Windows.Data.Pdf.PdfPageRenderOptions { DestinationWidth = (uint)Math.Max(1, w * scale), DestinationHeight = (uint)Math.Max(1, h * scale) });
                 using (var reader = new DataReader(stream.GetInputStreamAt(0)))
                 {
-                    await reader.LoadAsync((uint)stream.Size);
-                    byte[] bytes = new byte[stream.Size];
-                    reader.ReadBytes(bytes);
-                    var bmp = new BitmapImage();
-                    using (var ms = new MemoryStream(bytes)) { bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.StreamSource = ms; bmp.EndInit(); }
-                    bmp.Freeze();
-                    return bmp;
+                    await reader.LoadAsync((uint)stream.Size); byte[] bytes = new byte[stream.Size]; reader.ReadBytes(bytes);
+                    var bmp = new BitmapImage(); using (var ms = new MemoryStream(bytes)) { bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.StreamSource = ms; bmp.EndInit(); }
+                    bmp.Freeze(); return bmp;
                 }
             }
         }
@@ -2207,72 +1577,28 @@ namespace TeachingAnnotator
             if (page.Kind == "Pdf" && !string.IsNullOrEmpty(page.PdfFileName))
             {
                 BgImage.Source = null; BgImage.Visibility = Visibility.Collapsed;
-                try
-                {
-                    string abs = System.IO.Path.Combine(_root, page.PdfFileName);
-                    var doc = await GetPdfDoc(abs);
-                    double w = page.PdfWidth > 0 ? page.PdfWidth : 800, h = page.PdfHeight > 0 ? page.PdfHeight : 1100;
-                    _pdfDisplayW = w; _pdfDisplayH = h;
-                    double scale = Math.Min(8.0, Math.Max(2.0, _zoom * 2.5));
-                    PdfImage.Source = await RenderPdf(doc, (uint)page.PdfPageIndex, w, h, scale);
-                    PdfImage.Visibility = Visibility.Visible;
-                    PageHost.Background = Brushes.White;
-                }
+                try { var doc = await GetPdfDoc(System.IO.Path.Combine(_root, page.PdfFileName)); _pdfDisplayW = page.PdfWidth > 0 ? page.PdfWidth : 800; _pdfDisplayH = page.PdfHeight > 0 ? page.PdfHeight : 1100; PdfImage.Source = await RenderPdf(doc, (uint)page.PdfPageIndex, _pdfDisplayW, _pdfDisplayH, Math.Min(8.0, Math.Max(2.0, _zoom * 2.5))); PdfImage.Visibility = Visibility.Visible; PageHost.Background = Brushes.White; }
                 catch { PdfImage.Visibility = Visibility.Collapsed; }
             }
             else if (page.Kind == "Image" && !string.IsNullOrEmpty(page.ImageFileName))
             {
                 PdfImage.Source = null; PdfImage.Visibility = Visibility.Collapsed;
-                try
-                {
-                    string abs = System.IO.Path.Combine(_root, page.ImageFileName);
-                    var bmp = new BitmapImage();
-                    using (var stream = new FileStream(abs, FileMode.Open, FileAccess.Read, FileShare.Read)) { bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.StreamSource = stream; bmp.EndInit(); }
-                    bmp.Freeze();
-                    BgImage.Source = bmp; BgImage.Visibility = Visibility.Visible; PageHost.Background = Brushes.Transparent;
-                }
+                try { var bmp = new BitmapImage(); using (var stream = new FileStream(System.IO.Path.Combine(_root, page.ImageFileName), FileMode.Open, FileAccess.Read, FileShare.Read)) { bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.StreamSource = stream; bmp.EndInit(); } bmp.Freeze(); BgImage.Source = bmp; BgImage.Visibility = Visibility.Visible; PageHost.Background = Brushes.Transparent; }
                 catch { BgImage.Visibility = Visibility.Collapsed; }
             }
             else { PdfImage.Source = null; PdfImage.Visibility = Visibility.Collapsed; BgImage.Source = null; BgImage.Visibility = Visibility.Collapsed; }
         }
 
-        private async System.Threading.Tasks.Task ReRenderPdfQuality()
-        {
-            if (_activePage == null) return;
-            if (_activePage.Kind == "Pdf" && PdfImage.Visibility == Visibility.Visible)
-            {
-                try
-                {
-                    string abs = System.IO.Path.Combine(_root, _activePage.PdfFileName);
-                    var doc = await GetPdfDoc(abs);
-                    double scale = Math.Min(8.0, Math.Max(2.0, _zoom * 2.5));
-                    PdfImage.Source = await RenderPdf(doc, (uint)_activePage.PdfPageIndex, _pdfDisplayW, _pdfDisplayH, scale);
-                }
-                catch { }
-            }
-        }
+        private async System.Threading.Tasks.Task ReRenderPdfQuality() { if (_activePage != null && _activePage.Kind == "Pdf" && PdfImage.Visibility == Visibility.Visible) { try { var doc = await GetPdfDoc(System.IO.Path.Combine(_root, _activePage.PdfFileName)); PdfImage.Source = await RenderPdf(doc, (uint)_activePage.PdfPageIndex, _pdfDisplayW, _pdfDisplayH, Math.Min(8.0, Math.Max(2.0, _zoom * 2.5))); } catch { } } }
 
         private void GetPageDimensions(int preset, out double w, out double h)
         {
             switch (preset)
             {
-                case 1: w = 794; h = 1123; break;
-                case 2: w = 1123; h = 794; break;
-                case 3: w = 816; h = 1056; break;
-                case 4: w = 1056; h = 816; break;
-                case 5: w = 816; h = 1344; break;
-                case 6: GetCurrentMonitorMetrics(out w, out h, out _, out _, out _); break;
-                case 7: w = 3840; h = 2160; break;
-                case 8: w = 1668; h = 2388; break;
-                case 9: w = 1200; h = 1200; break;
-                case 10:
-                    if (MainScroll != null && MainScroll.ViewportWidth > 120 && MainScroll.ViewportHeight > 120)
-                    {
-                        w = Math.Floor(MainScroll.ViewportWidth - 40);
-                        h = Math.Floor(MainScroll.ViewportHeight - 40);
-                    }
-                    else GetCurrentMonitorMetrics(out w, out h, out _, out _, out _);
-                    break;
+                case 1: w = 794; h = 1123; break; case 2: w = 1123; h = 794; break; case 3: w = 816; h = 1056; break;
+                case 4: w = 1056; h = 816; break; case 5: w = 816; h = 1344; break; case 6: GetCurrentMonitorMetrics(out w, out h, out _, out _, out _); break;
+                case 7: w = 3840; h = 2160; break; case 8: w = 1668; h = 2388; break; case 9: w = 1200; h = 1200; break;
+                case 10: if (MainScroll != null && MainScroll.ViewportWidth > 120 && MainScroll.ViewportHeight > 120) { w = Math.Floor(MainScroll.ViewportWidth - 40); h = Math.Floor(MainScroll.ViewportHeight - 40); } else GetCurrentMonitorMetrics(out w, out h, out _, out _, out _); break;
                 default: w = 2400; h = 1600; break;
             }
         }
@@ -2280,54 +1606,30 @@ namespace TeachingAnnotator
         private void PageSize_Click(object sender, RoutedEventArgs e)
         {
             if (_activePage == null || _activePage.Kind != "Blank") { MessageBox.Show("Page sizes apply to Blank canvases only."); return; }
-            if (int.TryParse(((Button)sender).Tag.ToString(), out int p))
-            {
-                _activePage.PageSizePreset = p; _activePage.CustomPageWidth = 0; _activePage.CustomPageHeight = 0;
-                RefreshBounds(); UpdateGridBackground(); TouchModified();
-                if (p == 10) PerformZoom(1.0 - _zoom);
-                else if (_settings.AutoFitOnOpen) FitZoom_Click(null, null);
-            }
-            CanvasMenuToggle.IsChecked = false;
-            IslandExpandToggle.IsChecked = false;
+            if (int.TryParse(((Button)sender).Tag.ToString(), out int p)) { _activePage.PageSizePreset = p; _activePage.CustomPageWidth = 0; _activePage.CustomPageHeight = 0; RefreshBounds(); UpdateGridBackground(); TouchModified(); if (p == 10) PerformZoom(1.0 - _zoom); else if (_settings.AutoFitOnOpen) FitZoom_Click(null, null); }
+            CanvasMenuToggle.IsChecked = false; IslandExpandToggle.IsChecked = false;
         }
 
-        private void GridPattern_Click(object sender, RoutedEventArgs e)
-        {
-            if (_activePage == null || _activePage.Kind != "Blank") { MessageBox.Show("Grids apply to Blank canvases only."); return; }
-            if (int.TryParse(((Button)sender).Tag.ToString(), out int p)) { _activePage.GridPattern = p; _gridPattern = p; UpdateGridBackground(); TouchModified(); }
-            CanvasMenuToggle.IsChecked = false;
-        }
+        private void GridPattern_Click(object sender, RoutedEventArgs e) { if (_activePage == null || _activePage.Kind != "Blank") { MessageBox.Show("Grids apply to Blank canvases only."); return; } if (int.TryParse(((Button)sender).Tag.ToString(), out int p)) { _activePage.GridPattern = p; _gridPattern = p; UpdateGridBackground(); TouchModified(); } CanvasMenuToggle.IsChecked = false; }
 
         private void RefreshBounds()
         {
             if (_activePage == null) return;
-            double w = 1920, h = 1080;
-            bool isBlank = _activePage.Kind == "Blank";
-
+            double w = 1920, h = 1080; bool isBlank = _activePage.Kind == "Blank";
             if (_activePage.Kind == "Pdf" && PdfImage.Visibility == Visibility.Visible) { w = _pdfDisplayW; h = _pdfDisplayH; }
             else if (_activePage.Kind == "Image" && BgImage.Visibility == Visibility.Visible) { w = _activePage.ImageWidth > 0 ? _activePage.ImageWidth : 1920; h = _activePage.ImageHeight > 0 ? _activePage.ImageHeight : 1080; }
-            else
-            {
-                GetPageDimensions(_activePage.PageSizePreset, out w, out h);
-                if (_activePage.CustomPageWidth > 0) w = _activePage.CustomPageWidth;
-                if (_activePage.CustomPageHeight > 0) h = _activePage.CustomPageHeight;
-            }
+            else { GetPageDimensions(_activePage.PageSizePreset, out w, out h); if (_activePage.CustomPageWidth > 0) w = _activePage.CustomPageWidth; if (_activePage.CustomPageHeight > 0) h = _activePage.CustomPageHeight; }
 
             CornerResizer.Visibility = isBlank ? Visibility.Visible : Visibility.Collapsed;
-            PageHost.Width = w; PageHost.Height = h;
-            MainInkCanvas.Width = w; MainInkCanvas.Height = h;
-            LaserInkCanvas.Width = w; LaserInkCanvas.Height = h;
-            CursorCanvas.Width = w; CursorCanvas.Height = h;
-            Workspace.Width = w; Workspace.Height = h;
-            Workspace.UpdateLayout();
-            UpdateCanvasCentering();
+            PageHost.Width = w; PageHost.Height = h; MainInkCanvas.Width = w; MainInkCanvas.Height = h;
+            LaserInkCanvas.Width = w; LaserInkCanvas.Height = h; CursorCanvas.Width = w; CursorCanvas.Height = h;
+            Workspace.Width = w; Workspace.Height = h; Workspace.UpdateLayout(); UpdateCanvasCentering();
         }
 
         private void AutoExpandIfNeeded(Rect strokeBounds)
         {
             if (_activePage == null || _activePage.Kind != "Blank" || !_settings.AutoExpandInfinite || _activePage.PageSizePreset != 0) return;
-            bool expanded = false;
-            double curW = PageHost.Width, curH = PageHost.Height;
+            bool expanded = false; double curW = PageHost.Width, curH = PageHost.Height;
             if (strokeBounds.Right > curW - 180) { _activePage.CustomPageWidth = Math.Min(18000, Math.Max(curW + 600, strokeBounds.Right + 400)); expanded = true; }
             if (strokeBounds.Bottom > curH - 180) { _activePage.CustomPageHeight = Math.Min(18000, Math.Max(curH + 600, strokeBounds.Bottom + 400)); expanded = true; }
             if (expanded) RefreshBounds();
@@ -2351,8 +1653,7 @@ namespace TeachingAnnotator
             PageHost.BorderBrush = new SolidColorBrush(isLight ? Color.FromArgb(38, 20, 18, 16) : Color.FromArgb(35, 255, 255, 255));
 
             var dpi = VisualTreeHelper.GetDpi(this);
-            double sx = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
-            double sy = dpi.DpiScaleY > 0 ? dpi.DpiScaleY : 1.0;
+            double sx = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0, sy = dpi.DpiScaleY > 0 ? dpi.DpiScaleY : 1.0;
             double pxX = 1.0 / sx, pxY = 1.0 / sy;
             double SnapX(double v) => Math.Floor(v * sx) / sx + pxX * 0.5;
             double SnapY(double v) => Math.Floor(v * sy) / sy + pxY * 0.5;
@@ -2363,8 +1664,7 @@ namespace TeachingAnnotator
             var group = new DrawingGroup();
             var minorPen = new Pen(new SolidColorBrush(minor), pxY);
             var majorPen = new Pen(new SolidColorBrush(major), pxY);
-            var gg = new GeometryGroup();
-            var gm = new GeometryGroup();
+            var gg = new GeometryGroup(); var gm = new GeometryGroup();
 
             if (_gridPattern == 7)
             {
@@ -2381,95 +1681,23 @@ namespace TeachingAnnotator
             {
                 double q = gap / 2.0, h = gap * 0.8660254, tileW = gap * 2.0, tileH = h * 2.0;
                 group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tileW, tileH)) });
-                gm.Children.Add(new LineGeometry(new Point(q, 0), new Point(gap * 1.5, 0)));
-                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, 0), new Point(tileW, h)));
-                gm.Children.Add(new LineGeometry(new Point(tileW, h), new Point(gap * 1.5, tileH)));
-                gm.Children.Add(new LineGeometry(new Point(gap * 1.5, tileH), new Point(q, tileH)));
-                gm.Children.Add(new LineGeometry(new Point(q, tileH), new Point(0, h)));
-                gm.Children.Add(new LineGeometry(new Point(0, h), new Point(q, 0)));
+                gm.Children.Add(new LineGeometry(new Point(q, 0), new Point(gap * 1.5, 0))); gm.Children.Add(new LineGeometry(new Point(gap * 1.5, 0), new Point(tileW, h)));
+                gm.Children.Add(new LineGeometry(new Point(tileW, h), new Point(gap * 1.5, tileH))); gm.Children.Add(new LineGeometry(new Point(gap * 1.5, tileH), new Point(q, tileH)));
+                gm.Children.Add(new LineGeometry(new Point(q, tileH), new Point(0, h))); gm.Children.Add(new LineGeometry(new Point(0, h), new Point(q, 0)));
                 group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
                 PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tileW, tileH), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
                 return;
             }
-            if (_gridPattern == 1)
-            {
-                double y = SnapY(gap * 0.5);
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
-                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(gap, y)));
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 2)
-            {
-                double nGap = Math.Max(6.0, Math.Round((rawGap * 0.6) * sy) / sy), y = SnapY(nGap * 0.5);
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, nGap, nGap)) });
-                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(nGap, y)));
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, nGap, nGap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 3)
-            {
-                double x = SnapX(0), y = SnapY(0);
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
-                gm.Children.Add(new LineGeometry(new Point(x, 0), new Point(x, gap)));
-                gm.Children.Add(new LineGeometry(new Point(0, y), new Point(gap, y)));
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 4)
-            {
-                double half = Math.Max(4.0, Math.Round((gap * 0.5) * sy) / sy), tile = half * 2.0;
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) });
-                gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile)));
-                gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0))));
-                gg.Children.Add(new LineGeometry(new Point(SnapX(half), 0), new Point(SnapX(half), tile)));
-                gg.Children.Add(new LineGeometry(new Point(0, SnapY(half)), new Point(tile, SnapY(half))));
-                group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg });
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 5)
-            {
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(major), Geometry = new EllipseGeometry(new Point(SnapX(gap * 0.5), SnapY(gap * 0.5)), 1.35, 1.35) });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 6)
-            {
-                double cx = SnapX(gap * 0.5), cy = SnapY(gap * 0.5);
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) });
-                gm.Children.Add(new LineGeometry(new Point(cx - 3.0, cy), new Point(cx + 3.0, cy)));
-                gm.Children.Add(new LineGeometry(new Point(cx, cy - 3.0), new Point(cx, cy + 3.0)));
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-            if (_gridPattern == 9)
-            {
-                double q = Math.Max(4.0, Math.Round((gap * 0.25) * sy) / sy), tile = q * 4.0;
-                group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) });
-                gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile)));
-                gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0))));
-                for (int k = 1; k <= 3; k++)
-                {
-                    gg.Children.Add(new LineGeometry(new Point(SnapX(q * k), 0), new Point(SnapX(q * k), tile)));
-                    gg.Children.Add(new LineGeometry(new Point(0, SnapY(q * k)), new Point(tile, SnapY(q * k))));
-                }
-                group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg });
-                group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm });
-                PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group };
-                return;
-            }
-
+            if (_gridPattern == 1) { double y = SnapY(gap * 0.5); group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) }); gm.Children.Add(new LineGeometry(new Point(0, y), new Point(gap, y))); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 2) { double nGap = Math.Max(6.0, Math.Round((rawGap * 0.6) * sy) / sy), y = SnapY(nGap * 0.5); group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, nGap, nGap)) }); gm.Children.Add(new LineGeometry(new Point(0, y), new Point(nGap, y))); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, nGap, nGap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 3) { double x = SnapX(0), y = SnapY(0); group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) }); gm.Children.Add(new LineGeometry(new Point(x, 0), new Point(x, gap))); gm.Children.Add(new LineGeometry(new Point(0, y), new Point(gap, y))); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 4) { double half = Math.Max(4.0, Math.Round((gap * 0.5) * sy) / sy), tile = half * 2.0; group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) }); gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile))); gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0)))); gg.Children.Add(new LineGeometry(new Point(SnapX(half), 0), new Point(SnapX(half), tile))); gg.Children.Add(new LineGeometry(new Point(0, SnapY(half)), new Point(tile, SnapY(half)))); group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg }); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 5) { group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) }); group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(major), Geometry = new EllipseGeometry(new Point(SnapX(gap * 0.5), SnapY(gap * 0.5)), 1.35, 1.35) }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 6) { double cx = SnapX(gap * 0.5), cy = SnapY(gap * 0.5); group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, gap, gap)) }); gm.Children.Add(new LineGeometry(new Point(cx - 3.0, cy), new Point(cx + 3.0, cy))); gm.Children.Add(new LineGeometry(new Point(cx, cy - 3.0), new Point(cx, cy + 3.0))); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, gap, gap), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
+            if (_gridPattern == 9) { double q = Math.Max(4.0, Math.Round((gap * 0.25) * sy) / sy), tile = q * 4.0; group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(cBg), Geometry = new RectangleGeometry(new Rect(0, 0, tile, tile)) }); gm.Children.Add(new LineGeometry(new Point(SnapX(0), 0), new Point(SnapX(0), tile))); gm.Children.Add(new LineGeometry(new Point(0, SnapY(0)), new Point(tile, SnapY(0)))); for (int k = 1; k <= 3; k++) { gg.Children.Add(new LineGeometry(new Point(SnapX(q * k), 0), new Point(SnapX(q * k), tile))); gg.Children.Add(new LineGeometry(new Point(0, SnapY(q * k)), new Point(tile, SnapY(q * k)))); } group.Children.Add(new GeometryDrawing { Pen = minorPen, Geometry = gg }); group.Children.Add(new GeometryDrawing { Pen = majorPen, Geometry = gm }); PageHost.Background = new DrawingBrush { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, tile, tile), ViewportUnits = BrushMappingMode.Absolute, Drawing = group }; return; }
             PageHost.Background = new SolidColorBrush(cBg);
         }
 
-        // ================= TOOLS, UNIVERSAL WACOM ERASER & LASER PROXIMITY =================
         private void Tool_Checked(object sender, RoutedEventArgs e) { if (!_appLoaded || _isUpdatingUI || MainInkCanvas == null) return; SyncToolToUI(); }
         private void SyncToolToUI()
         {
@@ -2481,10 +1709,7 @@ namespace TeachingAnnotator
             else if (PointerBtn.IsChecked == true) _settings.ActiveTool = "Pointer";
             else if (SelectBtn.IsChecked == true) _settings.ActiveTool = "Select";
             else if (EraserBtn.IsChecked == true) _settings.ActiveTool = "Eraser";
-            _isUpdatingUI = false;
-            ApplyPenAttributes();
-            UpdateIslandTelemetry();
-            ScheduleSave();
+            _isUpdatingUI = false; ApplyPenAttributes(); UpdateIslandTelemetry(); ScheduleSave();
         }
 
         private void Size_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -2494,21 +1719,16 @@ namespace TeachingAnnotator
             if (PenBtn.IsChecked == true) { _penSize = s; _settings.PenSize = s; }
             else if (HighlightBtn.IsChecked == true) { _highlightSize = s; _settings.HighlightSize = s; }
             else if (LaserBtn.IsChecked == true) { _laserSize = s; _settings.LaserSize = s; }
-            ApplyPenAttributes();
-            UpdateIslandTelemetry();
-            ScheduleSave();
+            ApplyPenAttributes(); UpdateIslandTelemetry(); ScheduleSave();
         }
 
-        // Catches ALL Wacom/Surface/HID eraser pathways: Inverted, StylusButtons, Packet Barrel/SecondaryTip, RightClick
         private bool IsStylusAnyEraseActive(StylusEventArgs e)
         {
+            if (MainInkCanvas.SmoothPlugin.RawBarrelDown) return true;
             if (e?.StylusDevice == null) return false;
             if (e.StylusDevice.Inverted) return true;
-
             foreach (StylusButton btn in e.StylusDevice.StylusButtons)
-                if (btn.Guid != StylusPointProperties.TipButton.Id && btn.StylusButtonState == StylusButtonState.Down)
-                    return true;
-
+                if (btn.Guid != StylusPointProperties.TipButton.Id && btn.StylusButtonState == StylusButtonState.Down) return true;
             try
             {
                 var pts = e.GetStylusPoints(MainInkCanvas);
@@ -2520,54 +1740,25 @@ namespace TeachingAnnotator
                 }
             }
             catch { }
-
-            if (e.StylusDevice.TabletDevice.Type == TabletDeviceType.Stylus && Mouse.RightButton == MouseButtonState.Pressed)
-                return true;
-
+            if (e.StylusDevice.TabletDevice.Type == TabletDeviceType.Stylus && Mouse.RightButton == MouseButtonState.Pressed) return true;
             return false;
         }
 
         private void EraseAtPoint(Point pt)
         {
             if (MainInkCanvas == null || MainInkCanvas.Strokes.Count == 0) return;
-            if (_settings.StrokeEraserEnabled)
-            {
-                double hitDia = Math.Max(12.0, SizeSlider.Value * 3.5);
-                var hits = MainInkCanvas.Strokes.HitTest(pt, hitDia);
-                if (hits.Count > 0) MainInkCanvas.Strokes.Remove(hits);
-            }
-            else
-            {
-                double r = Math.Max(8.0, SizeSlider.Value * 3.5);
-                MainInkCanvas.Strokes.Erase(new[] { pt }, new EllipseStylusShape(r, r));
-            }
+            if (_settings.StrokeEraserEnabled) { var hits = MainInkCanvas.Strokes.HitTest(pt, Math.Max(12.0, SizeSlider.Value * 3.5)); if (hits.Count > 0) MainInkCanvas.Strokes.Remove(hits); }
+            else { double r = Math.Max(8.0, SizeSlider.Value * 3.5); MainInkCanvas.Strokes.Erase(new[] { pt }, new EllipseStylusShape(r, r)); }
         }
 
-        private void EnterManualEraseMode()
-        {
-            if (!_isManualErasing)
-            {
-                _isManualErasing = true;
-                UpdateCursor();
-                ShowIslandPulse("Wacom Eraser", SafeColor("#A33830", Colors.Red));
-            }
-        }
-
-        private void ExitManualEraseMode()
-        {
-            if (_isManualErasing)
-            {
-                _isManualErasing = false;
-                ApplyPenAttributes();
-            }
-        }
+        private void EnterManualEraseMode() { if (!_isManualErasing) { _isManualErasing = true; MainInkCanvas.SmoothPlugin.IsInkMode = false; UpdateCursor(); ShowIslandPulse("Wacom Eraser", SafeColor("#A33830", Colors.Red)); } }
+        private void ExitManualEraseMode() { if (_isManualErasing) { _isManualErasing = false; ApplyPenAttributes(); } }
 
         private void InkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e)
         {
             _penInRange = true;
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
-            if (IsStylusAnyEraseActive(e)) EnterManualEraseMode();
-            else if (_isManualErasing) ExitManualEraseMode();
+            if (IsStylusAnyEraseActive(e)) EnterManualEraseMode(); else if (_isManualErasing) ExitManualEraseMode();
             UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
         }
 
@@ -2577,246 +1768,99 @@ namespace TeachingAnnotator
             {
                 if (_settings.StylusTapToggleEraser)
                 {
-                    if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true;
-                    else EraserBtn.IsChecked = true;
+                    if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true; else EraserBtn.IsChecked = true;
                     ShowIslandPulse(EraserBtn.IsChecked == true ? "Eraser ON" : "Pen ON", SafeColor("#A33830", Colors.Red));
-                    e.Handled = true;
-                    return;
+                    e.Handled = true; return;
                 }
                 EnterManualEraseMode();
             }
         }
 
-        private void InkCanvas_PreviewStylusButtonUp(object sender, StylusButtonEventArgs e)
-        {
-            if (!_settings.StylusTapToggleEraser && _isManualErasing && !IsStylusAnyEraseActive(e))
-                ExitManualEraseMode();
-        }
+        private void InkCanvas_PreviewStylusButtonUp(object sender, StylusButtonEventArgs e) { if (!_settings.StylusTapToggleEraser && _isManualErasing && !IsStylusAnyEraseActive(e)) ExitManualEraseMode(); }
 
         private void InkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
         {
             IslandExpandToggle.IsChecked = false;
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
-
-            if (IsStylusAnyEraseActive(e) || _isManualErasing)
-            {
-                EnterManualEraseMode();
-                EraseAtPoint(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-                return;
-            }
-
-            bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
-            if (Keyboard.Modifiers == ModifierKeys.Control && !isSelectOrPointer)
-            {
-                ProcessEyedropper(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-            }
+            if (IsStylusAnyEraseActive(e) || _isManualErasing) { EnterManualEraseMode(); EraseAtPoint(e.GetPosition(MainInkCanvas)); e.Handled = true; return; }
+            if (Keyboard.Modifiers == ModifierKeys.Control && PointerBtn.IsChecked != true && SelectBtn.IsChecked != true) { ProcessEyedropper(e.GetPosition(MainInkCanvas)); e.Handled = true; }
         }
 
         private void InkCanvas_PreviewStylusMove(object sender, StylusEventArgs e)
         {
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
-
-            if (!e.InAir && (IsStylusAnyEraseActive(e) || _isManualErasing))
-            {
-                EnterManualEraseMode();
-                EraseAtPoint(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-                UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-                return;
-            }
-
-            bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
-            if (Keyboard.Modifiers == ModifierKeys.Control && !e.InAir && !isSelectOrPointer)
-            {
-                ProcessEyedropper(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-            }
+            if (!e.InAir && (IsStylusAnyEraseActive(e) || _isManualErasing)) { EnterManualEraseMode(); EraseAtPoint(e.GetPosition(MainInkCanvas)); e.Handled = true; UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); return; }
+            if (Keyboard.Modifiers == ModifierKeys.Control && !e.InAir && PointerBtn.IsChecked != true && SelectBtn.IsChecked != true) { ProcessEyedropper(e.GetPosition(MainInkCanvas)); e.Handled = true; }
             UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
         }
 
-        private void InkCanvas_PreviewStylusUp(object sender, StylusEventArgs e)
-        {
-            if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
-        }
-
+        private void InkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; } }
         private void InkCanvas_StylusOutOfRange(object sender, StylusEventArgs e) { ExitManualEraseMode(); }
         private void InkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { ExitManualEraseMode(); }
 
         private void MainInkCanvas_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             IslandExpandToggle.IsChecked = false;
-            if (_settings.StylusTapToggleEraser && e.StylusDevice != null)
-            {
-                if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true;
-                else EraserBtn.IsChecked = true;
-                e.Handled = true;
-                return;
-            }
-            EnterManualEraseMode();
-            EraseAtPoint(e.GetPosition(MainInkCanvas));
-            MainInkCanvas.CaptureMouse();
-            e.Handled = true;
+            if (_settings.StylusTapToggleEraser && e.StylusDevice != null) { if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true; else EraserBtn.IsChecked = true; e.Handled = true; return; }
+            EnterManualEraseMode(); EraseAtPoint(e.GetPosition(MainInkCanvas)); MainInkCanvas.CaptureMouse(); e.Handled = true;
         }
-
-        private void MainInkCanvas_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            if (MainInkCanvas.IsMouseCaptured) MainInkCanvas.ReleaseMouseCapture();
-            if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
-        }
-
+        private void MainInkCanvas_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e) { if (MainInkCanvas.IsMouseCaptured) MainInkCanvas.ReleaseMouseCapture(); if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; } }
         private void MainInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { ExitManualEraseMode(); }
 
-        private void CanvasWrapper_PreviewStylusInAirMove(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
-
-        private void CanvasWrapper_PreviewStylusMove(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
-
+        private void CanvasWrapper_PreviewStylusInAirMove(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
+        private void CanvasWrapper_PreviewStylusMove(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
         private void CanvasWrapper_StylusLeave(object sender, StylusEventArgs e) { if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden; }
         private void CanvasWrapper_StylusOutOfRange(object sender, StylusEventArgs e) { _penInRange = false; if (LaserBtn.IsChecked == true) CustomDotCursor.Visibility = Visibility.Hidden; }
 
-        private void StartPanning(MouseEventArgs e)
-        {
-            if (MainInkCanvas != null) MainInkCanvas.EditingMode = InkCanvasEditingMode.None;
-            _isPanning = true;
-            _panStart = e.GetPosition(this);
-            _panScrollX = MainScroll.HorizontalOffset;
-            _panScrollY = MainScroll.VerticalOffset;
-            MainScroll.CaptureMouse();
-            MainScroll.Cursor = Cursors.ScrollAll;
-        }
-
-        private void StopPanning()
-        {
-            _isPanning = false;
-            if (MainScroll.IsMouseCaptured) MainScroll.ReleaseMouseCapture();
-            MainScroll.Cursor = Cursors.Arrow;
-            ApplyPenAttributes();
-        }
+        private void StartPanning(MouseEventArgs e) { if (MainInkCanvas != null) MainInkCanvas.EditingMode = InkCanvasEditingMode.None; _isPanning = true; _panStart = e.GetPosition(this); _panScrollX = MainScroll.HorizontalOffset; _panScrollY = MainScroll.VerticalOffset; MainScroll.CaptureMouse(); MainScroll.Cursor = Cursors.ScrollAll; }
+        private void StopPanning() { _isPanning = false; if (MainScroll.IsMouseCaptured) MainScroll.ReleaseMouseCapture(); MainScroll.Cursor = Cursors.Arrow; ApplyPenAttributes(); }
 
         private void MainInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             IslandExpandToggle.IsChecked = false;
             if (_spaceDown && e.LeftButton == MouseButtonState.Pressed) { StartPanning(e); e.Handled = true; return; }
             if (e.LeftButton != MouseButtonState.Pressed) return;
-
-            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed)
-            {
-                EnterManualEraseMode();
-                EraseAtPoint(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-                return;
-            }
-
+            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed) { EnterManualEraseMode(); EraseAtPoint(e.GetPosition(MainInkCanvas)); e.Handled = true; return; }
             bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
             if (Keyboard.Modifiers == ModifierKeys.Control && !isSelectOrPointer) { ProcessEyedropper(e.GetPosition(MainInkCanvas)); e.Handled = true; return; }
-
             if (isSelectOrPointer)
             {
-                Point pt = e.GetPosition(MainInkCanvas);
-                var hitSelection = MainInkCanvas.HitTestSelection(pt);
-                var hitStrokes = MainInkCanvas.Strokes.HitTest(pt, 5.0);
-
-                if (Keyboard.Modifiers == ModifierKeys.Control)
-                {
-                    if (hitStrokes.Count > 0)
-                    {
-                        var selected = MainInkCanvas.GetSelectedStrokes();
-                        var target = hitStrokes[hitStrokes.Count - 1];
-                        if (selected.Contains(target)) selected.Remove(target);
-                        else selected.Add(target);
-                        MainInkCanvas.Select(selected);
-                    }
-                    e.Handled = true;
-                    return;
-                }
-
-                if (Keyboard.Modifiers == ModifierKeys.Alt && MainInkCanvas.GetSelectedStrokes().Count > 0 && hitSelection != InkCanvasSelectionHitResult.None)
-                {
-                    _isAltCloning = true;
-                    var cloned = MainInkCanvas.GetSelectedStrokes().Clone();
-                    MainInkCanvas.Strokes.Add(cloned);
-                    MainInkCanvas.Select(cloned);
-                    _undo.Push(new UndoAction { Added = cloned, Removed = new StrokeCollection() });
-                    _redo.Clear();
-                    UpdateUndoRedoButtons();
-                    _isAltCloning = false;
-                    return;
-                }
-
-                if (PointerBtn.IsChecked == true && hitSelection == InkCanvasSelectionHitResult.None && hitStrokes.Count == 0)
-                {
-                    MainInkCanvas.Select(new StrokeCollection());
-                    StartPanning(e);
-                    e.Handled = true;
-                }
+                Point pt = e.GetPosition(MainInkCanvas); var hitSel = MainInkCanvas.HitTestSelection(pt); var hits = MainInkCanvas.Strokes.HitTest(pt, 5.0);
+                if (Keyboard.Modifiers == ModifierKeys.Control) { if (hits.Count > 0) { var sel = MainInkCanvas.GetSelectedStrokes(); var t = hits[hits.Count - 1]; if (sel.Contains(t)) sel.Remove(t); else sel.Add(t); MainInkCanvas.Select(sel); } e.Handled = true; return; }
+                if (Keyboard.Modifiers == ModifierKeys.Alt && MainInkCanvas.GetSelectedStrokes().Count > 0 && hitSel != InkCanvasSelectionHitResult.None) { _isAltCloning = true; var cloned = MainInkCanvas.GetSelectedStrokes().Clone(); MainInkCanvas.Strokes.Add(cloned); MainInkCanvas.Select(cloned); _undo.Push(new UndoAction { Added = cloned, Removed = new StrokeCollection() }); _redo.Clear(); UpdateUndoRedoButtons(); _isAltCloning = false; return; }
+                if (PointerBtn.IsChecked == true && hitSel == InkCanvasSelectionHitResult.None && hits.Count == 0) { MainInkCanvas.Select(new StrokeCollection()); StartPanning(e); e.Handled = true; }
             }
         }
 
         private void MainInkCanvas_PreviewMouseMove(object sender, MouseEventArgs e)
         {
-            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed)
-            {
-                EraseAtPoint(e.GetPosition(MainInkCanvas));
-                UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-                e.Handled = true;
-                return;
-            }
-            bool isSelectOrPointer = (PointerBtn.IsChecked == true || SelectBtn.IsChecked == true);
-            if (Keyboard.Modifiers == ModifierKeys.Control && e.LeftButton == MouseButtonState.Pressed && !isSelectOrPointer)
-            {
-                ProcessEyedropper(e.GetPosition(MainInkCanvas));
-                e.Handled = true;
-            }
+            if (_isManualErasing || e.RightButton == MouseButtonState.Pressed) { EraseAtPoint(e.GetPosition(MainInkCanvas)); UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); e.Handled = true; return; }
+            if (Keyboard.Modifiers == ModifierKeys.Control && e.LeftButton == MouseButtonState.Pressed && PointerBtn.IsChecked != true && SelectBtn.IsChecked != true) { ProcessEyedropper(e.GetPosition(MainInkCanvas)); e.Handled = true; }
         }
 
-        private void ProcessEyedropper(Point pt)
-        {
-            StrokeCollection hits = MainInkCanvas.Strokes.HitTest(pt, 5.0);
-            if (hits.Count > 0)
-            {
-                Color c = hits[hits.Count - 1].DrawingAttributes.Color;
-                string hex = string.Format("#{0:X2}{1:X2}{2:X2}", c.R, c.G, c.B);
-                SetInkColor(hex);
-                ShowIslandPulse($"Sampled {hex}", c);
-            }
-        }
+        private void ProcessEyedropper(Point pt) { var hits = MainInkCanvas.Strokes.HitTest(pt, 5.0); if (hits.Count > 0) { Color c = hits[hits.Count - 1].DrawingAttributes.Color; string hex = string.Format("#{0:X2}{1:X2}{2:X2}", c.R, c.G, c.B); SetInkColor(hex); ShowIslandPulse($"Sampled {hex}", c); } }
 
         private void ApplyPenAttributes()
         {
             if (!_appLoaded || MainInkCanvas == null || LaserInkCanvas == null || ActiveColorIndicator == null || SizeSlider == null) return;
             Color active = ((SolidColorBrush)ActiveColorIndicator.Fill).Color;
-            double size = SizeSlider.Value;
-            bool ignore = !_settings.PressureEnabled;
+            double size = SizeSlider.Value; bool ignore = !_settings.PressureEnabled;
             Cursor inkCursor = _settings.HideSystemCursor ? Cursors.None : Cursors.Arrow;
-
             byte penAlpha = _settings.EnableCustomOpacity ? (byte)(255 * (_settings.CustomOpacityValue / 100.0)) : (byte)255;
             byte hlAlpha = _settings.EnableCustomOpacity ? penAlpha : (byte)105;
 
             MainInkCanvas.EditingModeInverted = _settings.StrokeEraserEnabled ? InkCanvasEditingMode.EraseByStroke : InkCanvasEditingMode.EraseByPoint;
+            MainInkCanvas.SmoothPlugin.IsInkMode = PenBtn.IsChecked == true && !_isManualErasing;
 
             if (LaserBtn.IsChecked == true)
             {
-                MainInkCanvas.IsHitTestVisible = false;
-                LaserInkCanvas.IsHitTestVisible = true;
-                LaserInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
+                MainInkCanvas.IsHitTestVisible = false; LaserInkCanvas.IsHitTestVisible = true; LaserInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
                 LaserInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = _laserCoreColor, Width = size, Height = size, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true };
                 LaserInkCanvas.Cursor = inkCursor;
             }
             else
             {
-                LaserInkCanvas.IsHitTestVisible = false;
-                MainInkCanvas.IsHitTestVisible = true;
+                LaserInkCanvas.IsHitTestVisible = false; MainInkCanvas.IsHitTestVisible = true;
                 if (PointerBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.Cursor = Cursors.Arrow; }
                 else if (SelectBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.Cursor = Cursors.Cross; }
                 else if (PenBtn.IsChecked == true) { MainInkCanvas.EditingMode = InkCanvasEditingMode.Ink; MainInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = Color.FromArgb(penAlpha, active.R, active.G, active.B), Width = size, Height = size, FitToCurve = true, IgnorePressure = ignore, StylusTip = StylusTip.Ellipse }; MainInkCanvas.Cursor = inkCursor; }
@@ -2828,147 +1872,60 @@ namespace TeachingAnnotator
 
         private void ColorBtn_Click(object sender, RoutedEventArgs e) { ColorPopup.IsOpen = true; }
 
-        // ================= ZERO-LAG LASER PROXIMITY & FADE =================
-        private void LaserInkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
-
-        private void LaserInkCanvas_PreviewStylusMove(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
-
-        private void LaserInkCanvas_StylusInRange(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
-
-        private void LaserInkCanvas_StylusOutOfRange(object sender, StylusEventArgs e)
-        {
-            _penInRange = false;
-            _isLaserDrawing = false;
-            CustomDotCursor.Visibility = Visibility.Hidden;
-            if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity")
-                RestartLaserHoldTimer();
-        }
-
+        private void LaserInkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
+        private void LaserInkCanvas_PreviewStylusMove(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
+        private void LaserInkCanvas_StylusInRange(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
+        private void LaserInkCanvas_StylusOutOfRange(object sender, StylusEventArgs e) { _penInRange = false; _isLaserDrawing = false; CustomDotCursor.Visibility = Visibility.Hidden; if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity") RestartLaserHoldTimer(); }
         private void LaserInkCanvas_StylusLeave(object sender, StylusEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
 
-        private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
-        {
-            IslandExpandToggle.IsChecked = false;
-            if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
-            _isLaserDrawing = true;
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            CancelLaserGroupFade();
-        }
+        private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e) { IslandExpandToggle.IsChecked = false; if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; } _isLaserDrawing = true; _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
         private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { _isLaserDrawing = false; }
         private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { IslandExpandToggle.IsChecked = false; _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
         private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { _isLaserDrawing = false; }
 
-        private void ClearLaserStrokes()
-        {
-            _laserHoldTimer.Stop();
-            _laserPerStrokeTimer.Stop();
-            _laserStrokes.Clear();
-            LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
-            LaserInkCanvas.Opacity = 1.0;
-            _isUpdatingUI = true;
-            LaserInkCanvas.Strokes.Clear();
-            _isUpdatingUI = false;
-        }
-
-        private void CancelLaserGroupFade()
-        {
-            _laserHoldTimer.Stop();
-            LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
-            LaserInkCanvas.Opacity = 1.0;
-        }
+        private void ClearLaserStrokes() { _laserHoldTimer.Stop(); _laserPerStrokeTimer.Stop(); _laserStrokes.Clear(); LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; _isUpdatingUI = true; LaserInkCanvas.Strokes.Clear(); _isUpdatingUI = false; }
+        private void CancelLaserGroupFade() { _laserHoldTimer.Stop(); LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; }
 
         private void RestartLaserHoldTimer()
         {
-            if (_settings.LaserPermanent || LaserInkCanvas.Strokes.Count == 0) return;
-            if (_settings.LaserProximityMode == "PerStrokeIndependent") return;
-            _laserHoldTimer.Stop();
-            _laserHoldTimer.Interval = TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserHoldDelay));
-            _laserHoldTimer.Start();
+            if (_settings.LaserPermanent || LaserInkCanvas.Strokes.Count == 0 || _settings.LaserProximityMode == "PerStrokeIndependent") return;
+            _laserHoldTimer.Stop(); _laserHoldTimer.Interval = TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserHoldDelay)); _laserHoldTimer.Start();
         }
 
         private void LaserHold_Tick(object sender, EventArgs e)
         {
             _laserHoldTimer.Stop();
             if (_settings.LaserPermanent || _isLaserDrawing) return;
-
             bool holdInProx = _settings.LaserProximityMode == "HoldWhileInProximity";
             bool safetyTimedOut = (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds > 25.0;
-            if (holdInProx && _penInRange && !safetyTimedOut)
-            {
-                _laserHoldTimer.Interval = TimeSpan.FromMilliseconds(220);
-                _laserHoldTimer.Start();
-                return;
-            }
-
+            if (holdInProx && _penInRange && !safetyTimedOut) { _laserHoldTimer.Interval = TimeSpan.FromMilliseconds(220); _laserHoldTimer.Start(); return; }
             if (LaserInkCanvas.Strokes.Count == 0) return;
+
             var anim = new DoubleAnimation(1.0, 0.0, new Duration(TimeSpan.FromSeconds(Math.Max(0.1, _settings.LaserFadeDuration))));
-            anim.Completed += (s, args) =>
-            {
-                _isUpdatingUI = true;
-                LaserInkCanvas.Strokes.Clear();
-                _laserStrokes.Clear();
-                _isUpdatingUI = false;
-                LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null);
-                LaserInkCanvas.Opacity = 1.0;
-            };
+            anim.Completed += (s, args) => { _isUpdatingUI = true; LaserInkCanvas.Strokes.Clear(); _laserStrokes.Clear(); _isUpdatingUI = false; LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, null); LaserInkCanvas.Opacity = 1.0; };
             LaserInkCanvas.BeginAnimation(UIElement.OpacityProperty, anim);
         }
 
         private void LaserInkCanvas_StrokesChanged(object sender, StrokeCollectionChangedEventArgs e)
         {
-            if (_isUpdatingUI) return;
-            if (e.Added.Count > 0)
+            if (_isUpdatingUI || e.Added.Count == 0) return;
+            _isUpdatingUI = true;
+            foreach (Stroke core in e.Added)
             {
-                _isUpdatingUI = true;
-                foreach (Stroke core in e.Added)
-                {
-                    var glowDa = core.DrawingAttributes.Clone();
-                    glowDa.Width = core.DrawingAttributes.Width * 2.5;
-                    glowDa.Height = core.DrawingAttributes.Height * 2.5;
-                    glowDa.Color = Color.FromArgb(100, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B);
-                    var glowStroke = new Stroke(core.StylusPoints.Clone(), glowDa);
-
-                    int idx = LaserInkCanvas.Strokes.IndexOf(core);
-                    if (idx >= 0) LaserInkCanvas.Strokes.Insert(idx, glowStroke);
-                    else LaserInkCanvas.Strokes.Add(glowStroke);
-
-                    if (_settings.LaserProximityMode == "PerStrokeIndependent")
-                    {
-                        _laserStrokes.Add(new LaserStrokeMeta { Stroke = glowStroke, BaseColor = glowDa.Color, AccumulatedSeconds = 0 });
-                        _laserStrokes.Add(new LaserStrokeMeta { Stroke = core, BaseColor = core.DrawingAttributes.Color, AccumulatedSeconds = 0 });
-                    }
-                }
-                _isUpdatingUI = false;
-
-                _lastLaserActivityUtc = DateTime.UtcNow;
-                if (_settings.LaserProximityMode == "PerStrokeIndependent")
-                {
-                    if (!_laserPerStrokeTimer.IsEnabled) _laserPerStrokeTimer.Start();
-                }
-                else
-                {
-                    CancelLaserGroupFade();
-                    RestartLaserHoldTimer();
-                }
+                var glowDa = core.DrawingAttributes.Clone();
+                glowDa.Width = core.DrawingAttributes.Width * 2.5; glowDa.Height = core.DrawingAttributes.Height * 2.5;
+                glowDa.Color = Color.FromArgb(100, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B);
+                var glowStroke = new Stroke(core.StylusPoints.Clone(), glowDa);
+                int idx = LaserInkCanvas.Strokes.IndexOf(core);
+                if (idx >= 0) LaserInkCanvas.Strokes.Insert(idx, glowStroke); else LaserInkCanvas.Strokes.Add(glowStroke);
+                if (_settings.LaserProximityMode == "PerStrokeIndependent") { _laserStrokes.Add(new LaserStrokeMeta { Stroke = glowStroke, BaseColor = glowDa.Color, AccumulatedSeconds = 0 }); _laserStrokes.Add(new LaserStrokeMeta { Stroke = core, BaseColor = core.DrawingAttributes.Color, AccumulatedSeconds = 0 }); }
             }
+            _isUpdatingUI = false;
+            _lastLaserActivityUtc = DateTime.UtcNow;
+            if (_settings.LaserProximityMode == "PerStrokeIndependent") { if (!_laserPerStrokeTimer.IsEnabled) _laserPerStrokeTimer.Start(); }
+            else { CancelLaserGroupFade(); RestartLaserHoldTimer(); }
         }
 
         private void LaserPerStroke_Tick(object sender, EventArgs e)
@@ -2976,7 +1933,6 @@ namespace TeachingAnnotator
             if (_laserStrokes.Count == 0 || _settings.LaserPermanent) { _laserPerStrokeTimer.Stop(); return; }
             double dt = 0.055, hold = Math.Max(0.1, _settings.LaserHoldDelay), fade = Math.Max(0.1, _settings.LaserFadeDuration);
             var toRemove = new List<LaserStrokeMeta>();
-
             foreach (var m in _laserStrokes)
             {
                 if (!_isLaserDrawing) m.AccumulatedSeconds += dt;
@@ -2984,47 +1940,21 @@ namespace TeachingAnnotator
                 {
                     double t = (m.AccumulatedSeconds - hold) / fade;
                     if (t >= 1.0) toRemove.Add(m);
-                    else
-                    {
-                        byte alpha = (byte)Math.Clamp(m.BaseColor.A * (1.0 - t), 1, 255);
-                        m.Stroke.DrawingAttributes.Color = Color.FromArgb(alpha, m.BaseColor.R, m.BaseColor.G, m.BaseColor.B);
-                    }
+                    else m.Stroke.DrawingAttributes.Color = Color.FromArgb((byte)Math.Clamp(m.BaseColor.A * (1.0 - t), 1, 255), m.BaseColor.R, m.BaseColor.G, m.BaseColor.B);
                 }
             }
-            if (toRemove.Count > 0)
-            {
-                _isUpdatingUI = true;
-                foreach (var m in toRemove) { _laserStrokes.Remove(m); LaserInkCanvas.Strokes.Remove(m.Stroke); }
-                _isUpdatingUI = false;
-                if (_laserStrokes.Count == 0) _laserPerStrokeTimer.Stop();
-            }
+            if (toRemove.Count > 0) { _isUpdatingUI = true; foreach (var m in toRemove) { _laserStrokes.Remove(m); LaserInkCanvas.Strokes.Remove(m.Stroke); } _isUpdatingUI = false; if (_laserStrokes.Count == 0) _laserPerStrokeTimer.Stop(); }
         }
 
-        private void Window_StylusInRange(object sender, StylusEventArgs e)
-        {
-            _penInRange = true;
-            _lastLaserActivityUtc = DateTime.UtcNow;
-        }
-
-        private void Window_StylusOutOfRange(object sender, StylusEventArgs e)
-        {
-            _penInRange = false;
-            _isLaserDrawing = false;
-            if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity")
-                RestartLaserHoldTimer();
-        }
+        private void Window_StylusInRange(object sender, StylusEventArgs e) { _penInRange = true; _lastLaserActivityUtc = DateTime.UtcNow; }
+        private void Window_StylusOutOfRange(object sender, StylusEventArgs e) { _penInRange = false; _isLaserDrawing = false; if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity") RestartLaserHoldTimer(); }
 
         private void EnforceStrokeZOrder()
         {
             if (MainInkCanvas == null || MainInkCanvas.Strokes.Count == 0) return;
             bool seenNormal = false, needsFix = false;
-            foreach (var s in MainInkCanvas.Strokes)
-            {
-                if (s.DrawingAttributes.IsHighlighter) { if (seenNormal) { needsFix = true; break; } }
-                else seenNormal = true;
-            }
+            foreach (var s in MainInkCanvas.Strokes) { if (s.DrawingAttributes.IsHighlighter) { if (seenNormal) { needsFix = true; break; } } else seenNormal = true; }
             if (!needsFix) return;
-
             var h = new StrokeCollection(); var n = new StrokeCollection();
             foreach (var s in MainInkCanvas.Strokes) { if (s.DrawingAttributes.IsHighlighter) h.Add(s); else n.Add(s); }
             var selected = MainInkCanvas.GetSelectedStrokes();
@@ -3038,51 +1968,28 @@ namespace TeachingAnnotator
             StrokeCollection finalAdded = new StrokeCollection(e.Added);
             StrokeCollection finalRemoved = new StrokeCollection(e.Removed);
 
-            // Live smoothing already ran in SmoothDynamicRenderer; only intercept Shift-Shape or Scribble-Erase!
             if (e.Added.Count > 0 && PenBtn.IsChecked == true && !Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
             {
-                bool shiftShape = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
-                bool anyReplaced = false;
+                bool shiftShape = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift), anyReplaced = false;
                 var replacement = new StrokeCollection();
-
                 foreach (var stroke in e.Added)
                 {
-                    if (shiftShape)
-                    {
-                        replacement.Add(RecognizeShape(stroke));
-                        anyReplaced = true;
-                        continue;
-                    }
-
+                    if (shiftShape) { replacement.Add(RecognizeShape(stroke)); anyReplaced = true; continue; }
                     if (_settings.ScribbleEraseEnabled && IsScribble(stroke))
                     {
                         var scribblePts = stroke.StylusPoints.Select(p => (Point)p).ToList();
                         Rect scribbleBounds = stroke.GetBounds();
-                        var hits = MainInkCanvas.Strokes.Where(s =>
-                            s != stroke &&
-                            !e.Added.Contains(s) &&
-                            s.GetBounds().IntersectsWith(scribbleBounds) &&
-                            scribblePts.Any(pt => s.HitTest(pt, 6.0))
-                        ).ToList();
-                        if (hits.Count > 0)
-                        {
-                            anyReplaced = true;
-                            foreach (var h in hits) finalRemoved.Add(h);
-                            continue;
-                        }
+                        var hits = MainInkCanvas.Strokes.Where(s => s != stroke && !e.Added.Contains(s) && s.GetBounds().IntersectsWith(scribbleBounds) && scribblePts.Any(pt => s.HitTest(pt, 6.0))).ToList();
+                        if (hits.Count > 0) { anyReplaced = true; foreach (var h in hits) finalRemoved.Add(h); continue; }
                     }
                     replacement.Add(stroke);
                 }
-
                 if (anyReplaced)
                 {
-                    _isSmoothing = true;
-                    MainInkCanvas.Strokes.Remove(e.Added);
-                    foreach (var h in finalRemoved)
-                        if (MainInkCanvas.Strokes.Contains(h)) MainInkCanvas.Strokes.Remove(h);
+                    _isSmoothing = true; MainInkCanvas.Strokes.Remove(e.Added);
+                    foreach (var h in finalRemoved) if (MainInkCanvas.Strokes.Contains(h)) MainInkCanvas.Strokes.Remove(h);
                     if (replacement.Count > 0) MainInkCanvas.Strokes.Add(replacement);
-                    finalAdded = replacement;
-                    _isSmoothing = false;
+                    finalAdded = replacement; _isSmoothing = false;
                 }
             }
 
@@ -3094,56 +2001,22 @@ namespace TeachingAnnotator
 
         private Stroke RecognizeShape(Stroke input)
         {
-            var pts = input.StylusPoints;
-            if (pts.Count < 8) return input;
-            Point start = (Point)pts[0], end = (Point)pts[pts.Count - 1];
-            Rect bounds = input.GetBounds();
-            double dEnd = Math.Sqrt((end.X - start.X) * (end.X - start.X) + (end.Y - start.Y) * (end.Y - start.Y));
-            double len = 0;
-            for (int i = 1; i < pts.Count; i++)
-            {
-                double dx = pts[i].X - pts[i - 1].X, dy = pts[i].Y - pts[i - 1].Y;
-                len += Math.Sqrt(dx * dx + dy * dy);
-            }
-            bool isClosed = dEnd < Math.Max(20.0, (bounds.Width + bounds.Height) * 0.16);
-
-            if (isClosed && bounds.Width > 12 && bounds.Height > 12)
+            var pts = input.StylusPoints; if (pts.Count < 8) return input;
+            Point start = (Point)pts[0], end = (Point)pts[pts.Count - 1]; Rect bounds = input.GetBounds();
+            double dEnd = Math.Sqrt((end.X - start.X) * (end.X - start.X) + (end.Y - start.Y) * (end.Y - start.Y)), len = 0;
+            for (int i = 1; i < pts.Count; i++) { double dx = pts[i].X - pts[i - 1].X, dy = pts[i].Y - pts[i - 1].Y; len += Math.Sqrt(dx * dx + dy * dy); }
+            if (dEnd < Math.Max(20.0, (bounds.Width + bounds.Height) * 0.16) && bounds.Width > 12 && bounds.Height > 12)
             {
                 double distToBox = 0;
-                foreach (StylusPoint pt in pts)
-                    distToBox += Math.Min(Math.Min(Math.Abs(pt.X - bounds.Left), Math.Abs(pt.X - bounds.Right)), Math.Min(Math.Abs(pt.Y - bounds.Top), Math.Abs(pt.Y - bounds.Bottom)));
-                distToBox /= pts.Count;
-                bool isRect = distToBox < Math.Max(bounds.Width, bounds.Height) * 0.12;
+                foreach (StylusPoint pt in pts) distToBox += Math.Min(Math.Min(Math.Abs(pt.X - bounds.Left), Math.Abs(pt.X - bounds.Right)), Math.Min(Math.Abs(pt.Y - bounds.Top), Math.Abs(pt.Y - bounds.Bottom)));
+                bool isRect = (distToBox / pts.Count) < Math.Max(bounds.Width, bounds.Height) * 0.12;
                 var da = input.DrawingAttributes.Clone(); da.IgnorePressure = true;
-
-                if (!isRect)
-                {
-                    var sp = new StylusPointCollection();
-                    double cx = bounds.Left + bounds.Width / 2, cy = bounds.Top + bounds.Height / 2;
-                    for (int i = 0; i <= 360; i += 5) sp.Add(new StylusPoint(cx + (bounds.Width / 2) * Math.Cos(i * Math.PI / 180), cy + (bounds.Height / 2) * Math.Sin(i * Math.PI / 180)));
-                    return new Stroke(sp, da);
-                }
-                else
-                {
-                    var sp = new StylusPointCollection();
-                    double l = bounds.Left, t = bounds.Top, r = bounds.Right, b = bounds.Bottom, rad = Math.Min(12, Math.Min(bounds.Width / 4, bounds.Height / 4));
-                    for (double x = l + rad; x <= r - rad; x += 5) sp.Add(new StylusPoint(x, t));
-                    for (int a = 270; a <= 360; a += 5) sp.Add(new StylusPoint(r - rad + rad * Math.Cos(a * Math.PI / 180), t + rad + rad * Math.Sin(a * Math.PI / 180)));
-                    for (double y = t + rad; y <= b - rad; y += 5) sp.Add(new StylusPoint(r, y));
-                    for (int a = 0; a <= 90; a += 5) sp.Add(new StylusPoint(r - rad + rad * Math.Cos(a * Math.PI / 180), b - rad + rad * Math.Sin(a * Math.PI / 180)));
-                    for (double x = r - rad; x >= l + rad; x -= 5) sp.Add(new StylusPoint(x, b));
-                    for (int a = 90; a <= 180; a += 5) sp.Add(new StylusPoint(l + rad + rad * Math.Cos(a * Math.PI / 180), b - rad + rad * Math.Sin(a * Math.PI / 180)));
-                    for (double y = b - rad; y >= t + rad; y -= 5) sp.Add(new StylusPoint(l, y));
-                    for (int a = 180; a <= 270; a += 5) sp.Add(new StylusPoint(l + rad + rad * Math.Cos(a * Math.PI / 180), t + rad + rad * Math.Sin(a * Math.PI / 180)));
-                    sp.Add(new StylusPoint(l + rad, t));
-                    return new Stroke(sp, da);
-                }
+                var sp = new StylusPointCollection();
+                if (!isRect) { double cx = bounds.Left + bounds.Width / 2, cy = bounds.Top + bounds.Height / 2; for (int i = 0; i <= 360; i += 5) sp.Add(new StylusPoint(cx + (bounds.Width / 2) * Math.Cos(i * Math.PI / 180), cy + (bounds.Height / 2) * Math.Sin(i * Math.PI / 180))); }
+                else { double l = bounds.Left, t = bounds.Top, r = bounds.Right, b = bounds.Bottom, rad = Math.Min(12, Math.Min(bounds.Width / 4, bounds.Height / 4)); for (double x = l + rad; x <= r - rad; x += 5) sp.Add(new StylusPoint(x, t)); for (int a = 270; a <= 360; a += 5) sp.Add(new StylusPoint(r - rad + rad * Math.Cos(a * Math.PI / 180), t + rad + rad * Math.Sin(a * Math.PI / 180))); for (double y = t + rad; y <= b - rad; y += 5) sp.Add(new StylusPoint(r, y)); for (int a = 0; a <= 90; a += 5) sp.Add(new StylusPoint(r - rad + rad * Math.Cos(a * Math.PI / 180), b - rad + rad * Math.Sin(a * Math.PI / 180))); for (double x = r - rad; x >= l + rad; x -= 5) sp.Add(new StylusPoint(x, b)); for (int a = 90; a <= 180; a += 5) sp.Add(new StylusPoint(l + rad + rad * Math.Cos(a * Math.PI / 180), b - rad + rad * Math.Sin(a * Math.PI / 180))); for (double y = b - rad; y >= t + rad; y -= 5) sp.Add(new StylusPoint(l, y)); for (int a = 180; a <= 270; a += 5) sp.Add(new StylusPoint(l + rad + rad * Math.Cos(a * Math.PI / 180), t + rad + rad * Math.Sin(a * Math.PI / 180))); sp.Add(new StylusPoint(l + rad, t)); }
+                return new Stroke(sp, da);
             }
-            else if (len < dEnd * 1.25)
-            {
-                var da = input.DrawingAttributes.Clone(); da.IgnorePressure = true;
-                return new Stroke(new StylusPointCollection { new StylusPoint(start.X, start.Y), new StylusPoint(end.X, end.Y) }, da);
-            }
+            if (len < dEnd * 1.25) { var da = input.DrawingAttributes.Clone(); da.IgnorePressure = true; return new Stroke(new StylusPointCollection { new StylusPoint(start.X, start.Y), new StylusPoint(end.X, end.Y) }, da); }
             return input;
         }
 
@@ -3152,123 +2025,46 @@ namespace TeachingAnnotator
             var pts = s.StylusPoints; if (pts.Count < 18) return false;
             int xRev = 0; bool right = pts[1].X > pts[0].X;
             for (int i = 2; i < pts.Count; i++) { bool nr = pts[i].X > pts[i - 1].X; if (nr != right && Math.Abs(pts[i].X - pts[i - 1].X) > 2.5) { xRev++; right = nr; } }
-            var b = s.GetBounds();
-            return xRev >= 5 && b.Width > 18 && b.Height < b.Width * 1.5;
+            var b = s.GetBounds(); return xRev >= 5 && b.Width > 18 && b.Height < b.Width * 1.5;
         }
 
-        private void MainInkCanvas_SelectionTransforming(object sender, InkCanvasSelectionEditingEventArgs e)
-        {
-            if (_liveStrokesBeforeMove == null) { _liveStrokesBeforeMove = MainInkCanvas.GetSelectedStrokes(); _clonedStrokesBeforeMove = _liveStrokesBeforeMove.Clone(); }
-        }
-
+        private void MainInkCanvas_SelectionTransforming(object sender, InkCanvasSelectionEditingEventArgs e) { if (_liveStrokesBeforeMove == null) { _liveStrokesBeforeMove = MainInkCanvas.GetSelectedStrokes(); _clonedStrokesBeforeMove = _liveStrokesBeforeMove.Clone(); } }
         private void MainInkCanvas_SelectionTransformed(object sender, EventArgs e)
         {
             if (_liveStrokesBeforeMove == null) return;
             var movedClones = _liveStrokesBeforeMove.Clone();
-            _isUndoRedoActive = true;
-            MainInkCanvas.Strokes.Remove(_liveStrokesBeforeMove);
-            MainInkCanvas.Strokes.Add(movedClones);
-            MainInkCanvas.Select(movedClones);
-            _isUndoRedoActive = false;
-
-            _undo.Push(new UndoAction { Added = movedClones, Removed = _clonedStrokesBeforeMove });
-            _redo.Clear(); UpdateUndoRedoButtons();
+            _isUndoRedoActive = true; MainInkCanvas.Strokes.Remove(_liveStrokesBeforeMove); MainInkCanvas.Strokes.Add(movedClones); MainInkCanvas.Select(movedClones); _isUndoRedoActive = false;
+            _undo.Push(new UndoAction { Added = movedClones, Removed = _clonedStrokesBeforeMove }); _redo.Clear(); UpdateUndoRedoButtons();
             _liveStrokesBeforeMove = null; _clonedStrokesBeforeMove = null; TouchModified();
         }
 
         private void UpdateUndoRedoButtons() { if (UndoBtn != null) UndoBtn.IsEnabled = _undo.Count > 0; if (RedoBtn != null) RedoBtn.IsEnabled = _redo.Count > 0; }
         private void UndoBtn_Click(object sender, RoutedEventArgs e) { PerformUndo(); }
         private void RedoBtn_Click(object sender, RoutedEventArgs e) { PerformRedo(); }
-
-        private void PerformUndo()
-        {
-            if (_undo.Count == 0) return;
-            _isUndoRedoActive = true;
-            var a = _undo.Pop();
-            if (a.Added.Count > 0) MainInkCanvas.Strokes.Remove(a.Added);
-            if (a.Removed.Count > 0) MainInkCanvas.Strokes.Add(a.Removed);
-            _redo.Push(a);
-            _isUndoRedoActive = false;
-            UpdateUndoRedoButtons(); EnforceStrokeZOrder(); TouchModified();
-        }
-
-        private void PerformRedo()
-        {
-            if (_redo.Count == 0) return;
-            _isUndoRedoActive = true;
-            var a = _redo.Pop();
-            if (a.Removed.Count > 0) MainInkCanvas.Strokes.Remove(a.Removed);
-            if (a.Added.Count > 0) MainInkCanvas.Strokes.Add(a.Added);
-            _undo.Push(a);
-            _isUndoRedoActive = false;
-            UpdateUndoRedoButtons(); EnforceStrokeZOrder(); TouchModified();
-        }
-
-        private void ClearInk_Click(object sender, RoutedEventArgs e)
-        {
-            FileMenuToggle.IsChecked = false;
-            if (MainInkCanvas.Strokes.Count == 0) return;
-            if (MessageBox.Show("Clear all ink on this page?", "Clear Ink", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
-                MainInkCanvas.Strokes.Clear();
-        }
+        private void PerformUndo() { if (_undo.Count == 0) return; _isUndoRedoActive = true; var a = _undo.Pop(); if (a.Added.Count > 0) MainInkCanvas.Strokes.Remove(a.Added); if (a.Removed.Count > 0) MainInkCanvas.Strokes.Add(a.Removed); _redo.Push(a); _isUndoRedoActive = false; UpdateUndoRedoButtons(); EnforceStrokeZOrder(); TouchModified(); }
+        private void PerformRedo() { if (_redo.Count == 0) return; _isUndoRedoActive = true; var a = _redo.Pop(); if (a.Removed.Count > 0) MainInkCanvas.Strokes.Remove(a.Removed); if (a.Added.Count > 0) MainInkCanvas.Strokes.Add(a.Added); _undo.Push(a); _isUndoRedoActive = false; UpdateUndoRedoButtons(); EnforceStrokeZOrder(); TouchModified(); }
+        private void ClearInk_Click(object sender, RoutedEventArgs e) { FileMenuToggle.IsChecked = false; if (MainInkCanvas.Strokes.Count > 0 && MessageBox.Show("Clear all ink on this page?", "Clear Ink", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes) MainInkCanvas.Strokes.Clear(); }
 
         private void UpdateCursor()
         {
             if (CustomDotCursor == null) return;
             if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown) { CustomDotCursor.Visibility = Visibility.Hidden; return; }
-            double size = SizeSlider.Value;
-            Color c = ((SolidColorBrush)ActiveColorIndicator.Fill).Color;
-
-            if (LaserBtn.IsChecked == true)
-            {
-                CustomDotCursor.StrokeThickness = 2.0;
-                CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(170, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B));
-                CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor);
-                size = Math.Max(8, size + 5);
-            }
-            else if (EraserBtn.IsChecked == true || _isManualErasing)
-            {
-                size = _settings.StrokeEraserEnabled ? 18 : size * 4;
-                CustomDotCursor.StrokeThickness = 1.4;
-                CustomDotCursor.Stroke = new SolidColorBrush(Colors.Gray);
-                CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(85, 255, 255, 255));
-            }
-            else
-            {
-                if (HighlightBtn.IsChecked == true) { size *= 3; c = Color.FromArgb(90, c.R, c.G, c.B); }
-                CustomDotCursor.StrokeThickness = 0;
-                CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(180, c.R, c.G, c.B));
-            }
-            CustomDotCursor.Width = size;
-            CustomDotCursor.Height = size;
+            double size = SizeSlider.Value; Color c = ((SolidColorBrush)ActiveColorIndicator.Fill).Color;
+            if (LaserBtn.IsChecked == true) { CustomDotCursor.StrokeThickness = 2.0; CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(170, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B)); CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor); size = Math.Max(8, size + 5); }
+            else if (EraserBtn.IsChecked == true || _isManualErasing) { size = _settings.StrokeEraserEnabled ? 18 : size * 4; CustomDotCursor.StrokeThickness = 1.4; CustomDotCursor.Stroke = new SolidColorBrush(Colors.Gray); CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(85, 255, 255, 255)); }
+            else { if (HighlightBtn.IsChecked == true) { size *= 3; c = Color.FromArgb(90, c.R, c.G, c.B); } CustomDotCursor.StrokeThickness = 0; CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(180, c.R, c.G, c.B)); }
+            CustomDotCursor.Width = size; CustomDotCursor.Height = size;
         }
 
-        private void UpdateCursorAtPoint(Point p)
-        {
-            if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown) { CustomDotCursor.Visibility = Visibility.Hidden; return; }
-            CustomDotCursor.Visibility = Visibility.Visible;
-            Canvas.SetLeft(CustomDotCursor, p.X - CustomDotCursor.Width / 2);
-            Canvas.SetTop(CustomDotCursor, p.Y - CustomDotCursor.Height / 2);
-        }
-
-        private void MainInkCanvas_MouseMove(object sender, MouseEventArgs e)
-        {
-            _lastLaserActivityUtc = DateTime.UtcNow;
-            UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
-        }
+        private void UpdateCursorAtPoint(Point p) { if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown) { CustomDotCursor.Visibility = Visibility.Hidden; return; } CustomDotCursor.Visibility = Visibility.Visible; Canvas.SetLeft(CustomDotCursor, p.X - CustomDotCursor.Width / 2); Canvas.SetTop(CustomDotCursor, p.Y - CustomDotCursor.Height / 2); }
+        private void MainInkCanvas_MouseMove(object sender, MouseEventArgs e) { _lastLaserActivityUtc = DateTime.UtcNow; UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
         private void MainInkCanvas_MouseLeave(object sender, MouseEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
         private void MainInkCanvas_MouseEnter(object sender, MouseEventArgs e) { if (SelectBtn.IsChecked != true && PointerBtn.IsChecked != true && !_spaceDown) CustomDotCursor.Visibility = Visibility.Visible; }
 
-        private void UpdateZoomUI()
-        {
-            string txt = Math.Round(_zoom * 100) + "%";
-            if (ZoomPercentInput != null) ZoomPercentInput.Text = txt;
-        }
-
+        private void UpdateZoomUI() { if (ZoomPercentInput != null) ZoomPercentInput.Text = Math.Round(_zoom * 100) + "%"; }
         private void PerformZoom(double delta, Point? mousePos = null)
         {
-            double oldZoom = _zoom, newZoom = Math.Clamp(_zoom + delta, 0.25, 8.0);
-            if (Math.Abs(newZoom - oldZoom) < 0.001) return;
+            double oldZoom = _zoom, newZoom = Math.Clamp(_zoom + delta, 0.25, 8.0); if (Math.Abs(newZoom - oldZoom) < 0.001) return;
             Point target = mousePos ?? new Point(MainScroll.ViewportWidth / 2.0, MainScroll.ViewportHeight / 2.0);
             double ux = (MainScroll.HorizontalOffset + target.X) / oldZoom, uy = (MainScroll.VerticalOffset + target.Y) / oldZoom;
             _zoom = newZoom; ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom; UpdateZoomUI(); Workspace.UpdateLayout();
@@ -3276,103 +2072,33 @@ namespace TeachingAnnotator
             if (_activePage != null && _activePage.Kind == "Pdf") { _pdfQualityTimer.Stop(); _pdfQualityTimer.Start(); }
         }
 
-        private void FitZoom_Click(object sender, RoutedEventArgs e)
-        {
-            IslandExpandToggle.IsChecked = false;
-            if (MainScroll == null || Workspace.Width <= 0 || Workspace.Height <= 0) return;
-            MainScroll.UpdateLayout();
-            if (MainScroll.ViewportWidth <= 40 || MainScroll.ViewportHeight <= 40) return;
-            double zW = (MainScroll.ViewportWidth - 48) / Workspace.Width, zH = (MainScroll.ViewportHeight - 48) / Workspace.Height;
-            PerformZoom(Math.Clamp(Math.Min(zW, zH), 0.25, 2.5) - _zoom);
-            MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0);
-        }
-
+        private void FitZoom_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; if (MainScroll == null || Workspace.Width <= 0 || Workspace.Height <= 0) return; MainScroll.UpdateLayout(); if (MainScroll.ViewportWidth <= 40 || MainScroll.ViewportHeight <= 40) return; PerformZoom(Math.Clamp(Math.Min((MainScroll.ViewportWidth - 48) / Workspace.Width, (MainScroll.ViewportHeight - 48) / Workspace.Height), 0.25, 2.5) - _zoom); MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); }
         private void ResetZoom100_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; PerformZoom(1.0 - _zoom); }
-
-        private void ZoomPercentInput_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                if (double.TryParse(ZoomPercentInput.Text.Replace("%", "").Trim(), out double pct)) PerformZoom((Math.Clamp(pct, 25.0, 800.0) / 100.0) - _zoom);
-                else UpdateZoomUI();
-                e.Handled = true; Workspace.Focus();
-            }
-        }
+        private void ZoomPercentInput_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { if (double.TryParse(ZoomPercentInput.Text.Replace("%", "").Trim(), out double pct)) PerformZoom((Math.Clamp(pct, 25.0, 800.0) / 100.0) - _zoom); else UpdateZoomUI(); e.Handled = true; Workspace.Focus(); } }
         private void ZoomPercentInput_LostFocus(object sender, RoutedEventArgs e) { UpdateZoomUI(); }
-        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            if (_activePage != null && _activePage.PageSizePreset == 10 && _activePage.Kind == "Blank" && _activePage.CustomPageWidth == 0)
-                RefreshBounds();
-            else
-                UpdateCanvasCentering();
-        }
-
-        private void UpdateCanvasCentering()
-        {
-            if (Workspace == null || MainScroll == null) return;
-            double cw = Workspace.Width * _zoom, ch = Workspace.Height * _zoom;
-            double hm = (!double.IsNaN(cw) && MainScroll.ViewportWidth > cw) ? (MainScroll.ViewportWidth - cw) / 2.0 : 20;
-            double vm = (!double.IsNaN(ch) && MainScroll.ViewportHeight > ch) ? (MainScroll.ViewportHeight - ch) / 2.0 : 20;
-            var t = new Thickness(hm, vm, 20, 20);
-            if (Workspace.Margin != t) Workspace.Margin = t;
-        }
-
+        private void MainScroll_SizeChanged(object sender, SizeChangedEventArgs e) { if (_activePage != null && _activePage.PageSizePreset == 10 && _activePage.Kind == "Blank" && _activePage.CustomPageWidth == 0) RefreshBounds(); else UpdateCanvasCentering(); }
+        private void UpdateCanvasCentering() { if (Workspace == null || MainScroll == null) return; double cw = Workspace.Width * _zoom, ch = Workspace.Height * _zoom; var t = new Thickness((!double.IsNaN(cw) && MainScroll.ViewportWidth > cw) ? (MainScroll.ViewportWidth - cw) / 2.0 : 20, (!double.IsNaN(ch) && MainScroll.ViewportHeight > ch) ? (MainScroll.ViewportHeight - ch) / 2.0 : 20, 20, 20); if (Workspace.Margin != t) Workspace.Margin = t; }
         private void ZoomOut_Click(object sender, RoutedEventArgs e) { PerformZoom(-0.20); }
         private void ZoomIn_Click(object sender, RoutedEventArgs e) { PerformZoom(0.20); }
 
-    
-
-private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
-        {
-            e.Handled = true;
-            if (Keyboard.Modifiers == ModifierKeys.Control) PerformZoom(e.Delta > 0 ? 0.15 : -0.15, e.GetPosition(MainScroll));
-            else if (Keyboard.Modifiers == ModifierKeys.Shift) MainScroll.ScrollToHorizontalOffset(MainScroll.HorizontalOffset - e.Delta * 0.5);
-            else MainScroll.ScrollToVerticalOffset(MainScroll.VerticalOffset - e.Delta * 0.5);
-        }
-
-        private void MainScroll_PreviewMouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.MiddleButton == MouseButtonState.Pressed || (_spaceDown && e.LeftButton == MouseButtonState.Pressed)) { StartPanning(e); e.Handled = true; }
-        }
-
-        private void MainScroll_PreviewMouseMove(object sender, MouseEventArgs e)
-        {
-            if (_isPanning) { Point cur = e.GetPosition(this); MainScroll.ScrollToHorizontalOffset(_panScrollX - (cur.X - _panStart.X)); MainScroll.ScrollToVerticalOffset(_panScrollY - (cur.Y - _panStart.Y)); e.Handled = true; }
-        }
-
-        private void MainScroll_PreviewMouseUp(object sender, MouseButtonEventArgs e)
-        {
-            if (_isPanning && (e.MiddleButton == MouseButtonState.Released || e.LeftButton == MouseButtonState.Released)) { StopPanning(); e.Handled = true; }
-        }
-
+        private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e) { e.Handled = true; if (Keyboard.Modifiers == ModifierKeys.Control) PerformZoom(e.Delta > 0 ? 0.15 : -0.15, e.GetPosition(MainScroll)); else if (Keyboard.Modifiers == ModifierKeys.Shift) MainScroll.ScrollToHorizontalOffset(MainScroll.HorizontalOffset - e.Delta * 0.5); else MainScroll.ScrollToVerticalOffset(MainScroll.VerticalOffset - e.Delta * 0.5); }
+        private void MainScroll_PreviewMouseDown(object sender, MouseButtonEventArgs e) { if (e.MiddleButton == MouseButtonState.Pressed || (_spaceDown && e.LeftButton == MouseButtonState.Pressed)) { StartPanning(e); e.Handled = true; } }
+        private void MainScroll_PreviewMouseMove(object sender, MouseEventArgs e) { if (_isPanning) { Point cur = e.GetPosition(this); MainScroll.ScrollToHorizontalOffset(_panScrollX - (cur.X - _panStart.X)); MainScroll.ScrollToVerticalOffset(_panScrollY - (cur.Y - _panStart.Y)); e.Handled = true; } }
+        private void MainScroll_PreviewMouseUp(object sender, MouseButtonEventArgs e) { if (_isPanning && (e.MiddleButton == MouseButtonState.Released || e.LeftButton == MouseButtonState.Released)) { StopPanning(); e.Handled = true; } }
         private void MainScroll_LostMouseCapture(object sender, MouseEventArgs e) { if (_isPanning) StopPanning(); }
 
         private async void ImportPdf_Click(object sender, RoutedEventArgs e)
         {
             FileMenuToggle.IsChecked = false;
-            var dlg = new OpenFileDialog { Filter = "PDF Files (*.pdf)|*.pdf" };
-            if (dlg.ShowDialog() != true) return;
+            var dlg = new OpenFileDialog { Filter = "PDF Files (*.pdf)|*.pdf" }; if (dlg.ShowDialog() != true) return;
             try
             {
-                string dName = "pdf_" + Guid.NewGuid().ToString("N") + ".pdf";
-                string dest = System.IO.Path.Combine(_root, dName);
+                string dName = "pdf_" + Guid.NewGuid().ToString("N") + ".pdf", dest = System.IO.Path.Combine(_root, dName);
                 File.Copy(dlg.FileName, dest, true);
-                var file = await StorageFile.GetFileFromPathAsync(dest);
-                var doc = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(file);
-                _pdfCache[dest] = doc;
-                int insertAt = _activeSection.Pages.IndexOf(_activePage) + 1;
-                NotePage firstAdded = null;
-                for (uint i = 0; i < doc.PageCount; i++)
-                {
-                    using (var pg = doc.GetPage(i))
-                    {
-                        var np = new NotePage { Kind = "Pdf", PdfFileName = dName, PdfPageIndex = (int)i, PdfWidth = pg.Size.Width, PdfHeight = pg.Size.Height };
-                        _activeSection.Pages.Insert(insertAt++, np);
-                        if (firstAdded == null) firstAdded = np;
-                    }
-                }
-                TouchModified(); RenderThumbs();
-                if (firstAdded != null) SwitchPage(firstAdded);
+                var doc = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(await StorageFile.GetFileFromPathAsync(dest)); _pdfCache[dest] = doc;
+                int insertAt = _activeSection.Pages.IndexOf(_activePage) + 1; NotePage firstAdded = null;
+                for (uint i = 0; i < doc.PageCount; i++) { using (var pg = doc.GetPage(i)) { var np = new NotePage { Kind = "Pdf", PdfFileName = dName, PdfPageIndex = (int)i, PdfWidth = pg.Size.Width, PdfHeight = pg.Size.Height }; _activeSection.Pages.Insert(insertAt++, np); if (firstAdded == null) firstAdded = np; } }
+                TouchModified(); RenderThumbs(); if (firstAdded != null) SwitchPage(firstAdded);
                 ShowIslandPulse($"Imported {doc.PageCount} PDF pages", SafeColor("#60827D", Colors.Teal));
             }
             catch (Exception ex) { MessageBox.Show("PDF Import failed: " + ex.Message); }
@@ -3381,63 +2107,33 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         private void ImportImage_Click(object sender, RoutedEventArgs e)
         {
             FileMenuToggle.IsChecked = false;
-            var dlg = new OpenFileDialog { Filter = "Image Files (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp" };
-            if (dlg.ShowDialog() != true) return;
+            var dlg = new OpenFileDialog { Filter = "Image Files (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp" }; if (dlg.ShowDialog() != true) return;
             try
             {
-                string dName = "img_" + Guid.NewGuid().ToString("N") + System.IO.Path.GetExtension(dlg.FileName);
-                string dest = System.IO.Path.Combine(_root, dName);
-                File.Copy(dlg.FileName, dest, true);
-                double w = 1123, h = 794;
-                using (var stream = new FileStream(dest, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.None);
-                    if (decoder.Frames.Count > 0) { w = decoder.Frames[0].PixelWidth; h = decoder.Frames[0].PixelHeight; }
-                }
-                int insertAt = _activeSection.Pages.IndexOf(_activePage) + 1;
-                var np = new NotePage { Kind = "Image", ImageFileName = dName, ImageWidth = w, ImageHeight = h };
-                _activeSection.Pages.Insert(insertAt, np);
-                TouchModified(); RenderThumbs(); SwitchPage(np);
+                string dName = "img_" + Guid.NewGuid().ToString("N") + System.IO.Path.GetExtension(dlg.FileName), dest = System.IO.Path.Combine(_root, dName);
+                File.Copy(dlg.FileName, dest, true); double w = 1123, h = 794;
+                using (var stream = new FileStream(dest, FileMode.Open, FileAccess.Read, FileShare.Read)) { var dec = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.None); if (dec.Frames.Count > 0) { w = dec.Frames[0].PixelWidth; h = dec.Frames[0].PixelHeight; } }
+                int insertAt = _activeSection.Pages.IndexOf(_activePage) + 1; var np = new NotePage { Kind = "Image", ImageFileName = dName, ImageWidth = w, ImageHeight = h };
+                _activeSection.Pages.Insert(insertAt, np); TouchModified(); RenderThumbs(); SwitchPage(np);
             }
             catch (Exception ex) { MessageBox.Show("Image import failed: " + ex.Message); }
         }
 
-        private void RemoveBackground_Click(object sender, RoutedEventArgs e)
-        {
-            FileMenuToggle.IsChecked = false;
-            if (_activePage == null) return;
-            string oldPdf = _activePage.PdfFileName, oldImg = _activePage.ImageFileName;
-            _activePage.Kind = "Blank"; _activePage.PdfFileName = null; _activePage.ImageFileName = null;
-            CleanupOrphanedAsset(oldPdf); CleanupOrphanedAsset(oldImg);
-            _thumbCache.Remove(_activePage.Id);
-            SwitchPage(_activePage); TouchModified();
-        }
-
-        private void Export_Click(object sender, RoutedEventArgs e)
-        {
-            FileMenuToggle.IsChecked = false;
-            IslandExpandToggle.IsChecked = false;
-            ExportOverlay.Visibility = Visibility.Visible; ExportOverlay.Opacity = 0;
-            ExportOverlay.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
-        }
+        private void RemoveBackground_Click(object sender, RoutedEventArgs e) { FileMenuToggle.IsChecked = false; if (_activePage == null) return; string oldPdf = _activePage.PdfFileName, oldImg = _activePage.ImageFileName; _activePage.Kind = "Blank"; _activePage.PdfFileName = null; _activePage.ImageFileName = null; CleanupOrphanedAsset(oldPdf); CleanupOrphanedAsset(oldImg); _thumbCache.Remove(_activePage.Id); SwitchPage(_activePage); TouchModified(); }
+        private void Export_Click(object sender, RoutedEventArgs e) { FileMenuToggle.IsChecked = false; IslandExpandToggle.IsChecked = false; ExportOverlay.Visibility = Visibility.Visible; ExportOverlay.Opacity = 0; ExportOverlay.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150))); }
         private void ExportCancel_Click(object sender, RoutedEventArgs e) { ExportOverlay.Visibility = Visibility.Collapsed; }
 
         private void ExportConfirm_Click(object sender, RoutedEventArgs e)
         {
             ExportOverlay.Visibility = Visibility.Collapsed;
-            int exportMode = ExportBothRadio.IsChecked == true ? 0 : (ExportBgRadio.IsChecked == true ? 1 : 2);
-            SaveActivePageStrokes();
-            string safeNb = string.Join("_", _activeNotebook.Title.Split(System.IO.Path.GetInvalidFileNameChars()));
-            string safeSec = string.Join("_", _activeSection.Title.Split(System.IO.Path.GetInvalidFileNameChars()));
-            var dlg = new SaveFileDialog { Filter = "PDF (*.pdf)|*.pdf", FileName = $"{safeNb} - {safeSec}.pdf" };
-            if (dlg.ShowDialog() != true) return;
+            int exportMode = ExportBothRadio.IsChecked == true ? 0 : (ExportBgRadio.IsChecked == true ? 1 : 2); SaveActivePageStrokes();
+            string safeNb = string.Join("_", _activeNotebook.Title.Split(System.IO.Path.GetInvalidFileNameChars())), safeSec = string.Join("_", _activeSection.Title.Split(System.IO.Path.GetInvalidFileNameChars()));
+            var dlg = new SaveFileDialog { Filter = "PDF (*.pdf)|*.pdf", FileName = $"{safeNb} - {safeSec}.pdf" }; if (dlg.ShowDialog() != true) return;
 
             var srcCache = new Dictionary<string, PdfSharp.Pdf.PdfDocument>();
             try
             {
-                using var output = new PdfSharp.Pdf.PdfDocument();
-                bool optimize = OptimizeExportToggle.IsChecked == true;
-
+                using var output = new PdfSharp.Pdf.PdfDocument(); bool optimize = OptimizeExportToggle.IsChecked == true;
                 foreach (var page in _activeSection.Pages)
                 {
                     StrokeCollection strokes = (page == _activePage) ? MainInkCanvas.Strokes.Clone() : LoadStrokes(_activeNotebook, page);
@@ -3446,45 +2142,29 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
                         string abs = System.IO.Path.Combine(_root, page.PdfFileName);
                         if (!srcCache.TryGetValue(abs, out var src)) { src = PdfReader.Open(abs, PdfDocumentOpenMode.Import); srcCache[abs] = src; }
                         var srcPage = src.Pages[page.PdfPageIndex];
-
-                        if (exportMode == 2)
-                        {
-                            var outPage = output.AddPage();
-                            outPage.Width = srcPage.Width; outPage.Height = srcPage.Height;
-                            if (strokes.Count > 0) { using var gfx = XGraphics.FromPdfPage(outPage); DrawStrokes(gfx, strokes, outPage.Width.Point / (page.PdfWidth > 0 ? page.PdfWidth : outPage.Width.Point), outPage.Height.Point / (page.PdfHeight > 0 ? page.PdfHeight : outPage.Height.Point), optimize); }
-                        }
-                        else
-                        {
-                            var outPage = output.AddPage(srcPage);
-                            if (exportMode != 1 && strokes.Count > 0) { using var gfx = XGraphics.FromPdfPage(outPage, XGraphicsPdfPageOptions.Append); DrawStrokes(gfx, strokes, outPage.Width.Point / (page.PdfWidth > 0 ? page.PdfWidth : outPage.Width.Point), outPage.Height.Point / (page.PdfHeight > 0 ? page.PdfHeight : outPage.Height.Point), optimize); }
-                        }
+                        if (exportMode == 2) { var outPage = output.AddPage(); outPage.Width = srcPage.Width; outPage.Height = srcPage.Height; if (strokes.Count > 0) { using var gfx = XGraphics.FromPdfPage(outPage); DrawStrokes(gfx, strokes, outPage.Width.Point / (page.PdfWidth > 0 ? page.PdfWidth : outPage.Width.Point), outPage.Height.Point / (page.PdfHeight > 0 ? page.PdfHeight : outPage.Height.Point), optimize); } }
+                        else { var outPage = output.AddPage(srcPage); if (exportMode != 1 && strokes.Count > 0) { using var gfx = XGraphics.FromPdfPage(outPage, XGraphicsPdfPageOptions.Append); DrawStrokes(gfx, strokes, outPage.Width.Point / (page.PdfWidth > 0 ? page.PdfWidth : outPage.Width.Point), outPage.Height.Point / (page.PdfHeight > 0 ? page.PdfHeight : outPage.Height.Point), optimize); } }
                     }
                     else if (page.Kind == "Image" && !string.IsNullOrEmpty(page.ImageFileName))
                     {
                         double w = page.ImageWidth > 0 ? page.ImageWidth : 1123, h = page.ImageHeight > 0 ? page.ImageHeight : 794;
                         var outPage = output.AddPage(); outPage.Width = XUnit.FromPresentation(w); outPage.Height = XUnit.FromPresentation(h);
                         using var gfx = XGraphics.FromPdfPage(outPage); gfx.ScaleTransform(72.0 / 96.0, 72.0 / 96.0);
-                        if (exportMode != 2) { try { string abs = System.IO.Path.Combine(_root, page.ImageFileName); using (var xImg = XImage.FromFile(abs)) { gfx.DrawImage(xImg, 0, 0, w, h); } } catch { } }
+                        if (exportMode != 2) { try { using (var xImg = XImage.FromFile(System.IO.Path.Combine(_root, page.ImageFileName))) { gfx.DrawImage(xImg, 0, 0, w, h); } } catch { } }
                         if (exportMode != 1 && strokes.Count > 0) DrawStrokes(gfx, strokes, 1.0, 1.0, optimize);
                     }
                     else
                     {
-                        GetPageDimensions(page.PageSizePreset, out double w, out double h);
-                        if (page.CustomPageWidth > 0) w = page.CustomPageWidth;
-                        if (page.CustomPageHeight > 0) h = page.CustomPageHeight;
-
+                        GetPageDimensions(page.PageSizePreset, out double w, out double h); if (page.CustomPageWidth > 0) w = page.CustomPageWidth; if (page.CustomPageHeight > 0) h = page.CustomPageHeight;
                         var outPage = output.AddPage(); outPage.Width = XUnit.FromPresentation(w); outPage.Height = XUnit.FromPresentation(h);
                         using var gfx = XGraphics.FromPdfPage(outPage); gfx.ScaleTransform(72.0 / 96.0, 72.0 / 96.0);
-
                         if (exportMode != 2)
                         {
                             Color bgc = SafeColor(page.BgColor, SafeColor("#EDE5DC", Colors.White));
                             gfx.DrawRectangle(new XSolidBrush(XColor.FromArgb(255, bgc.R, bgc.G, bgc.B)), 0, 0, w, h);
-                            bool isLight = IsColorLight(bgc);
-                            double gap = page.GridGap >= 8 ? page.GridGap : 40.0;
+                            bool isLight = IsColorLight(bgc); double gap = page.GridGap >= 8 ? page.GridGap : 40.0;
                             var minorPen = new XPen(isLight ? XColor.FromArgb(14, 20, 18, 16) : XColor.FromArgb(10, 255, 255, 255), 0.5);
                             var majorPen = new XPen(isLight ? XColor.FromArgb(28, 20, 18, 16) : XColor.FromArgb(20, 255, 255, 255), 0.85);
-
                             if (page.GridPattern == 1) for (double y = gap * 0.5; y < h; y += gap) gfx.DrawLine(majorPen, 0, y, w, y);
                             else if (page.GridPattern == 2) { double ng = Math.Max(6.0, gap * 0.6); for (double y = ng * 0.5; y < h; y += ng) gfx.DrawLine(majorPen, 0, y, w, y); }
                             else if (page.GridPattern == 3) { for (double x = gap; x < w; x += gap) gfx.DrawLine(majorPen, x, 0, x, h); for (double y = gap; y < h; y += gap) gfx.DrawLine(majorPen, 0, y, w, y); }
@@ -3498,10 +2178,8 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
                         if (exportMode != 1 && strokes.Count > 0) DrawStrokes(gfx, strokes, 1.0, 1.0, optimize);
                     }
                 }
-
                 if (optimize) { output.Options.FlateEncodeMode = PdfFlateEncodeMode.BestCompression; output.Options.NoCompression = false; }
-                output.Save(dlg.FileName);
-                ShowIslandPulse("Exported PDF", SafeColor("#8AB17D", Colors.LightGreen));
+                output.Save(dlg.FileName); ShowIslandPulse("Exported PDF", SafeColor("#8AB17D", Colors.LightGreen));
                 MessageBox.Show("Exported successfully!", "Export Complete", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex) { MessageBox.Show("Export failed: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
@@ -3512,28 +2190,13 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             foreach (Stroke stroke in strokes)
             {
-                var col = stroke.DrawingAttributes.Color;
-                double thick = stroke.DrawingAttributes.Width * sx;
-                var rawPts = stroke.StylusPoints;
-                if (rawPts.Count <= 1) continue;
-
+                var col = stroke.DrawingAttributes.Color; double thick = stroke.DrawingAttributes.Width * sx; var rawPts = stroke.StylusPoints; if (rawPts.Count <= 1) continue;
                 var pts = new List<StylusPoint> { rawPts[0] };
-                for (int j = 1; j < rawPts.Count - 1; j++)
-                {
-                    if (optimize)
-                    {
-                        double dx = rawPts[j].X - pts[pts.Count - 1].X, dy = rawPts[j].Y - pts[pts.Count - 1].Y;
-                        if (Math.Sqrt(dx * dx + dy * dy) < 1.3) continue;
-                    }
-                    pts.Add(rawPts[j]);
-                }
-                pts.Add(rawPts[rawPts.Count - 1]);
-                if (pts.Count <= 1) continue;
-
+                for (int j = 1; j < rawPts.Count - 1; j++) { if (optimize) { double dx = rawPts[j].X - pts[pts.Count - 1].X, dy = rawPts[j].Y - pts[pts.Count - 1].Y; if (Math.Sqrt(dx * dx + dy * dy) < 1.3) continue; } pts.Add(rawPts[j]); }
+                pts.Add(rawPts[rawPts.Count - 1]); if (pts.Count <= 1) continue;
                 if (stroke.DrawingAttributes.IsHighlighter || stroke.DrawingAttributes.IgnorePressure)
                 {
-                    int alpha = stroke.DrawingAttributes.IsHighlighter ? Math.Max(45, (int)(col.A * 0.65)) : col.A;
-                    XColor color = XColor.FromArgb(alpha, col.R, col.G, col.B);
+                    XColor color = XColor.FromArgb(stroke.DrawingAttributes.IsHighlighter ? Math.Max(45, (int)(col.A * 0.65)) : col.A, col.R, col.G, col.B);
                     XGraphicsPath path = new XGraphicsPath(); path.StartFigure();
                     for (int j = 0; j < pts.Count - 1; j++) path.AddLine(pts[j].X * sx, pts[j].Y * sy, pts[j + 1].X * sx, pts[j + 1].Y * sy);
                     gfx.DrawPath(new XPen(color, Math.Max(0.25, thick)) { LineJoin = XLineJoin.Round, LineCap = XLineCap.Round }, path);
@@ -3541,87 +2204,27 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
                 else
                 {
                     XColor color = XColor.FromArgb(col.A, col.R, col.G, col.B);
-                    for (int j = 0; j < pts.Count - 1; j++)
-                    {
-                        var p1 = pts[j]; var p2 = pts[j + 1];
-                        gfx.DrawLine(new XPen(color, Math.Max(0.25, thick * Math.Max(0.25, p1.PressureFactor * 2.0))) { LineCap = XLineCap.Round }, p1.X * sx, p1.Y * sy, p2.X * sx, p2.Y * sy);
-                    }
+                    for (int j = 0; j < pts.Count - 1; j++) { var p1 = pts[j]; var p2 = pts[j + 1]; gfx.DrawLine(new XPen(color, Math.Max(0.25, thick * Math.Max(0.25, p1.PressureFactor * 2.0))) { LineCap = XLineCap.Round }, p1.X * sx, p1.Y * sy, p2.X * sx, p2.Y * sy); }
                 }
             }
         }
 
-        private void ShowRename(string title, string current, Action<string> cb)
-        {
-            _renameCallback = cb;
-            RenameTitle.Text = title;
-            RenameInput.Text = current;
-            RenameOverlay.Visibility = Visibility.Visible;
-            RenameOverlay.Opacity = 0;
-            RenameOverlay.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
-            RenameInput.Focus();
-            RenameInput.SelectAll();
-        }
-
-        private void RenameOk_Click(object sender, RoutedEventArgs e)
-        {
-            RenameOverlay.Visibility = Visibility.Collapsed;
-            _renameCallback?.Invoke(RenameInput.Text);
-        }
-
-        private void RenameCancel_Click(object sender, RoutedEventArgs e)
-        {
-            RenameOverlay.Visibility = Visibility.Collapsed;
-        }
-
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            PersistAll();
-        }
-
-        private void Window_KeyUp(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Space && _spaceDown)
-            {
-                _spaceDown = false;
-                if (_isPanning) StopPanning();
-                else ApplyPenAttributes();
-            }
-        }
+        private void ShowRename(string title, string current, Action<string> cb) { _renameCallback = cb; RenameTitle.Text = title; RenameInput.Text = current; RenameOverlay.Visibility = Visibility.Visible; RenameOverlay.Opacity = 0; RenameOverlay.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150))); RenameInput.Focus(); RenameInput.SelectAll(); }
+        private void RenameOk_Click(object sender, RoutedEventArgs e) { RenameOverlay.Visibility = Visibility.Collapsed; _renameCallback?.Invoke(RenameInput.Text); }
+        private void RenameCancel_Click(object sender, RoutedEventArgs e) { RenameOverlay.Visibility = Visibility.Collapsed; }
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e) { PersistAll(); }
+        private void Window_KeyUp(object sender, KeyEventArgs e) { if (e.Key == Key.Space && _spaceDown) { _spaceDown = false; if (_isPanning) StopPanning(); else ApplyPenAttributes(); } }
 
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (NotebookView.Visibility != Visibility.Visible) return;
-            if (RenameOverlay.Visibility == Visibility.Visible)
-            {
-                if (e.Key == Key.Enter) { RenameOk_Click(null, null); e.Handled = true; }
-                else if (e.Key == Key.Escape) { RenameCancel_Click(null, null); e.Handled = true; }
-                return;
-            }
+            if (RenameOverlay.Visibility == Visibility.Visible) { if (e.Key == Key.Enter) { RenameOk_Click(null, null); e.Handled = true; } else if (e.Key == Key.Escape) { RenameCancel_Click(null, null); e.Handled = true; } return; }
             if (Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase) return;
 
             if (e.Key == Key.Escape && (ColorPopup.IsOpen || FileMenuPopup.IsOpen || CanvasMenuPopup.IsOpen || SettingsMenuPopup.IsOpen || DynamicIslandPopup.IsOpen))
-            {
-                ColorPopup.IsOpen = false;
-                FileMenuToggle.IsChecked = false;
-                CanvasMenuToggle.IsChecked = false;
-                SettingsMenuToggle.IsChecked = false;
-                IslandExpandToggle.IsChecked = false;
-                e.Handled = true;
-                return;
-            }
+            { ColorPopup.IsOpen = false; FileMenuToggle.IsChecked = false; CanvasMenuToggle.IsChecked = false; SettingsMenuToggle.IsChecked = false; IslandExpandToggle.IsChecked = false; e.Handled = true; return; }
 
-            if (e.Key == Key.Space && !_spaceDown)
-            {
-                _spaceDown = true;
-                if (MainInkCanvas != null)
-                {
-                    MainInkCanvas.EditingMode = InkCanvasEditingMode.None;
-                    MainInkCanvas.Cursor = Cursors.ScrollAll;
-                }
-                UpdateCursor();
-                e.Handled = true;
-                return;
-            }
+            if (e.Key == Key.Space && !_spaceDown) { _spaceDown = true; if (MainInkCanvas != null) { MainInkCanvas.EditingMode = InkCanvasEditingMode.None; MainInkCanvas.Cursor = Cursors.ScrollAll; } UpdateCursor(); e.Handled = true; return; }
 
             if (Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
             {
@@ -3634,21 +2237,7 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
             {
                 if (e.Key >= Key.D1 && e.Key <= Key.D9) { int idx = e.Key - Key.D1; if (idx < _proInks.Length) SetInkColor(_proInks[idx].Hex); e.Handled = true; return; }
                 if (e.Key == Key.D0 && _proInks.Length > 9) { SetInkColor(_proInks[9].Hex); e.Handled = true; return; }
-
-                if (e.Key == Key.A)
-                {
-                    e.Handled = true;
-                    SelectBtn.IsChecked = true;
-                    MainInkCanvas.IsHitTestVisible = true;
-                    LaserInkCanvas.IsHitTestVisible = false;
-                    MainInkCanvas.EditingMode = InkCanvasEditingMode.Select;
-                    MainInkCanvas.UpdateLayout();
-                    if (MainInkCanvas.Strokes.Count > 0) MainInkCanvas.Select(MainInkCanvas.Strokes);
-                    MainInkCanvas.Focus();
-                    ShowIslandPulse($"Selected {MainInkCanvas.Strokes.Count} strokes", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color);
-                    return;
-                }
-
+                if (e.Key == Key.A) { e.Handled = true; SelectBtn.IsChecked = true; MainInkCanvas.IsHitTestVisible = true; LaserInkCanvas.IsHitTestVisible = false; MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.UpdateLayout(); if (MainInkCanvas.Strokes.Count > 0) MainInkCanvas.Select(MainInkCanvas.Strokes); MainInkCanvas.Focus(); ShowIslandPulse($"Selected {MainInkCanvas.Strokes.Count} strokes", ((SolidColorBrush)Resources["ThemeAccentBrush"]).Color); return; }
                 if (e.Key == Key.I) { ImportPdf_Click(null, null); e.Handled = true; return; }
                 if (e.Key == Key.E) { Export_Click(null, null); e.Handled = true; return; }
                 if (e.Key == Key.Z) { PerformUndo(); e.Handled = true; return; }
@@ -3657,22 +2246,7 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
                 if (e.Key == Key.X) { var s = MainInkCanvas.GetSelectedStrokes(); if (s.Count > 0) { _copied = s.Clone(); MainInkCanvas.Strokes.Remove(s); } e.Handled = true; return; }
                 if (e.Key == Key.C) { var s = MainInkCanvas.GetSelectedStrokes(); if (s.Count > 0) _copied = s.Clone(); e.Handled = true; return; }
                 if (e.Key == Key.V) { PasteStrokes(); e.Handled = true; return; }
-                if (e.Key == Key.D)
-                {
-                    var s = MainInkCanvas.GetSelectedStrokes();
-                    if (s.Count > 0)
-                    {
-                        var d = s.Clone();
-                        var m = new Matrix(); m.Translate(24, 24); d.Transform(m, false);
-                        MainInkCanvas.Strokes.Add(d);
-                        SelectBtn.IsChecked = true;
-                        MainInkCanvas.EditingMode = InkCanvasEditingMode.Select;
-                        MainInkCanvas.UpdateLayout();
-                        MainInkCanvas.Select(d);
-                    }
-                    e.Handled = true;
-                    return;
-                }
+                if (e.Key == Key.D) { var s = MainInkCanvas.GetSelectedStrokes(); if (s.Count > 0) { var d = s.Clone(); var m = new Matrix(); m.Translate(24, 24); d.Transform(m, false); MainInkCanvas.Strokes.Add(d); SelectBtn.IsChecked = true; MainInkCanvas.EditingMode = InkCanvasEditingMode.Select; MainInkCanvas.UpdateLayout(); MainInkCanvas.Select(d); } e.Handled = true; return; }
                 if (e.Key == Key.Right) { NextPage_Click(null, null); e.Handled = true; return; }
                 if (e.Key == Key.Left) { PrevPage_Click(null, null); e.Handled = true; return; }
             }
@@ -3681,7 +2255,6 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
             if (e.Key == Key.H) { ToggleZen_Click(null, null); e.Handled = true; return; }
             if (e.Key == Key.F) { FitZoom_Click(null, null); e.Handled = true; return; }
             if (e.Key == Key.R) { ResetZoom100_Click(null, null); e.Handled = true; return; }
-
             if (e.Key == Key.PageUp) { ShiftActivePageSelection(-1); e.Handled = true; return; }
             if (e.Key == Key.PageDown) { ShiftActivePageSelection(1); e.Handled = true; return; }
             if (e.Key == Key.Left) { MainScroll.ScrollToHorizontalOffset(MainScroll.HorizontalOffset - 60); e.Handled = true; return; }
@@ -3700,26 +2273,13 @@ private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         private void PasteStrokes()
         {
             if (_copied == null || _copied.Count == 0) return;
-            var ns = _copied.Clone();
-            var b = ns.GetBounds();
-            if (b.IsEmpty) return;
-
+            var ns = _copied.Clone(); var b = ns.GetBounds(); if (b.IsEmpty) return;
             Point m = Mouse.GetPosition(MainInkCanvas);
             if (m.X < 0 || m.Y < 0 || m.X > MainInkCanvas.Width || m.Y > MainInkCanvas.Height)
                 m = new Point((MainScroll.HorizontalOffset + MainScroll.ViewportWidth / 2.0) / _zoom, (MainScroll.VerticalOffset + MainScroll.ViewportHeight / 2.0) / _zoom);
-
-            var mat = new Matrix();
-            mat.Translate(m.X - (b.Left + b.Width / 2), m.Y - (b.Top + b.Height / 2));
-            ns.Transform(mat, false);
-
-            SelectBtn.IsChecked = true;
-            MainInkCanvas.IsHitTestVisible = true;
-            LaserInkCanvas.IsHitTestVisible = false;
-            MainInkCanvas.EditingMode = InkCanvasEditingMode.Select;
-            MainInkCanvas.Strokes.Add(ns);
-            MainInkCanvas.UpdateLayout();
-            MainInkCanvas.Select(ns);
-            MainInkCanvas.Focus();
+            var mat = new Matrix(); mat.Translate(m.X - (b.Left + b.Width / 2), m.Y - (b.Top + b.Height / 2)); ns.Transform(mat, false);
+            SelectBtn.IsChecked = true; MainInkCanvas.IsHitTestVisible = true; LaserInkCanvas.IsHitTestVisible = false; MainInkCanvas.EditingMode = InkCanvasEditingMode.Select;
+            MainInkCanvas.Strokes.Add(ns); MainInkCanvas.UpdateLayout(); MainInkCanvas.Select(ns); MainInkCanvas.Focus();
         }
     }
 }
@@ -3729,7 +2289,7 @@ if [ "$NO_BUILD" = false ]; then
   echo "==> Source written. Restoring + building (Release)..."
   dotnet build -c Release
   echo ""
-  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v202 (Wacom + Live Smooth + Top Menu Bar)."
+  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v203."
   echo "    Run the app:  dotnet run -c Release"
   echo "    Or the exe:   bin/Release/net8.0-windows10.0.19041.0/Anydraw.exe"
 else
