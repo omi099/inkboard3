@@ -7,7 +7,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v201 (Zero-Lag Liquid Glass + Dynamic Island) scaffolding..."
+echo "==> Anydraw Ultimate Apex Omni v202 (Wacom + Live Smooth + Top Menu Bar)..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -27,7 +27,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>201.0.0</Version>
+    <Version>202.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -119,12 +119,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="BorderBrush" Value="{DynamicResource ThemeRimBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="10,6"/>
-        <Setter Property="Placement" Value="Top"/>
-        <Setter Property="VerticalOffset" Value="-8"/>
+        <Setter Property="Placement" Value="Bottom"/>
+        <Setter Property="VerticalOffset" Value="6"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
                         <ContentPresenter TextElement.FontSize="12" TextElement.FontWeight="Medium"/>
                     </Border>
                 </ControlTemplate>
@@ -185,7 +185,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 
     <Style TargetType="Slider">
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="VerticalAlignment="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
@@ -206,7 +206,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                 <Thumb>
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Ellipse x:Name="knob" Width="13" Height="13" Fill="#FFFFFF" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.8"/>
+                                            <Ellipse x:Name="knob" Width="12" Height="12" Fill="#FFFFFF" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.8"/>
                                             <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="knob" Property="Fill" Value="{DynamicResource ThemeAccentBrush}"/></Trigger></ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Thumb.Template>
@@ -227,9 +227,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
-                        <ItemsPresenter/>
-                    </Border>
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}"><ItemsPresenter/></Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -242,9 +240,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="itemBg" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="0,1">
-                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
-                    </Border>
+                    <Border x:Name="itemBg" Background="Transparent" CornerRadius="7" Padding="12,7" Margin="0,1"><ContentPresenter ContentSource="Header" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="itemBg" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger></ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -298,7 +294,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.32"/></Trigger>
@@ -311,7 +307,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     <Style TargetType="Button" x:Key="CaptionButton">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
-        <Setter Property="Width" Value="46"/><Setter Property="Height" Value="32"/>
+        <Setter Property="Width" Value="44"/><Setter Property="Height" Value="30"/>
         <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
         <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger></Style.Triggers>
@@ -324,12 +320,12 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource ThemeTextMuted}"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Margin" Value="1,0"/>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="11" Padding="9,7"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="9" Padding="8,6"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
                         <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ThemeActiveToolBorder}"/><Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/></Trigger>
@@ -343,11 +339,11 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="10,7"/><Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="1,0"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeHoverBg}"/></Trigger>
                         <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="Background" Value="{DynamicResource ThemeActiveToolBg}"/></Trigger>
@@ -377,7 +373,7 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
 <Grid x:Name="LibraryView" Visibility="Visible">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <Border Grid.Row="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" MouseLeftButtonDown="Header_MouseDown">
-        <Grid Height="52">
+        <Grid Height="50">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0">
                 <Path Data="M12 2 L2 22 L6 22 L12 10 L18 22 L22 22 Z" Fill="{DynamicResource ThemeAccentBrush}" Height="20" Stretch="Uniform" Margin="0,0,12,0"/>
@@ -401,25 +397,176 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
     </ScrollViewer>
 </Grid>
 
-<!-- ============ NOTEBOOK VIEW ============ -->
+<!-- ============ NOTEBOOK VIEW (100% UNOBSTRUCTED CANVAS + INTEGRATED MENU & DYNAMIC ISLAND) ============ -->
 <Grid x:Name="NotebookView" Visibility="Collapsed">
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- ROW 0: Slim Window Title, Menus, Section Tabs & Captions -->
     <Border Grid.Row="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" Panel.ZIndex="100" MouseLeftButtonDown="Header_MouseDown">
-        <Grid Height="44">
+        <Grid Height="40">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource IconButton}" Click="BackToLibrary_Click" ToolTip="Back to Library" Padding="8">
-                    <Path Data="M 14 18 L 8 12 L 14 6" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="2.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Height="13" Stretch="Uniform"/>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource IconButton}" Click="BackToLibrary_Click" ToolTip="Back to Library" Padding="7">
+                    <Path Data="M 14 18 L 8 12 L 14 6" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="2.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Height="12" Stretch="Uniform"/>
                 </Button>
-                <TextBlock x:Name="NotebookTitleText" Text="Workspace" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14.5" VerticalAlignment="Center" Margin="10,0" Cursor="Hand" MouseLeftButtonUp="NotebookTitle_Click" ToolTip="Click to rename workspace"/>
+                <TextBlock x:Name="NotebookTitleText" Text="Workspace" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Margin="8,0,12,0" Cursor="Hand" MouseLeftButtonUp="NotebookTitle_Click" ToolTip="Click to rename workspace"/>
+
+                <ToggleButton x:Name="FileMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="File &amp; Export">
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="File" FontWeight="SemiBold" FontSize="12.5"/><TextBlock Text="&#9662;" FontSize="9" Margin="4,2,0,0"/></StackPanel>
+                </ToggleButton>
+                <Popup x:Name="FileMenuPopup" PlacementTarget="{Binding ElementName=FileMenuToggle}" IsOpen="{Binding IsChecked, ElementName=FileMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Bottom" VerticalOffset="4">
+                    <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="8" MinWidth="235">
+                        <StackPanel>
+                            <Button Style="{StaticResource DropdownItem}" Click="ImportPdf_Click" Content="Import PDF (Ctrl+I)"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="ImportImage_Click" Content="Import Image Background"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="RemoveBackground_Click" Content="Convert to Blank Canvas"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="Export_Click" Content="Export Section to PDF (Ctrl+E)"/>
+                            <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="4,5"/>
+                            <Button Style="{StaticResource DropdownItem}" Click="ClearInk_Click" Content="Clear Page Ink (Ctrl+Shift+C)" Foreground="#FB7185"/>
+                        </StackPanel>
+                    </Border>
+                </Popup>
+
+                <ToggleButton x:Name="CanvasMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="Page Size, Grids &amp; Spacing">
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="Canvas" FontWeight="SemiBold" FontSize="12.5"/><TextBlock Text="&#9662;" FontSize="9" Margin="4,2,0,0"/></StackPanel>
+                </ToggleButton>
+                <Popup x:Name="CanvasMenuPopup" PlacementTarget="{Binding ElementName=CanvasMenuToggle}" IsOpen="{Binding IsChecked, ElementName=CanvasMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Bottom" VerticalOffset="4">
+                    <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="16" MinWidth="395">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="PAGE &amp; DISPLAY SIZES" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <Button x:Name="DisplaySizeMenuBtn" Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="6" Content="My Display (Auto)"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="10" Content="Window Viewport (1:1)"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="0" Content="Auto-Expand Infinite"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="1" Content="A4 Portrait"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="2" Content="A4 Landscape"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="3" Content="Letter Portrait"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="4" Content="Letter Landscape"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="5" Content="Legal Portrait"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="7" Content="4K Ultra HD"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="8" Content="iPad Pro"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="9" Content="1:1 Square"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="10 GRID PATTERNS" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="0" Content="Blank Canvas"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="1" Content="Ruled Lines"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="2" Content="Narrow Ruled"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="3" Content="Square Grid"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="4" Content="Fine Grid"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="5" Content="Dotted"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="6" Content="Cross Grid"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="7" Content="Isometric"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="8" Content="Hexagonal"/>
+                                    <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="9" Content="Engineering"/>
+                                </StackPanel>
+                            </Grid>
+                            <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="0,4,0,10"/>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Grid Spacing / Gap (px)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
+                                <Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6">
+                                    <TextBox x:Name="GridGapInput" Text="40" Width="56" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Popup>
+
+                <ToggleButton x:Name="SettingsMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="Liquid Glass, Themes &amp; Stylus Config">
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="Design" FontWeight="SemiBold" FontSize="12.5"/><TextBlock Text="&#9662;" FontSize="9" Margin="4,2,0,0"/></StackPanel>
+                </ToggleButton>
+                <Popup x:Name="SettingsMenuPopup" PlacementTarget="{Binding ElementName=SettingsMenuToggle}" IsOpen="{Binding IsChecked, ElementName=SettingsMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Bottom" VerticalOffset="4">
+                    <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16" MinWidth="345" MaxHeight="560">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="UI DESIGN THEME PRESETS" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <WrapPanel Margin="0,0,0,8">
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="AppleLiquidGlass" Content="Liquid Glass Dark"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="LiquidGlassLight" Content="Liquid Glass Light"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto Paper"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
+                                </WrapPanel>
+
+                                <TextBlock Text="GLASS &amp; DYNAMIC ISLAND" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,6,0,6"/>
+                                <WrapPanel Margin="0,0,0,6">
+                                    <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AutoMorph" Content="Island: Auto"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AlwaysCompact" Content="Compact"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="Hidden" Content="Hidden"/>
+                                </WrapPanel>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Chrome Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Slider x:Name="GlassOpacitySlider" Minimum="45" Maximum="98" Value="86" Width="96" ValueChanged="Setting_Changed"/>
+                                        <TextBlock Text="{Binding Value, ElementName=GlassOpacitySlider, StringFormat=F0}" Width="34" Foreground="{DynamicResource ThemeTextPrimary}" TextAlignment="Center" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Custom Accent (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
+                                    <Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6">
+                                        <TextBox x:Name="CustomAccentHexInput" Text="" Width="74" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed" ToolTip="Leave blank for theme default"/>
+                                    </Border>
+                                </Grid>
+
+                                <TextBlock Text="WACOM / STYLUS &amp; INK ENGINE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <CheckBox x:Name="StylusTapToggle" Content="Pen Side-Button Tap Toggles Eraser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="LiveSmoothToggle" Content="Live Smoothing While Writing" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="LightModeToggle" Content="Paper Default (#EDE5DC Sepia)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="AutoFitOnOpenToggle" Content="Auto-Fit Page to Window on Open" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="StrokeEraserToggle" Content="Stroke Eraser (vs Point)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="PenOnlyToggle" Content="Strict Palm Rejection" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <CheckBox x:Name="AutoExpandToggle" Content="Auto-Expand Infinite Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+
+                                <TextBlock Text="INK OPACITY OVERRIDE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <CheckBox x:Name="EnableInkOpacityToggle" Content="Custom Ink Opacity" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/>
+                                        <TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="LASER PROXIMITY &amp; GLOW" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <WrapPanel Margin="0,0,0,6">
+                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="HoldWhileInProximity" Content="Hold In Proximity"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="SmartFadeAfterLift" Content="Fade After Lift"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="PerStrokeIndependent" Content="Per-Stroke Fade"/>
+                                </WrapPanel>
+                                <CheckBox x:Name="LaserPermanentToggle" Content="Permanent Laser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Core (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserCoreHexInput" Text="#FFFFFF" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserGlowHexInput" Text="#A33830" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Hold (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserHoldInput" Text="1.2" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                                <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Fade (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserFadeInput" Text="0.6" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Popup>
             </StackPanel>
-            <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="10,0" WindowChrome.IsHitTestVisibleInChrome="True">
+
+            <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="8,0" WindowChrome.IsHitTestVisibleInChrome="True">
                 <StackPanel x:Name="SectionTabsPanel" Orientation="Horizontal" VerticalAlignment="Bottom"/>
             </ScrollViewer>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource IconButton}" Click="ToggleSidebar_Click" ToolTip="Toggle Sidebar (Ctrl+B)" Padding="10,8" Margin="2,0"><Path Data="M 2 4 L 14 4 M 2 8 L 14 8 M 2 12 L 14 12" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.5" Stretch="Uniform" Height="13"/></Button>
-                <Button Style="{StaticResource IconButton}" Click="AddSection_Click" ToolTip="Add Section" Padding="10,8" Margin="2,0"><TextBlock Text="+ Section" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource ThemeTextPrimary}"/></Button>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,10,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource IconButton}" Click="ToggleSidebar_Click" ToolTip="Toggle Sidebar (Ctrl+B)" Padding="8,6" Margin="2,0"><Path Data="M 2 4 L 14 4 M 2 8 L 14 8 M 2 12 L 14 12" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.5" Stretch="Uniform" Height="12"/></Button>
+                <Button Style="{StaticResource IconButton}" Click="AddSection_Click" ToolTip="Add Section" Padding="8,6" Margin="2,0"><TextBlock Text="+ Section" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource ThemeTextPrimary}"/></Button>
+                <Button Style="{StaticResource IconButton}" Click="ToggleZen_Click" ToolTip="Zen Mode (H)" Padding="8,6" Margin="2,0"><Path Data="M 2 8 C 4 4, 12 4, 14 8 C 12 12, 4 12, 2 8 Z M 8 6 A 2 2 0 1 1 7.99 6 Z" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1.5" Width="13" Stretch="Uniform"/></Button>
             </StackPanel>
+
             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top">
                 <Button Style="{StaticResource CaptionButton}" Click="Min_Click"><Path Data="M 1 5 L 9 5" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1"/></Button>
                 <Button Style="{StaticResource CaptionButton}" x:Name="NoteMaxBtn" Click="Max_Click"><Path x:Name="NoteMaxIcon" Data="M 1 1 L 9 1 L 9 9 L 1 9 Z" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1"/></Button>
@@ -428,7 +575,134 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
         </Grid>
     </Border>
 
-    <Grid Grid.Row="1">
+    <!-- ROW 1: INTEGRATED MENU TOOL BAR + UNIFIED DYNAMIC ISLAND CAPSULE (ZERO CANVAS BLOCKING) -->
+    <Border x:Name="MainToolbar" Grid.Row="1" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,0,1" Padding="10,4" Panel.ZIndex="95">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left/Center Tools, Quick Inks & Size in the Menu Bar -->
+            <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="UndoBtn" Style="{StaticResource IconButton}" Click="UndoBtn_Click" ToolTip="Undo (Ctrl+Z)" Padding="7,6">
+                    <Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/>
+                </Button>
+                <Button x:Name="RedoBtn" Style="{StaticResource IconButton}" Click="RedoBtn_Click" ToolTip="Redo (Ctrl+Y)" Padding="7,6">
+                    <Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="14" Stretch="Uniform"/>
+                </Button>
+
+                <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
+
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="PointerBtn" Checked="Tool_Checked" ToolTip="Pan / Select (Esc) — Hold Space anywhere to Pan"><Path Data="M 6 4 L 14 24 L 17 17 L 24 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="SelectBtn" Checked="Tool_Checked" ToolTip="Smart Lasso (S) — Ctrl+A selects all strokes"><Path Data="M 4 10 C 6 4, 12 6, 18 8 C 22 10, 16 20, 10 18 C 4 16, 2 16, 4 10 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeDashArray="3,2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="PenBtn" IsChecked="True" Checked="Tool_Checked" ToolTip="Pro Pen (P) — Hold Shift for Perfect Shapes"><Path Data="M 18 4 L 20 6 L 9 17 L 4 18 L 5 13 Z M 16 6 L 18 8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="HighlightBtn" Checked="Tool_Checked" ToolTip="Highlighter (M)"><Path Data="M 16 4 L 20 8 L 8 20 L 2 20 L 2 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="LaserBtn" Checked="Tool_Checked" ToolTip="Neon Laser (L) — Live Proximity Pointer"><Path Data="M 7 17 L 15 9 A 2 2 0 0 1 18 12 L 10 20 A 2 2 0 0 1 7 17 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+                <RadioButton Style="{StaticResource GlassTool}" x:Name="EraserBtn" Checked="Tool_Checked" ToolTip="Smart Eraser (E) — Or Wacom Pen Button / Right-Click"><Path Data="M 18 4 L 22 8 L 12 18 L 6 12 Z M 12 18 L 2 18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent" Height="15" Stretch="Uniform"/></RadioButton>
+
+                <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
+
+                <Button x:Name="QuickInk1" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 1 (Right-click to save current)"><Ellipse x:Name="QuickInk1Dot" Width="15" Height="15" Fill="#1D4473" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
+                <Button x:Name="QuickInk2" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 2 (Right-click to save current)"><Ellipse x:Name="QuickInk2Dot" Width="15" Height="15" Fill="#A33830" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
+                <Button x:Name="QuickInk3" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 3 (Right-click to save current)"><Ellipse x:Name="QuickInk3Dot" Width="15" Height="15" Fill="#3B3530" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
+
+                <Button x:Name="ColorBtn" Style="{StaticResource IconButton}" Click="ColorBtn_Click" ToolTip="Full Ink &amp; Canvas Spectrum" Margin="2,0" Padding="5">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="ActiveColorIndicator" Width="18" Height="18" Fill="#1D4473" Stroke="#70FFFFFF" StrokeThickness="1.5"/>
+                        <TextBlock Text="&#9662;" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="9" Margin="5,2,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Popup x:Name="ColorPopup" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" PlacementTarget="{Binding ElementName=ColorBtn}" Placement="Bottom" VerticalOffset="6">
+                    <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="PRO INK SPECTRUM (Ctrl+1..0)" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <WrapPanel Width="248" x:Name="PaletteGrid"/>
+                            <TextBlock Text="CUSTOM INK HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
+                            <TextBox x:Name="CustomInkHex" Width="130" HorizontalAlignment="Left" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="1" BorderBrush="{DynamicResource ThemeDividerBrush}" Padding="6" TextChanged="CustomInkHex_TextChanged" ToolTip="e.g. #1D4473"/>
+
+                            <TextBlock Text="EYE-COMFORT PAPER &amp; NIGHT CANVASES" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,14,0,8"/>
+                            <WrapPanel Width="248" x:Name="BgPaletteGrid"/>
+                            <TextBlock Text="CUSTOM CANVAS HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
+                            <TextBox x:Name="CustomBgHex" Width="130" HorizontalAlignment="Left" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="1" BorderBrush="{DynamicResource ThemeDividerBrush}" Padding="6" TextChanged="CustomBgHex_TextChanged" ToolTip="e.g. #EDE5DC"/>
+                        </StackPanel>
+                    </Border>
+                </Popup>
+
+                <Rectangle Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,3"/>
+                <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="50" Value="2.8" Width="78" Margin="3,0" ValueChanged="Size_Changed" IsMoveToPointEnabled="True"/>
+                <TextBox x:Name="SizeInput" Text="{Binding Value, ElementName=SizeSlider, Mode=OneWay, StringFormat=F1}" Width="32" TextAlignment="Center" VerticalAlignment="Center" Margin="2,0" FontWeight="Bold" FontSize="12" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" KeyDown="SizeInput_KeyDown" LostFocus="SizeInput_LostFocus"/>
+            </WrapPanel>
+
+            <!-- Right: SINGLE UNIFIED DYNAMIC ISLAND CAPSULE (Slides +/-, Page Arrows, Aspect %, Expandable Dropdown) -->
+            <Border x:Name="DynamicIslandBorder" Grid.Column="2" Background="{DynamicResource ThemeIslandBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.1" CornerRadius="16" Padding="8,2" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="IslandSectionDot" Width="7" Height="7" Fill="#1D4473" Margin="2,0,5,0" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource IconButton}" Click="PrevPage_Click" Padding="5,3" ToolTip="Previous Slide/Page (Ctrl+Left)"><Path Data="M 6 10 L 2 6 L 6 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
+                    <TextBox x:Name="PageNumberInput" Text="1" Width="24" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="12" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus" ToolTip="Jump to slide/page"/>
+                    <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="{DynamicResource ThemeTextMuted}" VerticalAlignment="Center" FontSize="11.5" Margin="0,0,2,0" FontWeight="SemiBold"/>
+                    <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="5,3" ToolTip="Next Slide/Page (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
+
+                    <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,0"/>
+
+                    <Border x:Name="IslandActivityPill" Visibility="Collapsed" Background="{DynamicResource ThemeActiveToolBg}" BorderBrush="{DynamicResource ThemeActiveToolBorder}" BorderThickness="1" CornerRadius="9" Padding="6,1" Margin="0,0,6,0" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="IslandPulseScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="IslandActivityDot" Width="6" Height="6" Fill="#38BDF8" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Ellipse x:Name="IslandToolDot" Width="7" Height="7" Fill="#1D4473" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="IslandToolText" Text="Pen · 2.8" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="11.5" FontWeight="Medium" VerticalAlignment="Center"/>
+
+                    <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,0"/>
+
+                    <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="5,1" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/></Button>
+                    <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="11.5" Width="42" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Aspect Zoom % (R = 100%)"/>
+                    <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="5,1" ToolTip="Zoom In"><TextBlock Text="+" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/></Button>
+
+                    <Rectangle Width="1" Height="14" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,0"/>
+
+                    <ToggleButton x:Name="IslandExpandToggle" Style="{StaticResource MenuToggle}" Padding="5,3" ToolTip="Expand / Close Quick Controls">
+                        <Path Data="M 2 4 L 6 8 L 10 4" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="9" Stretch="Uniform"/>
+                    </ToggleButton>
+                    <Popup x:Name="DynamicIslandPopup" PlacementTarget="{Binding ElementName=DynamicIslandBorder}" IsOpen="{Binding IsChecked, ElementName=IslandExpandToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Bottom" VerticalOffset="6">
+                        <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2" CornerRadius="16" Padding="12" MinWidth="360">
+                            <StackPanel>
+                                <TextBlock Text="PAGE, ASPECT &amp; ZOOM" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="2,0,0,6"/>
+                                <WrapPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <Button Style="{StaticResource SegmentChip}" Click="AddPage_Click" Content="+ New Page"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ResetZoom100_Click" Content="100% Native"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="FitZoom_Click" Content="Fit Screen (F)"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="6" Content="My Display"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="10" Content="Viewport 1:1"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="1" Content="A4"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="0" Content="Infinite"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="Export_Click" Content="Export PDF"/>
+                                </WrapPanel>
+                                <TextBlock Text="DESIGN THEME" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="2,2,0,6"/>
+                                <WrapPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="AppleLiquidGlass" Content="Glass Dark"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="LiquidGlassLight" Content="Glass Light"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto Paper"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
+                                    <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                    <Button Style="{StaticResource IconButton}" Click="CycleUiTheme_Click" Padding="5,3" ToolTip="Cycle UI Theme">
+                        <Path Data="M 8 2 A 6 6 0 1 0 14 8 A 2 2 0 0 1 12 10 L 10 10 A 2 2 0 0 0 8 12 A 2 2 0 0 1 6 14" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.6" Width="12" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+
+    <!-- ROW 2: 100% OPEN DRAWING WORKSPACE -->
+    <Grid Grid.Row="2">
         <Grid.ColumnDefinitions><ColumnDefinition x:Name="SidebarColumn" Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         
         <Border Grid.Column="0" Background="{DynamicResource ThemeChromeBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="0,0,1,0">
@@ -469,6 +743,8 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                         
                         <InkCanvas x:Name="LaserInkCanvas" Background="Transparent" UseCustomCursor="True" Cursor="Arrow" IsHitTestVisible="False" Panel.ZIndex="15"
                             Stylus.IsFlicksEnabled="False" Stylus.IsPressAndHoldEnabled="False" Stylus.IsTapFeedbackEnabled="False" Stylus.IsTouchFeedbackEnabled="False"
+                            PreviewStylusInAirMove="LaserInkCanvas_PreviewStylusInAirMove" PreviewStylusMove="LaserInkCanvas_PreviewStylusMove"
+                            StylusInRange="LaserInkCanvas_StylusInRange" StylusOutOfRange="LaserInkCanvas_StylusOutOfRange" StylusLeave="LaserInkCanvas_StylusLeave"
                             PreviewStylusDown="LaserInkCanvas_PreviewStylusDown" PreviewStylusUp="LaserInkCanvas_PreviewStylusUp" LostStylusCapture="LaserInkCanvas_LostStylusCapture"
                             PreviewMouseDown="LaserInkCanvas_PreviewMouseDown" PreviewMouseUp="LaserInkCanvas_PreviewMouseUp" LostMouseCapture="LaserInkCanvas_LostMouseCapture"
                             MouseMove="MainInkCanvas_MouseMove" MouseLeave="MainInkCanvas_MouseLeave"/>
@@ -481,293 +757,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     </Canvas>
                 </Grid>
             </ScrollViewer>
-
-            <!-- ============ UNIFIED SINGLE DYNAMIC ISLAND CAPSULE (TOP-CENTER) ============ -->
-            <Border x:Name="DynamicIslandBorder" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0"
-                    Background="{DynamicResource ThemeIslandBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2"
-                    CornerRadius="20" ClipToBounds="True" Panel.ZIndex="700">
-                <Grid>
-                    <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource ThemeInnerSheenBrush}" IsHitTestVisible="False" Margin="14,0"/>
-                    <StackPanel Margin="10,4">
-                        <!-- Compact Capsule Row: Page Arrows + Tool Telemetry + Zoom -/+ + Dropdown Toggle -->
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" MinHeight="28">
-                            <Ellipse x:Name="IslandSectionDot" Width="8" Height="8" Fill="#1D4473" Margin="4,0,6,0" VerticalAlignment="Center"/>
-                            <Button Style="{StaticResource IconButton}" Click="PrevPage_Click" Padding="6,4" ToolTip="Previous Page (Ctrl+Left)"><Path Data="M 6 10 L 2 6 L 6 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
-                            <TextBox x:Name="PageNumberInput" Text="1" Width="26" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="12.5" KeyDown="PageNumberInput_KeyDown" LostFocus="PageNumberInput_LostFocus" ToolTip="Jump to page"/>
-                            <TextBlock x:Name="TotalPagesText" Text="/ 1" Foreground="{DynamicResource ThemeTextMuted}" VerticalAlignment="Center" FontSize="12" Margin="0,0,2,0" FontWeight="SemiBold"/>
-                            <Button Style="{StaticResource IconButton}" Click="NextPage_Click" Padding="6,4" ToolTip="Next Page / Add New (Ctrl+Right)"><Path Data="M 2 10 L 6 6 L 2 2" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" Fill="Transparent" Stretch="Uniform" Width="5" Height="9"/></Button>
-
-                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="7,0"/>
-
-                            <Border x:Name="IslandActivityPill" Visibility="Collapsed" Background="{DynamicResource ThemeActiveToolBg}" BorderBrush="{DynamicResource ThemeActiveToolBorder}" BorderThickness="1" CornerRadius="10" Padding="7,2" Margin="0,0,7,0" RenderTransformOrigin="0.5,0.5">
-                                <Border.RenderTransform><ScaleTransform x:Name="IslandPulseScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse x:Name="IslandActivityDot" Width="7" Height="7" Fill="#38BDF8" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="IslandActivityText" Text="Saved" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Ellipse x:Name="IslandToolDot" Width="8" Height="8" Fill="#1D4473" Stroke="#60FFFFFF" StrokeThickness="1" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="IslandToolText" Text="Pen · 2.8" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
-
-                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="7,0"/>
-
-                            <Button Style="{StaticResource IconButton}" Click="ZoomOut_Click" Padding="6,2" ToolTip="Zoom Out"><TextBlock Text="&#8722;" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/></Button>
-                            <TextBox x:Name="ZoomPercentInput" Text="100%" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="12" Width="44" TextAlignment="Center" KeyDown="ZoomPercentInput_KeyDown" LostFocus="ZoomPercentInput_LostFocus" ToolTip="Zoom % (R = 100% Native 1:1)"/>
-                            <Button Style="{StaticResource IconButton}" Click="ZoomIn_Click" Padding="6,2" ToolTip="Zoom In"><TextBlock Text="+" Foreground="{DynamicResource ThemeTextPrimary}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/></Button>
-
-                            <Rectangle Width="1" Height="15" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,0"/>
-
-                            <Button x:Name="IslandExpandBtn" Style="{StaticResource IconButton}" Click="IslandExpand_Click" Padding="6,4" ToolTip="Expand / Collapse Quick Controls">
-                                <Path x:Name="IslandChevron" Data="M 2 4 L 6 8 L 10 4" Stroke="{DynamicResource ThemeTextPrimary}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="10" Stretch="Uniform"/>
-                            </Button>
-                            <Button Style="{StaticResource IconButton}" Click="CycleUiTheme_Click" Padding="6,4" ToolTip="Switch UI Design Theme">
-                                <Path Data="M 8 2 A 6 6 0 1 0 14 8 A 2 2 0 0 1 12 10 L 10 10 A 2 2 0 0 0 8 12 A 2 2 0 0 1 6 14" Stroke="{DynamicResource ThemeAccentBrush}" StrokeThickness="1.6" Width="12" Stretch="Uniform"/>
-                            </Button>
-                            <Button Style="{StaticResource IconButton}" Click="ToggleZen_Click" Padding="6,4" ToolTip="Zen Mode (H)">
-                                <Path Data="M 2 8 C 4 4, 12 4, 14 8 C 12 12, 4 12, 2 8 Z M 8 6 A 2 2 0 1 1 7.99 6 Z" Stroke="{DynamicResource ThemeTextMuted}" StrokeThickness="1.5" Width="12" Stretch="Uniform"/>
-                            </Button>
-                        </StackPanel>
-
-                        <!-- Expandable / Closable Dropdown Drawer Inside Dynamic Island -->
-                        <StackPanel x:Name="DynamicIslandExpandedRow" Visibility="Collapsed" Margin="0,6,0,4">
-                            <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="4,0,4,8"/>
-                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
-                                <Button Style="{StaticResource SegmentChip}" Click="AddPage_Click" Content="+ New Page"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ResetZoom100_Click" Content="100% Native"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="FitZoom_Click" Content="Fit Screen (F)"/>
-                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,3"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="6" Content="My Display"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="10" Content="Viewport 1:1"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="1" Content="A4"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="PageSize_Click" Tag="0" Content="Infinite"/>
-                                <Rectangle Width="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="5,3"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="Export_Click" Content="Export PDF"/>
-                            </WrapPanel>
-                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="AppleLiquidGlass" Content="Glass Dark"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="LiquidGlassLight" Content="Glass Light"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto Paper"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
-                                <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
-                            </WrapPanel>
-                        </StackPanel>
-                    </StackPanel>
-                </Grid>
-            </Border>
-
-            <!-- ============ FLOATING LIQUID GLASS DOCK ============ -->
-            <Border x:Name="MainToolbar" Background="{DynamicResource ThemeDockBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1.2"
-                    CornerRadius="22" Padding="8,5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" Panel.ZIndex="600">
-                <Border.RenderTransform><TranslateTransform x:Name="ToolbarTransform" X="0" Y="0"/></Border.RenderTransform>
-                <Grid>
-                    <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource ThemeInnerSheenBrush}" IsHitTestVisible="False" Margin="14,-5,14,0"/>
-                    <WrapPanel x:Name="ToolbarWrapPanel" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Background="Transparent" Cursor="SizeAll" MouseLeftButtonDown="ToolbarDrag_MouseDown" MouseMove="ToolbarDrag_MouseMove" MouseLeftButtonUp="ToolbarDrag_MouseUp" LostMouseCapture="ToolbarDrag_LostCapture" Padding="6,10" Margin="2,0,4,0" ToolTip="Drag Dock (Double-click to center)">
-                            <Path Data="M 2 4 A 1 1 0 1 1 2 6 A 1 1 0 1 1 2 4 Z M 2 11 A 1 1 0 1 1 2 13 A 1 1 0 1 1 2 11 Z M 2 18 A 1 1 0 1 1 2 20 A 1 1 0 1 1 2 18 Z M 8 4 A 1 1 0 1 1 8 6 A 1 1 0 1 1 8 4 Z M 8 11 A 1 1 0 1 1 8 13 A 1 1 0 1 1 8 11 Z M 8 18 A 1 1 0 1 1 8 20 A 1 1 0 1 1 8 18 Z" Fill="{DynamicResource ThemeTextMuted}" Stretch="Uniform" Width="7"/>
-                        </Border>
-
-                        <ToggleButton x:Name="FileMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="File &amp; Export">
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="File" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
-                        </ToggleButton>
-                        <Popup x:Name="FileMenuPopup" PlacementTarget="{Binding ElementName=FileMenuToggle}" IsOpen="{Binding IsChecked, ElementName=FileMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                            <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="8" MinWidth="235">
-                                <StackPanel>
-                                    <Button Style="{StaticResource DropdownItem}" Click="ImportPdf_Click" Content="Import PDF (Ctrl+I)"/>
-                                    <Button Style="{StaticResource DropdownItem}" Click="ImportImage_Click" Content="Import Image Background"/>
-                                    <Button Style="{StaticResource DropdownItem}" Click="RemoveBackground_Click" Content="Convert to Blank Canvas"/>
-                                    <Button Style="{StaticResource DropdownItem}" Click="Export_Click" Content="Export Section to PDF (Ctrl+E)"/>
-                                    <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="4,5"/>
-                                    <Button Style="{StaticResource DropdownItem}" Click="ClearInk_Click" Content="Clear Page Ink (Ctrl+Shift+C)" Foreground="#FB7185"/>
-                                </StackPanel>
-                            </Border>
-                        </Popup>
-
-                        <ToggleButton x:Name="CanvasMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="Page Size, Grids &amp; Spacing">
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Canvas" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
-                        </ToggleButton>
-                        <Popup x:Name="CanvasMenuPopup" PlacementTarget="{Binding ElementName=CanvasMenuToggle}" IsOpen="{Binding IsChecked, ElementName=CanvasMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                            <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="14" Padding="16" MinWidth="395">
-                                <StackPanel>
-                                    <Grid Margin="0,0,0,12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                            <TextBlock Text="PAGE &amp; DISPLAY SIZES" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
-                                            <Button x:Name="DisplaySizeMenuBtn" Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="6" Content="My Display (Auto)"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="10" Content="Window Viewport (1:1)"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="0" Content="Auto-Expand Infinite"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="1" Content="A4 Portrait"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="2" Content="A4 Landscape"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="3" Content="Letter Portrait"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="4" Content="Letter Landscape"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="5" Content="Legal Portrait"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="7" Content="4K Ultra HD"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="8" Content="iPad Pro"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="PageSize_Click" Tag="9" Content="1:1 Square"/>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                            <TextBlock Text="10 GRID PATTERNS" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="0" Content="Blank Canvas"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="1" Content="Ruled Lines"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="2" Content="Narrow Ruled"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="3" Content="Square Grid"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="4" Content="Fine Grid"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="5" Content="Dotted"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="6" Content="Cross Grid"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="7" Content="Isometric"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="8" Content="Hexagonal"/>
-                                            <Button Style="{StaticResource DropdownItem}" Click="GridPattern_Click" Tag="9" Content="Engineering"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <Rectangle Height="1" Fill="{DynamicResource ThemeDividerBrush}" Margin="0,4,0,10"/>
-                                    <Grid Margin="0,2">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="Grid Spacing / Gap (px)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                        <Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6">
-                                            <TextBox x:Name="GridGapInput" Text="40" Width="56" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/>
-                                        </Border>
-                                    </Grid>
-                                </StackPanel>
-                            </Border>
-                        </Popup>
-
-                        <ToggleButton x:Name="SettingsMenuToggle" Style="{StaticResource MenuToggle}" ToolTip="Liquid Glass, Themes &amp; Engine Config">
-                            <StackPanel Orientation="Horizontal"><TextBlock Text="Design" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="&#9662;" FontSize="9" Margin="5,2,0,0"/></StackPanel>
-                        </ToggleButton>
-                        <Popup x:Name="SettingsMenuPopup" PlacementTarget="{Binding ElementName=SettingsMenuToggle}" IsOpen="{Binding IsChecked, ElementName=SettingsMenuToggle, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Placement="Top" VerticalOffset="-12">
-                            <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16" MinWidth="345" MaxHeight="540">
-                                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                    <StackPanel>
-                                        <TextBlock Text="UI DESIGN THEME PRESETS" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
-                                        <WrapPanel Margin="0,0,0,8">
-                                            <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="AppleLiquidGlass" Content="Liquid Glass Dark"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="LiquidGlassLight" Content="Liquid Glass Light"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="KyotoPaperMinimal" Content="Kyoto Paper"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="EInkMonochrome" Content="E-Ink Stone"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="ThemePreset_Click" Tag="ObsidianProStudio" Content="Obsidian Pro"/>
-                                        </WrapPanel>
-
-                                        <TextBlock Text="DYNAMIC ISLAND &amp; DOCK" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,6,0,6"/>
-                                        <WrapPanel Margin="0,0,0,6">
-                                            <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AutoMorph" Content="Island: Auto"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AlwaysCompact" Content="Compact"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="AlwaysExpanded" Content="Expanded"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="IslandMode_Click" Tag="Hidden" Content="Hidden"/>
-                                        </WrapPanel>
-                                        <WrapPanel Margin="0,0,0,6">
-                                            <Button Style="{StaticResource SegmentChip}" Click="DockPosition_Click" Tag="BottomFloating" Content="Dock: Bottom"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="DockPosition_Click" Tag="LeftVertical" Content="Dock: Left"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="DockPosition_Click" Tag="TopDocked" Content="Dock: Top"/>
-                                        </WrapPanel>
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Glass Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                                <Slider x:Name="GlassOpacitySlider" Minimum="45" Maximum="98" Value="86" Width="96" ValueChanged="Setting_Changed"/>
-                                                <TextBlock Text="{Binding Value, ElementName=GlassOpacitySlider, StringFormat=F0}" Width="34" Foreground="{DynamicResource ThemeTextPrimary}" TextAlignment="Center" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Grid>
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Custom Accent (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                            <Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6">
-                                                <TextBox x:Name="CustomAccentHexInput" Text="" Width="74" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed" ToolTip="Leave blank for theme default"/>
-                                            </Border>
-                                        </Grid>
-                                        <CheckBox x:Name="DockMagToggle" Content="Mac-Style Dock Icon Magnification" IsChecked="True" Margin="0,5" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="ZenAutoDimToggle" Content="Auto-Dim Chrome While Writing" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-
-                                        <TextBlock Text="SYSTEM &amp; STYLUS ENGINE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                        <CheckBox x:Name="LightModeToggle" Content="Paper Default (#EDE5DC Sepia)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="AutoFitOnOpenToggle" Content="Auto-Fit Page to Window on Open" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="StrokeEraserToggle" Content="Stroke Eraser (vs Point)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="PenOnlyToggle" Content="Strict Palm Rejection" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <CheckBox x:Name="AutoExpandToggle" Content="Auto-Expand Infinite Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-
-                                        <TextBlock Text="INK OPACITY OVERRIDE" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                        <CheckBox x:Name="EnableInkOpacityToggle" Content="Custom Ink Opacity" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Opacity (%)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/>
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                                <Slider x:Name="InkOpacitySlider" Minimum="10" Maximum="100" Value="95" Width="88" ValueChanged="Setting_Changed"/>
-                                                <TextBox x:Name="InkOpacityInput" Text="{Binding Value, ElementName=InkOpacitySlider, Mode=OneWay, StringFormat=F0}" Width="36" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" KeyDown="InkOpacityInput_KeyDown" LostFocus="InkOpacityInput_LostFocus"/>
-                                            </StackPanel>
-                                        </Grid>
-
-                                        <TextBlock Text="LASER PROXIMITY &amp; GLOW" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,6"/>
-                                        <WrapPanel Margin="0,0,0,6">
-                                            <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="SmartFadeAfterLift" Content="Fade After Lift"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="HoldWhileInProximity" Content="Hold In Proximity"/>
-                                            <Button Style="{StaticResource SegmentChip}" Click="LaserProxMode_Click" Tag="PerStrokeIndependent" Content="Per-Stroke Fade"/>
-                                        </WrapPanel>
-                                        <CheckBox x:Name="LaserPermanentToggle" Content="Permanent Laser" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                        <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Core (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserCoreHexInput" Text="#FFFFFF" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                        <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Laser Glow (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserGlowHexInput" Text="#A33830" Width="70" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                        <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Hold (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserHoldInput" Text="1.2" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                        <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Grid.Column="0" Text="Fade (sec)" Foreground="{DynamicResource ThemeTextPrimary}" VerticalAlignment="Center" FontSize="12"/><Border Grid.Column="1" Background="{DynamicResource ThemeInputBg}" BorderBrush="{DynamicResource ThemeDividerBrush}" BorderThickness="1" CornerRadius="6"><TextBox x:Name="LaserFadeInput" Text="0.6" Width="48" Padding="4" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" TextAlignment="Center" TextChanged="Setting_Changed"/></Border></Grid>
-                                    </StackPanel>
-                                </ScrollViewer>
-                            </Border>
-                        </Popup>
-
-                        <Rectangle x:Name="DockSep1" Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/>
-
-                        <Button x:Name="UndoBtn" Style="{StaticResource IconButton}" Click="UndoBtn_Click" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" RenderTransformOrigin="0.5,0.5" ToolTip="Undo (Ctrl+Z)" Padding="8">
-                            <Path Data="M 9 14 L 4 9 L 9 4 M 4 9 L 15 9 A 5 5 0 0 1 20 14 A 5 5 0 0 1 15 19 L 11 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="15" Stretch="Uniform"/>
-                        </Button>
-                        <Button x:Name="RedoBtn" Style="{StaticResource IconButton}" Click="RedoBtn_Click" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" RenderTransformOrigin="0.5,0.5" ToolTip="Redo (Ctrl+Y)" Padding="8">
-                            <Path Data="M 15 14 L 20 9 L 15 4 M 20 9 L 9 9 A 5 5 0 0 0 4 14 A 5 5 0 0 0 9 19 L 13 19" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Height="15" Stretch="Uniform"/>
-                        </Button>
-
-                        <Rectangle x:Name="DockSep2" Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/>
-
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="PointerBtn" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Pan / Select (Esc) — Hold Space anywhere to Pan"><Path Data="M 6 4 L 14 24 L 17 17 L 24 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="SelectBtn" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Smart Lasso (S) — Ctrl+A selects all strokes"><Path Data="M 4 10 C 6 4, 12 6, 18 8 C 22 10, 16 20, 10 18 C 4 16, 2 16, 4 10 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeDashArray="3,2" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="PenBtn" IsChecked="True" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Pro Pen (P) — Hold Shift for Perfect Shapes"><Path Data="M 18 4 L 20 6 L 9 17 L 4 18 L 5 13 Z M 16 6 L 18 8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="HighlightBtn" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Highlighter (M)"><Path Data="M 16 4 L 20 8 L 8 20 L 2 20 L 2 14 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="LaserBtn" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Neon Laser (L) — Live Proximity Reticle"><Path Data="M 7 17 L 15 9 A 2 2 0 0 1 18 12 L 10 20 A 2 2 0 0 1 7 17 Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-                        <RadioButton Style="{StaticResource GlassTool}" x:Name="EraserBtn" Checked="Tool_Checked" MouseEnter="DockItem_MouseEnter" MouseLeave="DockItem_MouseLeave" ToolTip="Smart Eraser (E) — Or Stylus Button / Right-Click"><Path Data="M 18 4 L 22 8 L 12 18 L 6 12 Z M 12 18 L 2 18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="2.1" StrokeLineJoin="Round" Fill="Transparent" Height="17" Stretch="Uniform"/></RadioButton>
-
-                        <Rectangle x:Name="DockSep3" Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/>
-
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0">
-                            <Button x:Name="QuickInk1" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 1 (Right-click to save current ink)"><Ellipse x:Name="QuickInk1Dot" Width="16" Height="16" Fill="#1D4473" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
-                            <Button x:Name="QuickInk2" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 2 (Right-click to save current ink)"><Ellipse x:Name="QuickInk2Dot" Width="16" Height="16" Fill="#A33830" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
-                            <Button x:Name="QuickInk3" Style="{StaticResource IconButton}" Padding="4" Click="QuickInk_Click" MouseRightButtonUp="QuickInk_RightClick" ToolTip="Quick Ink 3 (Right-click to save current ink)"><Ellipse x:Name="QuickInk3Dot" Width="16" Height="16" Fill="#3B3530" Stroke="#45FFFFFF" StrokeThickness="1"/></Button>
-                        </StackPanel>
-
-                        <Button x:Name="ColorBtn" Style="{StaticResource IconButton}" Click="ColorBtn_Click" ToolTip="Full Ink &amp; Canvas Spectrum" Margin="2,0" Padding="6">
-                            <StackPanel Orientation="Horizontal">
-                                <Ellipse x:Name="ActiveColorIndicator" Width="20" Height="20" Fill="#1D4473" Stroke="#70FFFFFF" StrokeThickness="1.5"/>
-                                <TextBlock Text="&#9662;" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="9" Margin="6,2,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                        <Popup x:Name="ColorPopup" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" PlacementTarget="{Binding ElementName=ColorBtn}" Placement="Top" VerticalOffset="-12">
-                            <Border Background="{DynamicResource ThemePopoverBg}" BorderBrush="{DynamicResource ThemeRimBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
-                                <StackPanel>
-                                    <TextBlock Text="PRO INK SPECTRUM (Ctrl+1..0)" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,8"/>
-                                    <WrapPanel Width="248" x:Name="PaletteGrid"/>
-                                    <TextBlock Text="CUSTOM INK HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
-                                    <TextBox x:Name="CustomInkHex" Width="130" HorizontalAlignment="Left" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="1" BorderBrush="{DynamicResource ThemeDividerBrush}" Padding="6" TextChanged="CustomInkHex_TextChanged" ToolTip="e.g. #1D4473"/>
-
-                                    <TextBlock Text="EYE-COMFORT PAPER &amp; NIGHT CANVASES" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,14,0,8"/>
-                                    <WrapPanel Width="248" x:Name="BgPaletteGrid"/>
-                                    <TextBlock Text="CUSTOM CANVAS HEX" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10.5" FontWeight="Bold" Margin="0,10,0,4"/>
-                                    <TextBox x:Name="CustomBgHex" Width="130" HorizontalAlignment="Left" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="1" BorderBrush="{DynamicResource ThemeDividerBrush}" Padding="6" TextChanged="CustomBgHex_TextChanged" ToolTip="e.g. #EDE5DC"/>
-                                </StackPanel>
-                            </Border>
-                        </Popup>
-
-                        <Rectangle x:Name="DockSep4" Width="1" Height="18" Fill="{DynamicResource ThemeDividerBrush}" Margin="6,4"/>
-                        <Slider x:Name="SizeSlider" Minimum="0.5" Maximum="50" Value="2.8" Width="82" Margin="4,0" ValueChanged="Size_Changed" IsMoveToPointEnabled="True"/>
-                        <TextBox x:Name="SizeInput" Text="{Binding Value, ElementName=SizeSlider, Mode=OneWay, StringFormat=F1}" Width="34" TextAlignment="Center" VerticalAlignment="Center" Margin="2,0,4,0" FontWeight="Bold" Background="Transparent" Foreground="{DynamicResource ThemeTextPrimary}" CaretBrush="{DynamicResource ThemeTextPrimary}" BorderThickness="0" KeyDown="SizeInput_KeyDown" LostFocus="SizeInput_LostFocus"/>
-                    </WrapPanel>
-                </Grid>
-            </Border>
 
             <!-- EXPORT OVERLAY -->
             <Grid x:Name="ExportOverlay" Visibility="Collapsed" Background="#B2000000" Panel.ZIndex="2000">
@@ -807,7 +796,6 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                     </StackPanel>
                 </Border>
             </Grid>
-
         </Grid>
     </Grid>
 </Grid>
@@ -827,6 +815,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Input.StylusPlugIns;
 using System.Windows.Ink;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -842,6 +831,79 @@ using PdfSharp.Drawing;
 
 namespace TeachingAnnotator
 {
+    // Real-time live smoothing DynamicRenderer: smooths points AS YOU WRITE so ink never snaps after lift
+    public class SmoothDynamicRenderer : DynamicRenderer
+    {
+        private readonly object _lock = new object();
+        private Point _lastSmoothed;
+        private bool _hasPoint = false;
+        public bool SmoothingEnabled { get; set; } = true;
+
+        protected override void OnStylusDown(RawStylusInput rawStylusInput)
+        {
+            lock (_lock)
+            {
+                var pts = rawStylusInput.GetStylusPoints();
+                if (pts != null && pts.Count > 0)
+                {
+                    _lastSmoothed = (Point)pts[0];
+                    _hasPoint = true;
+                }
+                else _hasPoint = false;
+            }
+            base.OnStylusDown(rawStylusInput);
+        }
+
+        protected override void OnStylusMove(RawStylusInput rawStylusInput)
+        {
+            if (SmoothingEnabled)
+            {
+                var raw = rawStylusInput.GetStylusPoints();
+                if (raw != null && raw.Count > 0)
+                {
+                    lock (_lock)
+                    {
+                        if (_hasPoint)
+                        {
+                            var smoothed = new StylusPointCollection(raw.Description);
+                            for (int i = 0; i < raw.Count; i++)
+                            {
+                                var rp = raw[i];
+                                double sx = 0.65 * rp.X + 0.35 * _lastSmoothed.X;
+                                double sy = 0.65 * rp.Y + 0.35 * _lastSmoothed.Y;
+                                float pressure = Math.Clamp(rp.PressureFactor, 0.05f, 1.0f);
+
+                                double dx = sx - _lastSmoothed.X, dy = sy - _lastSmoothed.Y;
+                                if (dx * dx + dy * dy > 16.0)
+                                    smoothed.Add(ClonePointAt(rp, 0.5 * (_lastSmoothed.X + sx), 0.5 * (_lastSmoothed.Y + sy), pressure));
+
+                                smoothed.Add(ClonePointAt(rp, sx, sy, pressure));
+                                _lastSmoothed = new Point(sx, sy);
+                            }
+                            rawStylusInput.SetStylusPoints(smoothed);
+                        }
+                    }
+                }
+            }
+            base.OnStylusMove(rawStylusInput);
+        }
+
+        protected override void OnStylusUp(RawStylusInput rawStylusInput)
+        {
+            lock (_lock) { _hasPoint = false; }
+            base.OnStylusUp(rawStylusInput);
+        }
+
+        private static StylusPoint ClonePointAt(StylusPoint template, double x, double y, float pressure)
+        {
+            var sp = template;
+            sp.X = x;
+            sp.Y = y;
+            sp.PressureFactor = pressure;
+            return sp;
+        }
+    }
+
     public class NotePage
     {
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -885,10 +947,9 @@ namespace TeachingAnnotator
         public string UiThemeId { get; set; } = "AppleLiquidGlass";
         public string DynamicIslandMode { get; set; } = "AutoMorph";
         public double GlassOpacityPercent { get; set; } = 86.0;
-        public string DockPosition { get; set; } = "BottomFloating";
-        public bool DockMagnification { get; set; } = true;
-        public bool ZenAutoDimChrome { get; set; } = false;
         public string CustomAccentHex { get; set; } = "";
+        public bool StylusTapToggleEraser { get; set; } = false;
+        public bool LiveSmoothingEnabled { get; set; } = true;
 
         public string ActiveTool { get; set; } = "Pen";
         public string PenColor { get; set; } = "#1D4473";
@@ -906,9 +967,8 @@ namespace TeachingAnnotator
         public string LaserGlowColor { get; set; } = "#A33830";
         public double LaserHoldDelay { get; set; } = 1.2;
         public double LaserFadeDuration { get; set; } = 0.6;
-        public double LaserGlow { get; set; } = 24.0;
         public bool LaserPermanent { get; set; } = false;
-        public string LaserProximityMode { get; set; } = "SmartFadeAfterLift";
+        public string LaserProximityMode { get; set; } = "HoldWhileInProximity";
 
         public bool PressureEnabled { get; set; } = true;
         public bool StrokeEraserEnabled { get; set; } = true;
@@ -966,6 +1026,7 @@ namespace TeachingAnnotator
         private Section _activeSection;
         private NotePage _activePage;
 
+        private readonly SmoothDynamicRenderer _smoothRenderer = new SmoothDynamicRenderer();
         private readonly string _root;
         private double _zoom = 1.0;
         private bool _appLoaded = false;
@@ -982,7 +1043,6 @@ namespace TeachingAnnotator
         private bool _isLaserDrawing = false;
         private bool _isManualErasing = false;
         private bool _spaceDown = false;
-        private bool _islandExpanded = false;
         private DateTime _lastLaserActivityUtc = DateTime.UtcNow;
 
         private DispatcherTimer _laserHoldTimer;
@@ -1000,8 +1060,6 @@ namespace TeachingAnnotator
         private StrokeCollection _clonedStrokesBeforeMove;
         private StrokeCollection _copied = new StrokeCollection();
 
-        private bool _isDraggingToolbar = false;
-        private Point _toolbarDragStart;
         private bool _isPanning = false;
         private Point _panStart;
         private double _panScrollX, _panScrollY;
@@ -1062,18 +1120,8 @@ namespace TeachingAnnotator
             Directory.CreateDirectory(System.IO.Path.Combine(_root, "notebooks"));
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
-            // CRITICAL FIX: Include BarrelButton in InkCanvas StylusPointDescription so Windows Ink delivers side-button packet data
-            try
-            {
-                MainInkCanvas.DefaultStylusPointDescription = new StylusPointDescription(new[]
-                {
-                    new StylusPointPropertyInfo(StylusPointProperties.X),
-                    new StylusPointPropertyInfo(StylusPointProperties.Y),
-                    new StylusPointPropertyInfo(StylusPointProperties.NormalPressure),
-                    new StylusPointPropertyInfo(StylusPointProperties.BarrelButton)
-                });
-            }
-            catch { }
+            // Live real-time smoothing while writing
+            MainInkCanvas.DynamicRenderer = _smoothRenderer;
 
             MainInkCanvas.Strokes.StrokesChanged += MainInkCanvas_StrokesChanged;
             LaserInkCanvas.Strokes.StrokesChanged += LaserInkCanvas_StrokesChanged;
@@ -1106,6 +1154,7 @@ namespace TeachingAnnotator
             _penSize = _settings.PenSize;
             _highlightSize = _settings.HighlightSize;
             _laserSize = _settings.LaserSize;
+            _smoothRenderer.SmoothingEnabled = _settings.LiveSmoothingEnabled;
 
             BuildPalettes();
             ApplySettingsToUI();
@@ -1186,7 +1235,6 @@ namespace TeachingAnnotator
             _settings.UiThemeId = themeId;
 
             bool isDark = true;
-            double dockRadius = 22;
             string winBg = "#09090D", chromeBg = "#CC111217", isl1 = "#E01C1E26", isl2 = "#C4101116";
             string dock1 = "#D81B1D25", dock2 = "#BE101116", popBg = "#EC14151B";
             string rim1 = "#78FFFFFF", rim2 = "#28FFFFFF", rim3 = "#14FFFFFF", sheen = "#3AFFFFFF";
@@ -1195,28 +1243,28 @@ namespace TeachingAnnotator
             switch (themeId)
             {
                 case "LiquidGlassLight":
-                    isDark = false; dockRadius = 22;
+                    isDark = false;
                     winBg = "#E3DFD8"; chromeBg = "#E2F6F4EF"; isl1 = "#EEFCFBF8"; isl2 = "#D8ECE8E0";
                     dock1 = "#EAFBF9F5"; dock2 = "#D4ECE7DF"; popBg = "#F5F7F4EE";
                     rim1 = "#FFFFFFFF"; rim2 = "#5094A3B8"; rim3 = "#26000000"; sheen = "#95FFFFFF";
                     txt1 = "#1E293B"; txt2 = "#64748B"; accent = "#007AFF"; hover = "#18000000"; inputBg = "#EAE4DC"; div = "#22000000";
                     break;
                 case "KyotoPaperMinimal":
-                    isDark = false; dockRadius = 14;
+                    isDark = false;
                     winBg = "#E5DDD3"; chromeBg = "#EDE5DC"; isl1 = "#F4EFE7"; isl2 = "#EFE8DE";
                     dock1 = "#F4EFE7"; dock2 = "#EDE5DC"; popBg = "#F7F2EB";
                     rim1 = "#D2C7BA"; rim2 = "#C7BBB0"; rim3 = "#BFB2A6"; sheen = "#40FFFFFF";
                     txt1 = "#3B3530"; txt2 = "#786F66"; accent = "#B86B4B"; hover = "#143B3530"; inputBg = "#E8DFD4"; div = "#283B3530";
                     break;
                 case "EInkMonochrome":
-                    isDark = false; dockRadius = 10;
+                    isDark = false;
                     winBg = "#DBD9D3"; chromeBg = "#E7E6E2"; isl1 = "#EFEEEA"; isl2 = "#E7E6E2";
                     dock1 = "#EFEEEA"; dock2 = "#E7E6E2"; popBg = "#F2F1ED";
                     rim1 = "#552E2F30"; rim2 = "#402E2F30"; rim3 = "#552E2F30"; sheen = "#00FFFFFF";
                     txt1 = "#1F2022"; txt2 = "#5C5E61"; accent = "#2E2F30"; hover = "#14000000"; inputBg = "#DFDDD8"; div = "#302E2F30";
                     break;
                 case "ObsidianProStudio":
-                    isDark = true; dockRadius = 16;
+                    isDark = true;
                     winBg = "#08080A"; chromeBg = "#111114"; isl1 = "#18191E"; isl2 = "#111216";
                     dock1 = "#18191E"; dock2 = "#111216"; popBg = "#15161B";
                     rim1 = "#36FFFFFF"; rim2 = "#1FFFFFFF"; rim3 = "#14FFFFFF"; sheen = "#18FFFFFF";
@@ -1251,59 +1299,10 @@ namespace TeachingAnnotator
             Resources["ThemeInputBg"] = new SolidColorBrush(SafeColor(inputBg, Colors.Black));
             Resources["ThemeDividerBrush"] = new SolidColorBrush(SafeColor(div, Colors.Gray));
 
-            if (MainToolbar != null) MainToolbar.CornerRadius = new CornerRadius(dockRadius);
-            ApplyDockAndIslandLayout();
+            if (DynamicIslandBorder != null)
+                DynamicIslandBorder.Visibility = _settings.DynamicIslandMode == "Hidden" ? Visibility.Collapsed : Visibility.Visible;
+
             ApplyNativeWindowBackdrop(isDark);
-        }
-
-        private void ApplyDockAndIslandLayout()
-        {
-            if (MainToolbar == null || ToolbarWrapPanel == null || DynamicIslandBorder == null) return;
-
-            bool vertical = _settings.DockPosition == "LeftVertical";
-            ToolbarWrapPanel.Orientation = vertical ? Orientation.Vertical : Orientation.Horizontal;
-
-            var seps = new[] { DockSep1, DockSep2, DockSep3, DockSep4 };
-            foreach (var sep in seps)
-            {
-                if (sep == null) continue;
-                sep.Width = vertical ? 22 : 1;
-                sep.Height = vertical ? 1 : 18;
-                sep.Margin = vertical ? new Thickness(4, 6, 4, 6) : new Thickness(6, 4, 6, 4);
-            }
-
-            if (_settings.DockPosition == "LeftVertical")
-            {
-                MainToolbar.HorizontalAlignment = HorizontalAlignment.Left;
-                MainToolbar.VerticalAlignment = VerticalAlignment.Center;
-                MainToolbar.Margin = new Thickness(16, 0, 0, 0);
-            }
-            else if (_settings.DockPosition == "TopDocked")
-            {
-                MainToolbar.HorizontalAlignment = HorizontalAlignment.Center;
-                MainToolbar.VerticalAlignment = VerticalAlignment.Top;
-                MainToolbar.Margin = new Thickness(0, 56, 0, 0);
-            }
-            else
-            {
-                MainToolbar.HorizontalAlignment = HorizontalAlignment.Center;
-                MainToolbar.VerticalAlignment = VerticalAlignment.Bottom;
-                MainToolbar.Margin = new Thickness(0, 0, 0, 18);
-            }
-
-            if (_settings.DynamicIslandMode == "Hidden")
-            {
-                DynamicIslandBorder.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                DynamicIslandBorder.Visibility = Visibility.Visible;
-                if (_settings.DynamicIslandMode == "AlwaysExpanded") _islandExpanded = true;
-                else if (_settings.DynamicIslandMode == "AlwaysCompact") _islandExpanded = false;
-                DynamicIslandExpandedRow.Visibility = _islandExpanded ? Visibility.Visible : Visibility.Collapsed;
-                if (IslandChevron != null)
-                    IslandChevron.Data = Geometry.Parse(_islandExpanded ? "M 2 8 L 6 4 L 10 8" : "M 2 4 L 6 8 L 10 4");
-            }
         }
 
         private void ShowIslandPulse(string message, Color dotColor)
@@ -1313,8 +1312,8 @@ namespace TeachingAnnotator
             IslandActivityText.Text = message;
             IslandActivityPill.Visibility = Visibility.Visible;
             var ease = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseOut };
-            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
-            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
+            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(170)) { EasingFunction = ease });
+            IslandPulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.90, 1.0, TimeSpan.FromMilliseconds(170)) { EasingFunction = ease });
             _islandPulseTimer.Stop();
             _islandPulseTimer.Start();
         }
@@ -1330,22 +1329,6 @@ namespace TeachingAnnotator
                 IslandToolDot.Fill = ActiveColorIndicator.Fill;
                 string toolName = PenBtn.IsChecked == true ? "Pen" : HighlightBtn.IsChecked == true ? "Highlighter" : LaserBtn.IsChecked == true ? "Laser" : EraserBtn.IsChecked == true ? "Eraser" : SelectBtn.IsChecked == true ? "Lasso" : "Pointer";
                 IslandToolText.Text = $"{toolName} \u00B7 {SizeSlider.Value:F1}";
-            }
-        }
-
-        private void IslandExpand_Click(object sender, RoutedEventArgs e)
-        {
-            if (_settings.DynamicIslandMode == "AlwaysCompact") _settings.DynamicIslandMode = "AutoMorph";
-            _islandExpanded = !_islandExpanded;
-            ApplyDockAndIslandLayout();
-        }
-
-        private void CollapseIslandIfAuto()
-        {
-            if (_islandExpanded && _settings.DynamicIslandMode == "AutoMorph")
-            {
-                _islandExpanded = false;
-                ApplyDockAndIslandLayout();
             }
         }
 
@@ -1369,15 +1352,7 @@ namespace TeachingAnnotator
         private void IslandMode_Click(object sender, RoutedEventArgs e)
         {
             _settings.DynamicIslandMode = ((Button)sender).Tag.ToString();
-            ApplyDockAndIslandLayout();
-            ScheduleSave();
-        }
-
-        private void DockPosition_Click(object sender, RoutedEventArgs e)
-        {
-            _settings.DockPosition = ((Button)sender).Tag.ToString();
-            ToolbarTransform.X = 0; ToolbarTransform.Y = 0;
-            ApplyDockAndIslandLayout();
+            ApplyUiTheme(_settings.UiThemeId);
             ScheduleSave();
         }
 
@@ -1390,36 +1365,7 @@ namespace TeachingAnnotator
 
         private void ToggleZen_Click(object sender, RoutedEventArgs e)
         {
-            var v = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-            MainToolbar.Visibility = v;
-            if (_settings.DynamicIslandMode != "Hidden") DynamicIslandBorder.Visibility = v;
-        }
-
-        private void DockItem_MouseEnter(object sender, MouseEventArgs e)
-        {
-            if (!_settings.DockMagnification || !(sender is FrameworkElement fe)) return;
-            if (!(fe.RenderTransform is ScaleTransform st)) { st = new ScaleTransform(1, 1); fe.RenderTransform = st; }
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.13, TimeSpan.FromMilliseconds(110)) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.13, TimeSpan.FromMilliseconds(110)) { EasingFunction = ease });
-        }
-
-        private void DockItem_MouseLeave(object sender, MouseEventArgs e)
-        {
-            if (!(sender is FrameworkElement fe)) return;
-            if (!(fe.RenderTransform is ScaleTransform st)) return;
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            st.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease });
-            st.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease });
-        }
-
-        private void SetChromeWritingDim(bool dim)
-        {
-            if (!_settings.ZenAutoDimChrome) return;
-            double target = dim ? 0.25 : 1.0;
-            var dur = TimeSpan.FromMilliseconds(160);
-            if (MainToolbar.Visibility == Visibility.Visible) MainToolbar.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(target, dur));
-            if (DynamicIslandBorder.Visibility == Visibility.Visible) DynamicIslandBorder.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(target, dur));
+            MainToolbar.Visibility = MainToolbar.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
         // ================= CHROME & HELPERS =================
@@ -1515,8 +1461,8 @@ namespace TeachingAnnotator
             _isUpdatingUI = true;
             GlassOpacitySlider.Value = _settings.GlassOpacityPercent;
             CustomAccentHexInput.Text = _settings.CustomAccentHex ?? "";
-            DockMagToggle.IsChecked = _settings.DockMagnification;
-            ZenAutoDimToggle.IsChecked = _settings.ZenAutoDimChrome;
+            StylusTapToggle.IsChecked = _settings.StylusTapToggleEraser;
+            LiveSmoothToggle.IsChecked = _settings.LiveSmoothingEnabled;
 
             LightModeToggle.IsChecked = _settings.LightMode;
             AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen;
@@ -1559,8 +1505,9 @@ namespace TeachingAnnotator
 
             _settings.GlassOpacityPercent = GlassOpacitySlider.Value;
             _settings.CustomAccentHex = CustomAccentHexInput.Text.Trim();
-            _settings.DockMagnification = DockMagToggle.IsChecked == true;
-            _settings.ZenAutoDimChrome = ZenAutoDimToggle.IsChecked == true;
+            _settings.StylusTapToggleEraser = StylusTapToggle.IsChecked == true;
+            _settings.LiveSmoothingEnabled = LiveSmoothToggle.IsChecked == true;
+            _smoothRenderer.SmoothingEnabled = _settings.LiveSmoothingEnabled;
 
             _settings.LightMode = LightModeToggle.IsChecked == true;
             _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true;
@@ -1837,7 +1784,7 @@ namespace TeachingAnnotator
             {
                 var b = new Border
                 {
-                    CornerRadius = new CornerRadius(10, 10, 0, 0), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 4, 0),
+                    CornerRadius = new CornerRadius(10, 10, 0, 0), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(0, 0, 4, 0),
                     Cursor = Cursors.Hand, Background = sec == _activeSection ? (Brush)Resources["ThemeHoverBg"] : Brushes.Transparent
                 };
                 var sp = new StackPanel { Orientation = Orientation.Horizontal };
@@ -1845,14 +1792,14 @@ namespace TeachingAnnotator
                 {
                     Text = sec.Title, ToolTip = "Double-click or Right-click to rename",
                     Foreground = sec == _activeSection ? (Brush)Resources["ThemeTextPrimary"] : (Brush)Resources["ThemeTextMuted"],
-                    FontWeight = FontWeights.SemiBold, FontSize = 13, VerticalAlignment = VerticalAlignment.Center
+                    FontWeight = FontWeights.SemiBold, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center
                 };
-                sp.Children.Add(new System.Windows.Shapes.Ellipse { Width = 9, Height = 9, Fill = new SolidColorBrush(SafeColor(sec.Color, Colors.SkyBlue)), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, Fill = new SolidColorBrush(SafeColor(sec.Color, Colors.SkyBlue)), Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
                 sp.Children.Add(textBlock);
                 if (_activeNotebook.Sections.Count > 1)
                 {
-                    var close = new Button { Style = (Style)FindResource("IconButton"), Margin = new Thickness(10, 0, 0, 0), ToolTip = "Delete Section" };
-                    close.Content = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 0 0 L 8 8 M 8 0 L 0 8"), Stroke = (Brush)Resources["ThemeTextMuted"], StrokeThickness = 1.5, Stretch = Stretch.Uniform, Width = 8, Height = 8 };
+                    var close = new Button { Style = (Style)FindResource("IconButton"), Margin = new Thickness(9, 0, 0, 0), ToolTip = "Delete Section" };
+                    close.Content = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 0 0 L 8 8 M 8 0 L 0 8"), Stroke = (Brush)Resources["ThemeTextMuted"], StrokeThickness = 1.5, Stretch = Stretch.Uniform, Width = 7, Height = 7 };
                     var target = sec;
                     close.Click += (s, e) => { e.Handled = true; DeleteSection(target); };
                     sp.Children.Add(close);
@@ -2102,6 +2049,7 @@ namespace TeachingAnnotator
 
         private void AddPage_Click(object sender, RoutedEventArgs e)
         {
+            IslandExpandToggle.IsChecked = false;
             int idx = _activePage != null ? _activeSection.Pages.IndexOf(_activePage) + 1 : _activeSection.Pages.Count;
             var p = AddPageTo(_activeSection, idx);
             TouchModified(); RenderThumbs(); SwitchPage(p);
@@ -2340,6 +2288,7 @@ namespace TeachingAnnotator
                 else if (_settings.AutoFitOnOpen) FitZoom_Click(null, null);
             }
             CanvasMenuToggle.IsChecked = false;
+            IslandExpandToggle.IsChecked = false;
         }
 
         private void GridPattern_Click(object sender, RoutedEventArgs e)
@@ -2520,7 +2469,7 @@ namespace TeachingAnnotator
             PageHost.Background = new SolidColorBrush(cBg);
         }
 
-        // ================= TOOLS, DIRECT BARREL ERASER & ZERO-LAG LASER =================
+        // ================= TOOLS, UNIVERSAL WACOM ERASER & LASER PROXIMITY =================
         private void Tool_Checked(object sender, RoutedEventArgs e) { if (!_appLoaded || _isUpdatingUI || MainInkCanvas == null) return; SyncToolToUI(); }
         private void SyncToolToUI()
         {
@@ -2550,9 +2499,12 @@ namespace TeachingAnnotator
             ScheduleSave();
         }
 
-        private bool IsStylusNonInvertedErase(StylusEventArgs e)
+        // Catches ALL Wacom/Surface/HID eraser pathways: Inverted, StylusButtons, Packet Barrel/SecondaryTip, RightClick
+        private bool IsStylusAnyEraseActive(StylusEventArgs e)
         {
             if (e?.StylusDevice == null) return false;
+            if (e.StylusDevice.Inverted) return true;
+
             foreach (StylusButton btn in e.StylusDevice.StylusButtons)
                 if (btn.Guid != StylusPointProperties.TipButton.Id && btn.StylusButtonState == StylusButtonState.Down)
                     return true;
@@ -2580,7 +2532,7 @@ namespace TeachingAnnotator
             if (MainInkCanvas == null || MainInkCanvas.Strokes.Count == 0) return;
             if (_settings.StrokeEraserEnabled)
             {
-                double hitDia = Math.Max(10.0, SizeSlider.Value * 3.0);
+                double hitDia = Math.Max(12.0, SizeSlider.Value * 3.5);
                 var hits = MainInkCanvas.Strokes.HitTest(pt, hitDia);
                 if (hits.Count > 0) MainInkCanvas.Strokes.Remove(hits);
             }
@@ -2597,7 +2549,7 @@ namespace TeachingAnnotator
             {
                 _isManualErasing = true;
                 UpdateCursor();
-                ShowIslandPulse("Stylus Eraser", SafeColor("#A33830", Colors.Red));
+                ShowIslandPulse("Wacom Eraser", SafeColor("#A33830", Colors.Red));
             }
         }
 
@@ -2612,30 +2564,41 @@ namespace TeachingAnnotator
 
         private void InkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e)
         {
+            _penInRange = true;
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
-            if (IsStylusNonInvertedErase(e)) EnterManualEraseMode();
-            else if (_isManualErasing && !e.StylusDevice.Inverted) ExitManualEraseMode();
+            if (IsStylusAnyEraseActive(e)) EnterManualEraseMode();
+            else if (_isManualErasing) ExitManualEraseMode();
             UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
         }
 
         private void InkCanvas_PreviewStylusButtonDown(object sender, StylusButtonEventArgs e)
         {
             if (e.StylusButton != null && e.StylusButton.Guid != StylusPointProperties.TipButton.Id)
+            {
+                if (_settings.StylusTapToggleEraser)
+                {
+                    if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true;
+                    else EraserBtn.IsChecked = true;
+                    ShowIslandPulse(EraserBtn.IsChecked == true ? "Eraser ON" : "Pen ON", SafeColor("#A33830", Colors.Red));
+                    e.Handled = true;
+                    return;
+                }
                 EnterManualEraseMode();
+            }
         }
 
         private void InkCanvas_PreviewStylusButtonUp(object sender, StylusButtonEventArgs e)
         {
-            if (_isManualErasing && !IsStylusNonInvertedErase(e)) ExitManualEraseMode();
+            if (!_settings.StylusTapToggleEraser && _isManualErasing && !IsStylusAnyEraseActive(e))
+                ExitManualEraseMode();
         }
 
         private void InkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
         {
-            CollapseIslandIfAuto();
+            IslandExpandToggle.IsChecked = false;
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
-            if (e.StylusDevice.Inverted) return; // Native EditingModeInverted handles tail erasers natively
 
-            if (IsStylusNonInvertedErase(e) || _isManualErasing)
+            if (IsStylusAnyEraseActive(e) || _isManualErasing)
             {
                 EnterManualEraseMode();
                 EraseAtPoint(e.GetPosition(MainInkCanvas));
@@ -2648,17 +2611,14 @@ namespace TeachingAnnotator
             {
                 ProcessEyedropper(e.GetPosition(MainInkCanvas));
                 e.Handled = true;
-                return;
             }
-
-            SetChromeWritingDim(true);
         }
 
         private void InkCanvas_PreviewStylusMove(object sender, StylusEventArgs e)
         {
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) return;
 
-            if (!e.InAir && !e.StylusDevice.Inverted && (IsStylusNonInvertedErase(e) || _isManualErasing))
+            if (!e.InAir && (IsStylusAnyEraseActive(e) || _isManualErasing))
             {
                 EnterManualEraseMode();
                 EraseAtPoint(e.GetPosition(MainInkCanvas));
@@ -2678,25 +2638,22 @@ namespace TeachingAnnotator
 
         private void InkCanvas_PreviewStylusUp(object sender, StylusEventArgs e)
         {
-            SetChromeWritingDim(false);
             if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
         }
 
-        private void InkCanvas_StylusOutOfRange(object sender, StylusEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            ExitManualEraseMode();
-        }
-
-        private void InkCanvas_LostStylusCapture(object sender, StylusEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            ExitManualEraseMode();
-        }
+        private void InkCanvas_StylusOutOfRange(object sender, StylusEventArgs e) { ExitManualEraseMode(); }
+        private void InkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { ExitManualEraseMode(); }
 
         private void MainInkCanvas_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            CollapseIslandIfAuto();
+            IslandExpandToggle.IsChecked = false;
+            if (_settings.StylusTapToggleEraser && e.StylusDevice != null)
+            {
+                if (EraserBtn.IsChecked == true) PenBtn.IsChecked = true;
+                else EraserBtn.IsChecked = true;
+                e.Handled = true;
+                return;
+            }
             EnterManualEraseMode();
             EraseAtPoint(e.GetPosition(MainInkCanvas));
             MainInkCanvas.CaptureMouse();
@@ -2709,11 +2666,7 @@ namespace TeachingAnnotator
             if (_isManualErasing) { ExitManualEraseMode(); e.Handled = true; }
         }
 
-        private void MainInkCanvas_LostMouseCapture(object sender, MouseEventArgs e)
-        {
-            SetChromeWritingDim(false);
-            ExitManualEraseMode();
-        }
+        private void MainInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { ExitManualEraseMode(); }
 
         private void CanvasWrapper_PreviewStylusInAirMove(object sender, StylusEventArgs e)
         {
@@ -2753,7 +2706,7 @@ namespace TeachingAnnotator
 
         private void MainInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
-            CollapseIslandIfAuto();
+            IslandExpandToggle.IsChecked = false;
             if (_spaceDown && e.LeftButton == MouseButtonState.Pressed) { StartPanning(e); e.Handled = true; return; }
             if (e.LeftButton != MouseButtonState.Pressed) return;
 
@@ -2806,10 +2759,8 @@ namespace TeachingAnnotator
                     MainInkCanvas.Select(new StrokeCollection());
                     StartPanning(e);
                     e.Handled = true;
-                    return;
                 }
             }
-            SetChromeWritingDim(true);
         }
 
         private void MainInkCanvas_PreviewMouseMove(object sender, MouseEventArgs e)
@@ -2859,7 +2810,6 @@ namespace TeachingAnnotator
                 MainInkCanvas.IsHitTestVisible = false;
                 LaserInkCanvas.IsHitTestVisible = true;
                 LaserInkCanvas.EditingMode = InkCanvasEditingMode.Ink;
-                // Zero-shader GPU-native vibrant core stroke (paired glow added cleanly in StrokesChanged)
                 LaserInkCanvas.DefaultDrawingAttributes = new DrawingAttributes { Color = _laserCoreColor, Width = size, Height = size, FitToCurve = true, StylusTip = StylusTip.Ellipse, IgnorePressure = true };
                 LaserInkCanvas.Cursor = inkCursor;
             }
@@ -2878,10 +2828,42 @@ namespace TeachingAnnotator
 
         private void ColorBtn_Click(object sender, RoutedEventArgs e) { ColorPopup.IsOpen = true; }
 
-        // ================= ZERO-LAG LASER LIFECYCLE =================
+        // ================= ZERO-LAG LASER PROXIMITY & FADE =================
+        private void LaserInkCanvas_PreviewStylusInAirMove(object sender, StylusEventArgs e)
+        {
+            _penInRange = true;
+            _lastLaserActivityUtc = DateTime.UtcNow;
+            UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+        }
+
+        private void LaserInkCanvas_PreviewStylusMove(object sender, StylusEventArgs e)
+        {
+            _penInRange = true;
+            _lastLaserActivityUtc = DateTime.UtcNow;
+            UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+        }
+
+        private void LaserInkCanvas_StylusInRange(object sender, StylusEventArgs e)
+        {
+            _penInRange = true;
+            _lastLaserActivityUtc = DateTime.UtcNow;
+            if (LaserBtn.IsChecked == true) UpdateCursorAtPoint(e.GetPosition(CursorCanvas));
+        }
+
+        private void LaserInkCanvas_StylusOutOfRange(object sender, StylusEventArgs e)
+        {
+            _penInRange = false;
+            _isLaserDrawing = false;
+            CustomDotCursor.Visibility = Visibility.Hidden;
+            if (LaserInkCanvas.Strokes.Count > 0 && !_settings.LaserPermanent && _settings.LaserProximityMode == "HoldWhileInProximity")
+                RestartLaserHoldTimer();
+        }
+
+        private void LaserInkCanvas_StylusLeave(object sender, StylusEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
+
         private void LaserInkCanvas_PreviewStylusDown(object sender, StylusDownEventArgs e)
         {
-            CollapseIslandIfAuto();
+            IslandExpandToggle.IsChecked = false;
             if (_settings.PenOnly && e.StylusDevice.TabletDevice.Type == TabletDeviceType.Touch) { e.Handled = true; return; }
             _isLaserDrawing = true;
             _penInRange = true;
@@ -2890,7 +2872,7 @@ namespace TeachingAnnotator
         }
         private void LaserInkCanvas_PreviewStylusUp(object sender, StylusEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostStylusCapture(object sender, StylusEventArgs e) { _isLaserDrawing = false; }
-        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { CollapseIslandIfAuto(); _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
+        private void LaserInkCanvas_PreviewMouseDown(object sender, MouseButtonEventArgs e) { IslandExpandToggle.IsChecked = false; _isLaserDrawing = true; _lastLaserActivityUtc = DateTime.UtcNow; CancelLaserGroupFade(); }
         private void LaserInkCanvas_PreviewMouseUp(object sender, MouseButtonEventArgs e) { _isLaserDrawing = false; _lastLaserActivityUtc = DateTime.UtcNow; RestartLaserHoldTimer(); }
         private void LaserInkCanvas_LostMouseCapture(object sender, MouseEventArgs e) { _isLaserDrawing = false; }
 
@@ -2928,10 +2910,10 @@ namespace TeachingAnnotator
             if (_settings.LaserPermanent || _isLaserDrawing) return;
 
             bool holdInProx = _settings.LaserProximityMode == "HoldWhileInProximity";
-            bool safetyTimedOut = (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds > 8.0;
+            bool safetyTimedOut = (DateTime.UtcNow - _lastLaserActivityUtc).TotalSeconds > 25.0;
             if (holdInProx && _penInRange && !safetyTimedOut)
             {
-                _laserHoldTimer.Interval = TimeSpan.FromMilliseconds(250);
+                _laserHoldTimer.Interval = TimeSpan.FromMilliseconds(220);
                 _laserHoldTimer.Start();
                 return;
             }
@@ -2955,7 +2937,6 @@ namespace TeachingAnnotator
             if (_isUpdatingUI) return;
             if (e.Added.Count > 0)
             {
-                // Add crisp native GPU-accelerated neon glow stroke behind each core stroke (0 shader cost!)
                 _isUpdatingUI = true;
                 foreach (Stroke core in e.Added)
                 {
@@ -3057,32 +3038,52 @@ namespace TeachingAnnotator
             StrokeCollection finalAdded = new StrokeCollection(e.Added);
             StrokeCollection finalRemoved = new StrokeCollection(e.Removed);
 
+            // Live smoothing already ran in SmoothDynamicRenderer; only intercept Shift-Shape or Scribble-Erase!
             if (e.Added.Count > 0 && PenBtn.IsChecked == true && !Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
             {
-                _isSmoothing = true;
-                finalAdded.Clear();
+                bool shiftShape = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+                bool anyReplaced = false;
+                var replacement = new StrokeCollection();
+
                 foreach (var stroke in e.Added)
                 {
-                    if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)) { finalAdded.Add(RecognizeShape(stroke)); continue; }
-                    var newStroke = new Stroke(SmoothAndTaperPoints(stroke.StylusPoints), stroke.DrawingAttributes.Clone());
-
-                    if (_settings.ScribbleEraseEnabled && IsScribble(newStroke))
+                    if (shiftShape)
                     {
-                        var scribblePts = newStroke.StylusPoints.Select(p => (Point)p).ToList();
-                        Rect scribbleBounds = newStroke.GetBounds();
+                        replacement.Add(RecognizeShape(stroke));
+                        anyReplaced = true;
+                        continue;
+                    }
+
+                    if (_settings.ScribbleEraseEnabled && IsScribble(stroke))
+                    {
+                        var scribblePts = stroke.StylusPoints.Select(p => (Point)p).ToList();
+                        Rect scribbleBounds = stroke.GetBounds();
                         var hits = MainInkCanvas.Strokes.Where(s =>
                             s != stroke &&
                             !e.Added.Contains(s) &&
                             s.GetBounds().IntersectsWith(scribbleBounds) &&
                             scribblePts.Any(pt => s.HitTest(pt, 6.0))
                         ).ToList();
-                        if (hits.Count > 0) { foreach (var h in hits) { finalRemoved.Add(h); MainInkCanvas.Strokes.Remove(h); } continue; }
+                        if (hits.Count > 0)
+                        {
+                            anyReplaced = true;
+                            foreach (var h in hits) finalRemoved.Add(h);
+                            continue;
+                        }
                     }
-                    finalAdded.Add(newStroke);
+                    replacement.Add(stroke);
                 }
-                MainInkCanvas.Strokes.Remove(e.Added);
-                if (finalAdded.Count > 0) MainInkCanvas.Strokes.Add(finalAdded);
-                _isSmoothing = false;
+
+                if (anyReplaced)
+                {
+                    _isSmoothing = true;
+                    MainInkCanvas.Strokes.Remove(e.Added);
+                    foreach (var h in finalRemoved)
+                        if (MainInkCanvas.Strokes.Contains(h)) MainInkCanvas.Strokes.Remove(h);
+                    if (replacement.Count > 0) MainInkCanvas.Strokes.Add(replacement);
+                    finalAdded = replacement;
+                    _isSmoothing = false;
+                }
             }
 
             if (finalAdded.Count > 0) AutoExpandIfNeeded(finalAdded.GetBounds());
@@ -3155,29 +3156,6 @@ namespace TeachingAnnotator
             return xRev >= 5 && b.Width > 18 && b.Height < b.Width * 1.5;
         }
 
-        private StylusPointCollection SmoothAndTaperPoints(StylusPointCollection points)
-        {
-            if (points == null || points.Count < 5) return points;
-            var sm = new StylusPointCollection { points[0] };
-            for (int i = 1; i < points.Count - 1; i++)
-            {
-                var prev = points[i - 1]; var curr = points[i]; var next = points[i + 1];
-                double smX = 0.25 * prev.X + 0.50 * curr.X + 0.25 * next.X;
-                double smY = 0.25 * prev.Y + 0.50 * curr.Y + 0.25 * next.Y;
-                float p = curr.PressureFactor;
-                if (_settings.PressureEnabled)
-                {
-                    double dx = curr.X - prev.X, dy = curr.Y - prev.Y;
-                    double dist = Math.Sqrt(dx * dx + dy * dy);
-                    float vFac = (float)Math.Clamp(1.0 - (dist / 120.0), 0.78, 1.0);
-                    p = Math.Clamp(p * vFac, 0.05f, 1.0f);
-                }
-                sm.Add(new StylusPoint(smX, smY, p));
-            }
-            sm.Add(points[points.Count - 1]);
-            return sm;
-        }
-
         private void MainInkCanvas_SelectionTransforming(object sender, InkCanvasSelectionEditingEventArgs e)
         {
             if (_liveStrokesBeforeMove == null) { _liveStrokesBeforeMove = MainInkCanvas.GetSelectedStrokes(); _clonedStrokesBeforeMove = _liveStrokesBeforeMove.Clone(); }
@@ -3244,7 +3222,7 @@ namespace TeachingAnnotator
             if (LaserBtn.IsChecked == true)
             {
                 CustomDotCursor.StrokeThickness = 2.0;
-                CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(165, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B));
+                CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(170, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B));
                 CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor);
                 size = Math.Max(8, size + 5);
             }
@@ -3300,6 +3278,7 @@ namespace TeachingAnnotator
 
         private void FitZoom_Click(object sender, RoutedEventArgs e)
         {
+            IslandExpandToggle.IsChecked = false;
             if (MainScroll == null || Workspace.Width <= 0 || Workspace.Height <= 0) return;
             MainScroll.UpdateLayout();
             if (MainScroll.ViewportWidth <= 40 || MainScroll.ViewportHeight <= 40) return;
@@ -3308,7 +3287,7 @@ namespace TeachingAnnotator
             MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0);
         }
 
-        private void ResetZoom100_Click(object sender, RoutedEventArgs e) { PerformZoom(1.0 - _zoom); }
+        private void ResetZoom100_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; PerformZoom(1.0 - _zoom); }
 
         private void ZoomPercentInput_KeyDown(object sender, KeyEventArgs e)
         {
@@ -3334,14 +3313,16 @@ namespace TeachingAnnotator
             double cw = Workspace.Width * _zoom, ch = Workspace.Height * _zoom;
             double hm = (!double.IsNaN(cw) && MainScroll.ViewportWidth > cw) ? (MainScroll.ViewportWidth - cw) / 2.0 : 20;
             double vm = (!double.IsNaN(ch) && MainScroll.ViewportHeight > ch) ? (MainScroll.ViewportHeight - ch) / 2.0 : 20;
-            var t = new Thickness(hm, Math.Max(vm, 54), 20, 86);
+            var t = new Thickness(hm, vm, 20, 20);
             if (Workspace.Margin != t) Workspace.Margin = t;
         }
 
         private void ZoomOut_Click(object sender, RoutedEventArgs e) { PerformZoom(-0.20); }
         private void ZoomIn_Click(object sender, RoutedEventArgs e) { PerformZoom(0.20); }
 
-        private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    
+
+private void MainScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             e.Handled = true;
             if (Keyboard.Modifiers == ModifierKeys.Control) PerformZoom(e.Delta > 0 ? 0.15 : -0.15, e.GetPosition(MainScroll));
@@ -3353,25 +3334,18 @@ namespace TeachingAnnotator
         {
             if (e.MiddleButton == MouseButtonState.Pressed || (_spaceDown && e.LeftButton == MouseButtonState.Pressed)) { StartPanning(e); e.Handled = true; }
         }
+
         private void MainScroll_PreviewMouseMove(object sender, MouseEventArgs e)
         {
             if (_isPanning) { Point cur = e.GetPosition(this); MainScroll.ScrollToHorizontalOffset(_panScrollX - (cur.X - _panStart.X)); MainScroll.ScrollToVerticalOffset(_panScrollY - (cur.Y - _panStart.Y)); e.Handled = true; }
         }
+
         private void MainScroll_PreviewMouseUp(object sender, MouseButtonEventArgs e)
         {
-            SetChromeWritingDim(false);
             if (_isPanning && (e.MiddleButton == MouseButtonState.Released || e.LeftButton == MouseButtonState.Released)) { StopPanning(); e.Handled = true; }
         }
-        private void MainScroll_LostMouseCapture(object sender, MouseEventArgs e) { if (_isPanning) StopPanning(); }
 
-        private void ToolbarDrag_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ClickCount == 2) { ToolbarTransform.X = 0; ToolbarTransform.Y = 0; e.Handled = true; return; }
-            _isDraggingToolbar = true; _toolbarDragStart = e.GetPosition(this); ((UIElement)sender).CaptureMouse();
-        }
-        private void ToolbarDrag_MouseMove(object sender, MouseEventArgs e) { if (_isDraggingToolbar) { Point cur = e.GetPosition(this); ToolbarTransform.X += cur.X - _toolbarDragStart.X; ToolbarTransform.Y += cur.Y - _toolbarDragStart.Y; _toolbarDragStart = cur; } }
-        private void ToolbarDrag_MouseUp(object sender, MouseButtonEventArgs e) { _isDraggingToolbar = false; ((UIElement)sender).ReleaseMouseCapture(); }
-        private void ToolbarDrag_LostCapture(object sender, MouseEventArgs e) { _isDraggingToolbar = false; }
+        private void MainScroll_LostMouseCapture(object sender, MouseEventArgs e) { if (_isPanning) StopPanning(); }
 
         private async void ImportPdf_Click(object sender, RoutedEventArgs e)
         {
@@ -3442,6 +3416,7 @@ namespace TeachingAnnotator
         private void Export_Click(object sender, RoutedEventArgs e)
         {
             FileMenuToggle.IsChecked = false;
+            IslandExpandToggle.IsChecked = false;
             ExportOverlay.Visibility = Visibility.Visible; ExportOverlay.Opacity = 0;
             ExportOverlay.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
         }
@@ -3624,17 +3599,13 @@ namespace TeachingAnnotator
             }
             if (Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase) return;
 
-            if (e.Key == Key.Escape && (ColorPopup.IsOpen || FileMenuPopup.IsOpen || CanvasMenuPopup.IsOpen || SettingsMenuPopup.IsOpen || _islandExpanded))
+            if (e.Key == Key.Escape && (ColorPopup.IsOpen || FileMenuPopup.IsOpen || CanvasMenuPopup.IsOpen || SettingsMenuPopup.IsOpen || DynamicIslandPopup.IsOpen))
             {
                 ColorPopup.IsOpen = false;
                 FileMenuToggle.IsChecked = false;
                 CanvasMenuToggle.IsChecked = false;
                 SettingsMenuToggle.IsChecked = false;
-                if (_islandExpanded && _settings.DynamicIslandMode != "AlwaysExpanded")
-                {
-                    _islandExpanded = false;
-                    ApplyDockAndIslandLayout();
-                }
+                IslandExpandToggle.IsChecked = false;
                 e.Handled = true;
                 return;
             }
@@ -3758,7 +3729,7 @@ if [ "$NO_BUILD" = false ]; then
   echo "==> Source written. Restoring + building (Release)..."
   dotnet build -c Release
   echo ""
-  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v201 (Zero-Lag Liquid Glass)."
+  echo "==> BUILD COMPLETE. Anydraw Ultimate Apex Omni v202 (Wacom + Live Smooth + Top Menu Bar)."
   echo "    Run the app:  dotnet run -c Release"
   echo "    Or the exe:   bin/Release/net8.0-windows10.0.19041.0/Anydraw.exe"
 else
