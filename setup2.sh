@@ -6,7 +6,7 @@ if [[ "${1:-}" == "--no-build" ]]; then
   NO_BUILD=true
 fi
 
-echo "==> Anydraw Ultimate Apex Omni v209 (Wacom Audit + Live Laser Glow + Live Smooth)..."
+echo "==> Anydraw Ultimate Apex Omni v210 (Wacom Audit + Live Laser Glow + Live Smooth)..."
 command -v dotnet >/dev/null 2>&1 || { echo "ERROR: .NET SDK 8 not found."; exit 1; }
 
 rm -rf TeachingAnnotator
@@ -26,7 +26,7 @@ cat > TeachingAnnotator.csproj << 'ANYDRAW_EOF'
     <AssemblyName>Anydraw</AssemblyName>
     <RootNamespace>TeachingAnnotator</RootNamespace>
     <ApplicationTitle>Anydraw Ultimate Omni</ApplicationTitle>
-    <Version>209.0.0</Version>
+    <Version>210.0.0</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
@@ -282,7 +282,17 @@ cat > MainWindow.xaml << 'ANYDRAW_EOF'
                                 <CheckBox x:Name="LiveSmoothToggle" Content="Live Smoothing While Writing" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="LightModeToggle" Content="Paper Default (#EDE5DC Sepia)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="AutoFitOnOpenToggle" Content="Auto-Fit Page to Window on Open" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
-                                <CheckBox x:Name="HideCursorToggle" Content="Hide System Arrow on Canvas" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+                                <TextBlock Text="POINTER" Foreground="{DynamicResource ThemeTextMuted}" FontSize="10" FontWeight="Bold" Margin="0,12,0,4"/>
+<RadioButton x:Name="CursorDotRadio" GroupName="PointerStyle" Style="{StaticResource OverlayRadio}" Content="Dot (Default)" Margin="0,3" Checked="Setting_Changed"/>
+<RadioButton x:Name="CursorRingRadio" GroupName="PointerStyle" Style="{StaticResource OverlayRadio}" Content="Ring" Margin="0,3" Checked="Setting_Changed"/>
+<RadioButton x:Name="CursorCrossRadio" GroupName="PointerStyle" Style="{StaticResource OverlayRadio}" Content="Crosshair" Margin="0,3" Checked="Setting_Changed"/>
+<RadioButton x:Name="CursorBrushRadio" GroupName="PointerStyle" Style="{StaticResource OverlayRadio}" Content="Match Brush Size" Margin="0,3" Checked="Setting_Changed"/>
+<RadioButton x:Name="CursorArrowRadio" GroupName="PointerStyle" Style="{StaticResource OverlayRadio}" Content="System Arrow" Margin="0,3" Checked="Setting_Changed"/>
+<TextBlock Text="Pointer Size (Dot, Ring, Crosshair)" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12" Margin="0,8,0,0"/>
+<Slider x:Name="CursorSizeSlider" Minimum="3" Maximum="28" Value="8" ValueChanged="Setting_Changed" IsMoveToPointEnabled="True"/>
+<CheckBox x:Name="CursorInkToggle" Content="Pointer Uses Ink Colour" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+<TextBlock Text="Custom Pointer Colour (Hex)" Foreground="{DynamicResource ThemeTextPrimary}" FontSize="12"/>
+<TextBox x:Name="CursorHexInput" Text="#E11D48" Padding="4" Background="{DynamicResource ThemeInputBg}" Foreground="{DynamicResource ThemeTextPrimary}" TextChanged="Setting_Changed"/>
                                 <CheckBox x:Name="PressureToggle" Content="Pressure Sensitivity" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="ScribbleEraseToggle" Content="Scribble to Erase (Smart)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
                                 <CheckBox x:Name="StrokeEraserToggle" Content="Stroke Eraser (vs Point)" IsChecked="True" Margin="0,4" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
@@ -713,6 +723,10 @@ namespace TeachingAnnotator
         public bool AutoFitOnOpen { get; set; } = true;
         public bool LightMode { get; set; } = true;
         public bool HideSystemCursor { get; set; } = true;
+        public string CursorStyle { get; set; } = "Dot";
+        public double CursorSize { get; set; } = 8.0;
+        public bool CursorUsesInk { get; set; } = true;
+        public string CursorHex { get; set; } = "#E11D48";
         public bool EnableCustomOpacity { get; set; } = false;
         public double CustomOpacityValue { get; set; } = 95.0;
     }
@@ -995,7 +1009,7 @@ namespace TeachingAnnotator
             _isUpdatingUI = true;
             GlassOpacitySlider.Value = _settings.GlassOpacityPercent; CustomAccentHexInput.Text = _settings.CustomAccentHex ?? "";
             StylusTapToggle.IsChecked = _settings.StylusTapToggleEraser; PenDebugToggle.IsChecked = _settings.PenSignalDiagnostic; LiveSmoothToggle.IsChecked = _settings.LiveSmoothingEnabled;
-            LightModeToggle.IsChecked = _settings.LightMode; AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen; HideCursorToggle.IsChecked = _settings.HideSystemCursor;
+            LightModeToggle.IsChecked = _settings.LightMode; AutoFitOnOpenToggle.IsChecked = _settings.AutoFitOnOpen; CursorDotRadio.IsChecked = _settings.CursorStyle == "Dot"; CursorRingRadio.IsChecked = _settings.CursorStyle == "Ring"; CursorCrossRadio.IsChecked = _settings.CursorStyle == "Cross"; CursorBrushRadio.IsChecked = _settings.CursorStyle == "Brush"; CursorArrowRadio.IsChecked = _settings.CursorStyle == "Arrow"; CursorSizeSlider.Value = _settings.CursorSize; CursorInkToggle.IsChecked = _settings.CursorUsesInk; CursorHexInput.Text = _settings.CursorHex;
             PressureToggle.IsChecked = _settings.PressureEnabled; StrokeEraserToggle.IsChecked = _settings.StrokeEraserEnabled; PenOnlyToggle.IsChecked = _settings.PenOnly;
             LaserProximityToggle.IsChecked = _settings.LaserProximityMode == "HoldWhileInProximity"; LaserPerStrokeToggle.IsChecked = _settings.LaserProximityMode == "PerStrokeIndependent"; LaserPermanentToggle.IsChecked = _settings.LaserPermanent; ScribbleEraseToggle.IsChecked = _settings.ScribbleEraseEnabled; AutoExpandToggle.IsChecked = _settings.AutoExpandInfinite;
             LaserCoreHexInput.Text = _settings.LaserCoreColor; LaserGlowHexInput.Text = _settings.LaserGlowColor; LaserHoldInput.Text = _settings.LaserHoldDelay.ToString("F1"); LaserFadeInput.Text = _settings.LaserFadeDuration.ToString("F1");
@@ -1013,7 +1027,7 @@ namespace TeachingAnnotator
             bool oldLight = _settings.LightMode;
             _settings.GlassOpacityPercent = GlassOpacitySlider.Value; _settings.CustomAccentHex = CustomAccentHexInput.Text.Trim();
             _settings.StylusTapToggleEraser = StylusTapToggle.IsChecked == true; _settings.PenSignalDiagnostic = PenDebugToggle.IsChecked == true; _settings.LiveSmoothingEnabled = LiveSmoothToggle.IsChecked == true; MainInkCanvas.SmoothPlugin.SmoothingEnabled = _settings.LiveSmoothingEnabled;
-            _settings.LightMode = LightModeToggle.IsChecked == true; _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true; _settings.HideSystemCursor = HideCursorToggle.IsChecked == true;
+            _settings.LightMode = LightModeToggle.IsChecked == true; _settings.AutoFitOnOpen = AutoFitOnOpenToggle.IsChecked == true; if (CursorDotRadio.IsChecked == true) _settings.CursorStyle = "Dot"; if (CursorRingRadio.IsChecked == true) _settings.CursorStyle = "Ring"; if (CursorCrossRadio.IsChecked == true) _settings.CursorStyle = "Cross"; if (CursorBrushRadio.IsChecked == true) _settings.CursorStyle = "Brush"; if (CursorArrowRadio.IsChecked == true) _settings.CursorStyle = "Arrow"; _settings.CursorSize = CursorSizeSlider.Value; _settings.CursorUsesInk = CursorInkToggle.IsChecked == true; _settings.CursorHex = CursorHexInput.Text.Trim();
             _settings.PressureEnabled = PressureToggle.IsChecked == true; _settings.StrokeEraserEnabled = StrokeEraserToggle.IsChecked == true; _settings.PenOnly = PenOnlyToggle.IsChecked == true;
             string mode = LaserProximityToggle.IsChecked == true ? "HoldWhileInProximity" : LaserPerStrokeToggle.IsChecked == true ? "PerStrokeIndependent" : "SmartFadeAfterLift"; if (mode != _settings.LaserProximityMode) { _settings.LaserProximityMode = mode; ClearLaserStrokes(); } _settings.LaserPermanent = LaserPermanentToggle.IsChecked == true; _settings.ScribbleEraseEnabled = ScribbleEraseToggle.IsChecked == true; _settings.AutoExpandInfinite = AutoExpandToggle.IsChecked == true;
             _settings.LaserCoreColor = LaserCoreHexInput.Text.Trim(); _settings.LaserGlowColor = LaserGlowHexInput.Text.Trim();
@@ -1370,7 +1384,7 @@ namespace TeachingAnnotator
         private void ApplyPenAttributes()
         {
             if (!_appLoaded || MainInkCanvas == null || LaserInkCanvas == null || ActiveColorIndicator == null || SizeSlider == null) return;
-            Color act = ((SolidColorBrush)ActiveColorIndicator.Fill).Color; double sz = SizeSlider.Value; bool ign = !_settings.PressureEnabled; Cursor cur = _settings.HideSystemCursor ? Cursors.None : Cursors.Arrow;
+            Color act = ((SolidColorBrush)ActiveColorIndicator.Fill).Color; double sz = SizeSlider.Value; bool ign = !_settings.PressureEnabled; Cursor cur = _settings.CursorStyle == "Arrow" ? Cursors.Arrow : Cursors.None;
             byte pA = _settings.EnableCustomOpacity ? (byte)(255 * (_settings.CustomOpacityValue / 100.0)) : (byte)255, hA = _settings.EnableCustomOpacity ? pA : (byte)105;
             MainInkCanvas.EditingModeInverted = InkCanvasEditingMode.None;
             MainInkCanvas.SmoothPlugin.IsInkMode = (PenBtn.IsChecked == true || HighlightBtn.IsChecked == true) && !_isManualErasing;
@@ -1518,14 +1532,35 @@ namespace TeachingAnnotator
         private void PerformRedo() { if (_redo.Count == 0) return; _isUndoRedoActive = true; var a = _redo.Pop(); if (a.Removed.Count > 0) MainInkCanvas.Strokes.Remove(a.Removed); if (a.Added.Count > 0) MainInkCanvas.Strokes.Add(a.Added); _undo.Push(a); _isUndoRedoActive = false; UpdateUndoRedoButtons(); EnforceStrokeZOrder(); TouchModified(); }
         private void ClearInk_Click(object sender, RoutedEventArgs e) { FileMenuToggle.IsChecked = false; if (MainInkCanvas.Strokes.Count > 0 && MessageBox.Show("Clear all ink on this page?", "Clear Ink", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes) MainInkCanvas.Strokes.Clear(); }
 
-        private void UpdateCursor() { if (CustomDotCursor == null) return; if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown) { CustomDotCursor.Visibility = Visibility.Hidden; return; } double sz = SizeSlider.Value; Color c = ((SolidColorBrush)ActiveColorIndicator.Fill).Color; if (LaserBtn.IsChecked == true) { CustomDotCursor.StrokeThickness = 2.5; CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(190, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B)); CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor); sz = Math.Max(9, sz + 5); } else if (EraserBtn.IsChecked == true || _isManualErasing) { sz = _settings.StrokeEraserEnabled ? 18 : sz * 4; CustomDotCursor.StrokeThickness = 1.4; CustomDotCursor.Stroke = new SolidColorBrush(Colors.Gray); CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(85, 255, 255, 255)); } else { if (HighlightBtn.IsChecked == true) { sz *= 3; c = Color.FromArgb(90, c.R, c.G, c.B); } CustomDotCursor.StrokeThickness = 0; CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(180, c.R, c.G, c.B)); } CustomDotCursor.Width = sz; CustomDotCursor.Height = sz; }
-        private void UpdateCursorAtPoint(Point p) { if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown) { CustomDotCursor.Visibility = Visibility.Hidden; return; } CustomDotCursor.Visibility = Visibility.Visible; Canvas.SetLeft(CustomDotCursor, p.X - CustomDotCursor.Width / 2); Canvas.SetTop(CustomDotCursor, p.Y - CustomDotCursor.Height / 2); }
+        private void UpdateCursor() { if (CustomDotCursor == null) return; if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown || _settings.CursorStyle == "Arrow") { CustomDotCursor.Visibility = Visibility.Hidden; return; } double sz = SizeSlider.Value; Color c = ((SolidColorBrush)ActiveColorIndicator.Fill).Color; if (LaserBtn.IsChecked == true) { CustomDotCursor.StrokeThickness = 2.5; CustomDotCursor.Stroke = new SolidColorBrush(Color.FromArgb(190, _laserGlowColor.R, _laserGlowColor.G, _laserGlowColor.B)); CustomDotCursor.Fill = new SolidColorBrush(_laserCoreColor); sz = Math.Max(9, sz + 5); } else if (EraserBtn.IsChecked == true || _isManualErasing) { sz = _settings.StrokeEraserEnabled ? 18 : sz * 4; CustomDotCursor.StrokeThickness = 1.4; CustomDotCursor.Stroke = new SolidColorBrush(Colors.Gray); CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(85, 255, 255, 255)); } else { if (HighlightBtn.IsChecked == true) { sz *= 3; c = Color.FromArgb(90, c.R, c.G, c.B); } CustomDotCursor.StrokeThickness = 0; CustomDotCursor.Fill = new SolidColorBrush(Color.FromArgb(180, c.R, c.G, c.B)); } CustomDotCursor.Width = sz; CustomDotCursor.Height = sz; ApplyPointerStyle(); }
+        private void ApplyPointerStyle()
+        {
+            string style = _settings.CursorStyle;
+            if (style == "Brush" || LaserBtn.IsChecked == true || EraserBtn.IsChecked == true || _isManualErasing) return;
+            Color ink = ((SolidColorBrush)ActiveColorIndicator.Fill).Color;
+            Color c = _settings.CursorUsesInk ? Color.FromRgb(ink.R, ink.G, ink.B) : SafeColor(_settings.CursorHex, Colors.Crimson);
+            var brush = new SolidColorBrush(c);
+            double size = _settings.CursorSize / Math.Max(0.25, _zoom); // same size on screen at any zoom
+            CustomDotCursor.StrokeThickness = 0;
+            CustomDotCursor.Fill = brush;
+            if (style == "Ring") { size *= 1.8; CustomDotCursor.Fill = Brushes.Transparent; CustomDotCursor.Stroke = brush; CustomDotCursor.StrokeThickness = 1.5 / Math.Max(0.25, _zoom); }
+            if (style == "Cross")
+            {
+                size *= 2.5;
+                var cross = new GeometryGroup();
+                cross.Children.Add(new LineGeometry(new Point(0, 10), new Point(20, 10)));
+                cross.Children.Add(new LineGeometry(new Point(10, 0), new Point(10, 20)));
+                CustomDotCursor.Fill = new DrawingBrush(new GeometryDrawing(null, new Pen(brush, 1.6), cross));
+            }
+            CustomDotCursor.Width = size; CustomDotCursor.Height = size;
+        }
+        private void UpdateCursorAtPoint(Point p) { if (SelectBtn.IsChecked == true || PointerBtn.IsChecked == true || _spaceDown || _settings.CursorStyle == "Arrow") { CustomDotCursor.Visibility = Visibility.Hidden; return; } CustomDotCursor.Visibility = Visibility.Visible; Canvas.SetLeft(CustomDotCursor, p.X - CustomDotCursor.Width / 2); Canvas.SetTop(CustomDotCursor, p.Y - CustomDotCursor.Height / 2); }
         private void MainInkCanvas_MouseMove(object sender, MouseEventArgs e) { _lastLaserActivityUtc = DateTime.UtcNow; UpdateCursorAtPoint(e.GetPosition(CursorCanvas)); }
         private void MainInkCanvas_MouseLeave(object sender, MouseEventArgs e) { CustomDotCursor.Visibility = Visibility.Hidden; }
-        private void MainInkCanvas_MouseEnter(object sender, MouseEventArgs e) { if (SelectBtn.IsChecked != true && PointerBtn.IsChecked != true && !_spaceDown) CustomDotCursor.Visibility = Visibility.Visible; }
+        private void MainInkCanvas_MouseEnter(object sender, MouseEventArgs e) { if (SelectBtn.IsChecked != true && PointerBtn.IsChecked != true && !_spaceDown && _settings.CursorStyle != "Arrow") CustomDotCursor.Visibility = Visibility.Visible; }
 
         private double FitScale() { if (MainScroll == null || !(Workspace.Width > 0) || !(Workspace.Height > 0) || MainScroll.ViewportWidth <= 60 || MainScroll.ViewportHeight <= 60) return 1.0; return Math.Clamp(Math.Min((MainScroll.ViewportWidth - 41) / Workspace.Width, (MainScroll.ViewportHeight - 41) / Workspace.Height), 0.25, 8.0); }
-        private void UpdateZoomUI() { if (ZoomPercentInput != null) ZoomPercentInput.Text = Math.Round(_zoom / FitScale() * 100) + "%"; }
+        private void UpdateZoomUI() { if (ZoomPercentInput != null) ZoomPercentInput.Text = Math.Round(_zoom / FitScale() * 100) + "%"; if (_appLoaded) UpdateCursor(); }
         private void PerformZoom(double delta, Point? mp = null) { double oz = _zoom, nz = Math.Clamp(_zoom + delta, 0.25, 8.0); if (Math.Abs(nz - oz) < 0.001) return; Point tg = mp ?? new Point(MainScroll.ViewportWidth / 2.0, MainScroll.ViewportHeight / 2.0); double ux = (MainScroll.HorizontalOffset + tg.X) / oz, uy = (MainScroll.VerticalOffset + tg.Y) / oz; _zoom = nz; ZoomTransform.ScaleX = _zoom; ZoomTransform.ScaleY = _zoom; UpdateZoomUI(); Workspace.UpdateLayout(); MainScroll.ScrollToHorizontalOffset(ux * nz - tg.X); MainScroll.ScrollToVerticalOffset(uy * nz - tg.Y); UpdateCanvasCentering(); if (_activePage != null && _activePage.Kind == "Pdf") { _pdfQualityTimer.Stop(); _pdfQualityTimer.Start(); } }
         private void FitZoom_Click(object sender, RoutedEventArgs e) { IslandExpandToggle.IsChecked = false; MainScroll.UpdateLayout(); PerformZoom(FitScale() - _zoom); UpdateZoomUI(); MainScroll.ScrollToHorizontalOffset(0); MainScroll.ScrollToVerticalOffset(0); }
         private void ResetZoom100_Click(object sender, RoutedEventArgs e) { FitZoom_Click(sender, e); }
@@ -1637,7 +1672,7 @@ ANYDRAW_EOF
 if [ "$NO_BUILD" = false ]; then
   echo "==> Building Release..."
   dotnet build -c Release
-  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v209."
+  echo "==> BUILD COMPLETE: Anydraw Ultimate Apex Omni v210."
 else
   echo "==> Source written (--no-build mode)."
 fi
